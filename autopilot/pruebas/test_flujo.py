@@ -59,9 +59,10 @@ def main():
         cerebro.entregar(con, t["tarea_id"], {"datos": [{"dato": "todo", "estado": "verificado", "fuentes": ["https://x"]}]})
         assert con.execute("SELECT estado FROM videos WHERE id=?", (t["video"]["id"],)).fetchone()[0] == "produccion"; ok += 1
         # 8) límites de gasto
+        lim = nucleo.config()["limites"]["euros_dia"]
         nucleo.apuntar_coste(con, "prueba", 0)  # gasto cero siempre se permite
         try:
-            nucleo.apuntar_coste(con, "prueba", 0.01)  # con límite 0 €, cualquier céntimo se bloquea
+            nucleo.apuntar_coste(con, "prueba", lim + 0.01)  # pasarse del límite diario se bloquea
             raise AssertionError("debía saltar el límite diario")
         except nucleo.LimiteSuperado:
             ok += 1

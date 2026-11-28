@@ -31,8 +31,8 @@ PERFILES = {
     "C": {"nombre_perfil": "Equilibrada", "velocidad": 1.12, "estilo": "equilibrado",
           "explica": "Algo más pausada, con preguntas retóricas, pausas antes del dato y remate final."},
 }
-# Perfil expresivo con Gemini-TTS (misma voz «Achird»). Tiene coste → CANCELADO: el gerente no quiere pagar (28-nov-2026).
-# No usar salvo que él lo pida de nuevo.
+# Perfil expresivo con Gemini-TTS (misma voz «Achird»). Tiene coste: el gerente aceptó ~1,50 €/mes (28-nov-2026).
+# Cada llamada apunta su coste y se bloquea al pasar el límite de config.toml (0,25 €/día, 2 €/mes).
 GEMINI = {"nombre_perfil": "Gemini expresiva", "velocidad": 1.0, "estilo": "actual", "modelo": "gemini-2.5-flash-tts",
           "idioma_gemini": "es-419",
           "instruccion": ("Eres el narrador de un canal de curiosidades en español latinoamericano neutro. Habla con curiosidad y "

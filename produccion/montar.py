@@ -57,11 +57,23 @@ def clave():
     return k
 
 
+def _cobrar_gemini(texto):
+    """Coste estimado de Gemini-TTS: ~25 tokens de audio por segundo, 10 $ por millón (tarifa nov-2026), ~2,9 palabras/s.
+    Se apunta en la base de datos del Autopilot ANTES de llamar; si supera el límite de gasto, no se llama a Google."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from autopilot import nucleo
+    segundos = max(1.0, len(texto.split()) / 2.9)
+    euros = round(segundos * 25 * 10 / 1_000_000 * 0.95 * 1.2, 5)   # +20 % de margen por el texto de entrada
+    with nucleo.db() as con:
+        nucleo.apuntar_coste(con, "gemini-tts", euros, unidades=round(segundos * 25))
+
+
 def tts(texto, voz, destino, key):
     if destino.exists():
         return
     import re as _re
     if voz.get("modelo"):   # Gemini-TTS (misma voz por nombre, estilo con instrucción). Solo si el dueño lo autoriza: tiene coste.
+        _cobrar_gemini(texto)   # apunta el coste estimado y se NIEGA si supera el límite de config.toml
         body = {"input": {"prompt": voz.get("instruccion", ""), "text": texto},
                 "voice": {"languageCode": voz["idioma"], "name": voz["nombre"], "modelName": voz["modelo"]},
                 "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": 48000}}
