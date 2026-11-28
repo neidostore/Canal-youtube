@@ -40,7 +40,7 @@ fuentes_minimas = 1           # por dato con cifra
 similitud_maxima = 0.55       # parecido máximo con un vídeo anterior (0-1)
 
 [tiktok]
-activo = false                # se activa al conectar la cuenta (te lo pediré cuando haya el primer Short real que publicar)
+activo = true                 # conectada el 28-nov-2026 (@shockmental_tv, app en sandbox): cada Short aprobado va también a tus borradores de TikTok
 modo = "inbox"                # "inbox": llega a tus borradores de TikTok (sin auditoría) · "directo": solo tras la auditoría de TikTok
 
 [community]

@@ -39,7 +39,8 @@ def main():
     e = s.add_parser("enviar"); e.add_argument("id")
     s.add_parser("distribuir")
     inf = s.add_parser("informe"); inf.add_argument("tipo", choices=["diario", "semanal"], nargs="?", default="diario")
-    tk = s.add_parser("tiktok"); tk.add_argument("accion", choices=["conectar", "estado"])
+    tk = s.add_parser("tiktok"); tk.add_argument("accion", choices=["conectar", "estado", "vuelta"])
+    tk.add_argument("direccion", nargs="?", help="con «vuelta»: la dirección completa de la página de vuelta de TikTok")
     vz = s.add_parser("voz"); vz.add_argument("accion", choices=["pruebas", "perfil"])
     a = p.parse_args()
 
@@ -100,6 +101,14 @@ def main():
             if a.accion == "estado":
                 c = TT.conf()
                 print({"conectado": TT.conectado(), "cuenta": c.get("cuenta"), "modo": c.get("modo", "inbox")})
+            elif a.accion == "vuelta":
+                # Plan B si el PC no llega al bot: se pega aquí la dirección de vuelta (con code y state) y se canjea ya.
+                from urllib.parse import urlparse, parse_qs
+                q = parse_qs(urlparse((a.direccion or "").strip()).query)
+                if "code" not in q or "state" not in q:
+                    sys.exit("En esa dirección no vienen «code» y «state». Copia la dirección completa de la barra.")
+                cc = TT.canjear_codigo(q["code"][0], q["state"][0])
+                print(f"TikTok conectado: cuenta «{cc.get('cuenta')}». Queda guardado en el PC.")
             else:
                 url_bot = director.RV.conf()["url"].rstrip("/") + "/tiktok/callback"
                 print("Abre este enlace OFICIAL de TikTok con la cuenta de Shock Mental y pulsa Autorizar:\n" + TT.url_autorizacion(url_bot))
