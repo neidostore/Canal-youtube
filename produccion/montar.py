@@ -57,15 +57,25 @@ def clave():
     return k
 
 
-def _cobrar_gemini(texto):
+def _cobrar_gemini(texto, apuntar=False):
     """Coste estimado de Gemini-TTS: ~25 tokens de audio por segundo, 10 $ por millón (tarifa nov-2026), ~2,9 palabras/s.
-    Se apunta en la base de datos del Autopilot ANTES de llamar; si supera el límite de gasto, no se llama a Google."""
+    apuntar=False: solo comprueba ANTES de llamar (si superaría el límite de config.toml, no se llama a Google).
+    apuntar=True: lo apunta en la base de datos del Autopilot cuando Google ya ha devuelto el audio."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from autopilot import nucleo
     segundos = max(1.0, len(texto.split()) / 2.9)
     euros = round(segundos * 25 * 10 / 1_000_000 * 0.95 * 1.2, 5)   # +20 % de margen por el texto de entrada
     with nucleo.db() as con:
-        nucleo.apuntar_coste(con, "gemini-tts", euros, unidades=round(segundos * 25))
+        if apuntar:
+            con.execute("INSERT INTO costes (fecha, concepto, video_id, unidades, euros) VALUES (?,?,?,?,?)",
+                        (nucleo.ahora(), "gemini-tts", None, round(segundos * 25), euros))
+        else:
+            con.execute("SAVEPOINT chequeo")
+            try:
+                nucleo.apuntar_coste(con, "gemini-tts", euros)   # lanza LimiteSuperado si se pasaría
+            finally:
+                con.execute("ROLLBACK TO chequeo")
+                con.execute("RELEASE chequeo")
 
 
 def tts(texto, voz, destino, key):
@@ -94,6 +104,8 @@ def tts(texto, voz, destino, key):
             if err.code not in (429, 500, 502, 503, 504) or intento == 4:
                 raise
             time.sleep(2 ** (intento + 1))
+    if voz.get("modelo"):
+        _cobrar_gemini(texto, apuntar=True)
     destino.write_bytes(base64.b64decode(r["audioContent"]))
 
 
