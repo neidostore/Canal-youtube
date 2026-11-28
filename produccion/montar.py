@@ -113,7 +113,10 @@ def tts_gemini_api(texto, voz, destino):
     objetivo = len(texto.split()) / voz.get("palabras_seg", 3.68)
     factor = min(1.8, max(0.8, duracion(tmp) / max(objetivo, 0.5)))
     tempo = f"atempo={factor:.4f}" if factor <= 2 else f"atempo=2,atempo={factor / 2:.4f}"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"{tempo},aresample=48000", str(destino)], check=True)
+    # La voz A deja ~0,4 s de silencio por frase (principio + final); se devuelve ese aire para que el ritmo total sea igual.
+    ini, fin = voz.get("aire", (0.15, 0.30))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af",
+                    f"{tempo},aresample=48000,adelay={int(ini * 1000)}:all=1,apad=pad_dur={fin}", str(destino)], check=True)
     crudo.unlink(missing_ok=True); tmp.unlink(missing_ok=True)
 
 
