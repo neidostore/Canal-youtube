@@ -33,7 +33,9 @@ PERFILES = {
 }
 # Perfil expresivo con Gemini-TTS (misma voz «Achird»). Tiene coste: el gerente aceptó ~1,50 €/mes (28-nov-2026).
 # Cada llamada apunta su coste y se bloquea al pasar el límite de config.toml (0,25 €/día, 2 €/mes).
-GEMINI = {"nombre_perfil": "Gemini expresiva", "velocidad": 1.0, "estilo": "actual", "modelo": "gemini-2.5-flash-tts",
+# Va por la API de Gemini (la política de la organización solo deja claves vinculadas para generativelanguage).
+GEMINI = {"nombre_perfil": "Gemini expresiva", "velocidad": 1.0, "estilo": "actual", "api": "gemini", "nombre": "Achird",
+          "modelo_api": "gemini-2.5-flash-preview-tts", "modelo": "gemini-2.5-flash-tts",
           "idioma_gemini": "es-419",
           "instruccion": ("Eres el narrador de un canal de curiosidades en español latinoamericano neutro. Habla con curiosidad y "
                           "entusiasmo natural, como un comentarista agradable que disfruta contando cada dato; ritmo ágil pero "

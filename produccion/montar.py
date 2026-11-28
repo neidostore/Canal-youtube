@@ -78,9 +78,39 @@ def _cobrar_gemini(texto, apuntar=False):
                 con.execute("RELEASE chequeo")
 
 
+def tts_gemini_api(texto, voz, destino):
+    """Gemini-TTS por la API de Gemini (generativelanguage). Clave propia en GEMINI_TTS_API_KEY (variable de usuario),
+    vinculada a la cuenta de servicio voz-gemini. Devuelve PCM 24 kHz mono → se guarda como WAV."""
+    import time, wave
+    key = os.environ.get("GEMINI_TTS_API_KEY", "").strip()
+    if not key:
+        sys.exit("Falta GEMINI_TTS_API_KEY")
+    _cobrar_gemini(texto)   # se niega si superaría el límite
+    modelo = voz.get("modelo_api", "gemini-2.5-flash-preview-tts")
+    body = {"contents": [{"parts": [{"text": f"{voz.get('instruccion', '')}\n\n{texto}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz.get("nombre", "Achird")}}}}}
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                                 data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": key})
+    for intento in range(5):
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=180)); break
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504) or intento == 4:
+                raise
+            time.sleep(2 ** (intento + 1))
+    pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    _cobrar_gemini(texto, apuntar=True)
+    with wave.open(str(destino), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+
+
 def tts(texto, voz, destino, key):
     if destino.exists():
         return
+    if voz.get("api") == "gemini":
+        return tts_gemini_api(texto, voz, destino)
     import re as _re
     if voz.get("modelo"):   # Gemini-TTS (misma voz por nombre, estilo con instrucción). Solo si el dueño lo autoriza: tiene coste.
         _cobrar_gemini(texto)   # apunta el coste estimado y se NIEGA si supera el límite de config.toml
