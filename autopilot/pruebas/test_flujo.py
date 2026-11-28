@@ -19,6 +19,7 @@ def main():
         # 1) planificar sin ideas → encarga investigación
         director.planificar(con, cfg)
         assert con.execute("SELECT COUNT(*) FROM tareas WHERE agente='investigador'").fetchone()[0] == 1; ok += 1
+        con.execute("UPDATE tareas SET estado='hecha' WHERE agente='radar'")   # el radar tiene su propia prueba
         # 2) el investigador entrega ideas; la de riesgo alto se descarta sola
         t = cerebro.siguiente(con)
         assert t["agente"] == "investigador" and "Investigador" in t["instrucciones"]; ok += 1

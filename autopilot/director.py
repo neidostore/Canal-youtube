@@ -10,13 +10,13 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import calidad, guion as G
-from .nucleo import (PROD, REPO, ahora, cerrar_tarea, config, estado_video, fila, js, lecciones, log,
+from .nucleo import (PROD, REPO, ahora, ajuste, cerrar_tarea, config, estado_video, fila, js, lecciones, log,
                      nueva_tarea)
 
 sys.path.insert(0, str(PROD / "herramientas"))
 import revision as RV  # noqa: E402  (bot de Telegram: conf, tg, bot, para_telegram, transcribir)
 
-CEREBRO = {"investigador", "verificador", "guionista_short", "guionista_largo", "corrector"}
+CEREBRO = {"investigador", "verificador", "guionista_short", "guionista_largo", "corrector", "radar", "reciclador"}
 ACTIVOS = ("guion", "verificacion", "produccion", "calidad", "revision", "cambios", "aprobado", "programado")
 
 
@@ -138,6 +138,23 @@ def sincronizar(con, cfg):
 
 # ---------- planificar ----------
 def planificar(con, cfg):
+    hoy_local = datetime.now().strftime("%Y-%m-%d")
+    # Radar de tendencias: una búsqueda al día; las tendencias caducadas salen de la cola
+    for i in map(fila, con.execute("SELECT id, puntos FROM ideas WHERE origen='radar' AND estado='nueva'")):
+        cad = (i["puntos"] or {}).get("caduca")
+        if cad and cad < hoy_local:
+            con.execute("UPDATE ideas SET estado='caducada' WHERE id=?", (i["id"],))
+    if ajuste(con, "radar_dia") != hoy_local:
+        nueva_tarea(con, "radar", datos={"fecha": hoy_local})
+        ajuste(con, "radar_dia", hoy_local)
+    # Reciclador: cada vídeo largo que apruebas se reaprovecha en 2-3 Shorts (una sola vez)
+    for v in map(fila, con.execute("SELECT * FROM videos WHERE formato='largo' AND estado IN ('aprobado','programado','publicado')")):
+        g = v["guion"] or {}
+        if not g.get("reciclado"):
+            nueva_tarea(con, "reciclador", video_id=v["id"])
+            g["reciclado"] = True
+            con.execute("UPDATE videos SET guion=? WHERE id=?", (js(g), v["id"]))
+            log(con, "largo aprobado → encargo al reciclador 2-3 Shorts", agente="director", video_id=v["id"])
     hs = huecos(cfg, 7)
     activos = {f: con.execute("SELECT COUNT(*) FROM videos WHERE formato=? AND estado IN (%s)" % ",".join("?" * len(ACTIVOS)),
                               (f, *ACTIVOS)).fetchone()[0] for f in ("short", "largo")}

@@ -15,7 +15,8 @@ from . import guion as G
 from .nucleo import ahora, cerrar_tarea, config, estado_video, fila, js, lecciones, log, nueva_tarea
 
 AGENTES = Path(__file__).with_name("agentes")
-ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "community", "investigador"]   # prioridad
+ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "radar", "community",
+         "investigador"]   # prioridad
 
 
 def contexto(con) -> dict:
@@ -77,6 +78,53 @@ def entregar(con, tarea_id: int, resultado: dict) -> str:
         cerrar_tarea(con, tarea_id, {"ideas": n})
         log(con, f"{n} ideas nuevas", agente=a)
         return f"{n} ideas guardadas"
+
+    if a == "radar":
+        n = 0
+        for i in resultado.get("tendencias", []):
+            p = dict(i.get("puntos", {}))
+            if p.get("riesgo_desinformacion", 0) >= 7 or not i.get("fuentes") or not i.get("tema"):
+                continue
+            nota = (0.4 * p.get("interes", 5) + 0.25 * p.get("originalidad", 5) + 0.2 * p.get("facilidad", 5)
+                    + 0.15 * (10 - p.get("riesgo_desinformacion", 5))) * 10
+            p["caduca"] = i.get("caduca")
+            con.execute("INSERT INTO ideas (tema, formato, tipo, categoria, origen, notas, puntos, puntuacion, creada) "
+                        "VALUES (?,?,?,?,?,?,?,?,?)",
+                        (i["tema"], i.get("formato", "short"), i.get("tipo", "ranking"), i.get("categoria"), "radar",
+                         f"{i.get('por_que', '')} · fuentes: {', '.join(i.get('fuentes', []))}", js(p),
+                         round(min(100, nota + 15), 1), ahora()))   # +15: lo actual va antes, mientras no caduque
+            n += 1
+        cerrar_tarea(con, tarea_id, {"tendencias": n})
+        log(con, f"{n} tema(s) en tendencia", agente=a)
+        return f"{n} tendencias guardadas"
+
+    if a == "reciclador":
+        largo = fila(con.execute("SELECT * FROM videos WHERE id=?", (t["video_id"],)).fetchone())
+        aceptados, rechazados = [], []
+        for g in resultado.get("shorts", [])[:3]:
+            errores = G.validar(g, cfg)
+            if g.get("formato") != "short":
+                errores.append("cada guion del reciclador debe ser formato short")
+            if errores:
+                rechazados.append("; ".join(errores))
+                continue
+            from .director import nuevo_id
+            vid = nuevo_id(con, "short")
+            g["origen_largo"] = largo["id"]
+            con.execute("INSERT INTO videos (id, formato, tipo, categoria, tema, estado, creado, actualizado, prueba) "
+                        "VALUES (?,?,?,?,?,?,?,?,?)", (vid, "short", g["tipo"], g.get("categoria"), g["titulo"],
+                                                       "guion", ahora(), ahora(), largo.get("prueba") or 0))
+            estado_video(con, vid, "verificacion", guion=g, titulo=g["titulo"], descripcion=g["descripcion"],
+                         comentario=g.get("comentario"), etiquetas=g.get("etiquetas", []), fuentes=g["fuentes"])
+            nueva_tarea(con, "verificador", video_id=vid, datos={"verificacion_del_largo": (largo["guion"] or {}).get("verificacion")})
+            aceptados.append(vid)
+        if not aceptados:
+            con.execute("UPDATE tareas SET datos=? WHERE id=?", (js({**(t["datos"] or {}), "errores_formato": rechazados}), tarea_id))
+            cerrar_tarea(con, tarea_id, error=" | ".join(rechazados) or "no devolvió ningún short")
+            return "RECHAZADO: " + (" | ".join(rechazados) or "no devolvió ningún short")
+        cerrar_tarea(con, tarea_id, {"shorts": aceptados, "rechazados": len(rechazados)})
+        log(con, f"{len(aceptados)} Short(s) reciclados del largo → verificación", agente=a, video_id=largo["id"])
+        return f"{len(aceptados)} shorts creados ({len(rechazados)} rechazados por formato)"
 
     if a == "community":
         for c in resultado.get("comentarios", []):

@@ -15,7 +15,9 @@ from .nucleo import ajuste, config, decision, fila
 
 ORGANIGRAMA = {
     "Dirección": ["CEO (director.py + ceo.py): planificación, coordinación de tareas, prioridades, costes, informes"],
-    "Contenido": ["Investigador", "Verificador de datos", "Guionista de Shorts (+ títulos y posicionamiento)", "Guionista de vídeos largos"],
+    "Contenido": ["Radar de tendencias (lo viral de la semana, con fecha de caducidad)", "Investigador", "Verificador de datos",
+                  "Guionista de Shorts (+ títulos y posicionamiento)", "Guionista de vídeos largos",
+                  "Reciclador (2-3 Shorts de cada vídeo largo aprobado)"],
     "Producción audiovisual": ["Productor (montar.py)", "Thumbnail Director", "Voice Director", "Control de calidad / editor"],
     "Marketing y distribución": ["Responsable de YouTube (publicador)", "Responsable de TikTok", "Community Manager (en modo borrador)"],
     "Analítica": ["Analista (YouTube; TikTok cuando haya permiso de métricas) + crecimiento y monetización"],

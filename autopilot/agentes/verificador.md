@@ -12,6 +12,8 @@
    - `falso`: las fuentes dicen otra cosa.
 5. En `nota`, explica el problema y la versión correcta.
 
+**Shorts reciclados de un largo:** si existe `datos.verificacion_del_largo`, esos datos ya se comprobaron. Reutiliza esas fuentes para los datos que coincidan tal cual (no hace falta volver a buscarlos) y comprueba con la web solo lo que sea nuevo o esté redondeado de otra forma.
+
 **Responde SOLO con:**
 ```json
 {"datos": [{"dato": "Comedian se vendió por 6,2 M$ en 2024", "estado": "verificado",
