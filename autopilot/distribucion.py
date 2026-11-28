@@ -55,7 +55,9 @@ def ejecutar(con, avisar):
                         "WHERE video_id=? AND plataforma='tiktok'", (ahora(), p["video_id"]))
             continue
         try:
-            r = TT.publicar(REPO / v["carpeta"] / "salida" / "video.mp4", titulo_tiktok(v["guion"]))
+            salida = REPO / v["carpeta"] / "salida"
+            larga = salida / "video_tiktok.mp4"   # versión de más de 61 s (Creator Rewards), si existe
+            r = TT.publicar(larga if larga.exists() else salida / "video.mp4", titulo_tiktok(v["guion"]))
             dif = round((datetime.now(timezone.utc) - hora).total_seconds() / 60)
             estado = "en_borradores" if r["modo"] == "inbox" else "publicado"
             con.execute("UPDATE publicaciones SET estado=?, id_externo=?, hora_real=?, intentos=intentos+1, error=NULL, actualizado=? "

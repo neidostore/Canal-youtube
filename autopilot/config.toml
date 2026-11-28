@@ -10,10 +10,12 @@ canal = "shockmental"
 
 [calendario]
 # Huecos de publicación (hora de España). dia: 0 = lunes … 6 = domingo.
-# Ritmo elegido: 2 Shorts al día + 2 vídeos largos a la semana.
+# Ritmo (28-nov-2026, objetivo monetizar cuanto antes): 3 Shorts al día + 2 vídeos largos a la semana
+# (+ los Shorts reciclados de los largos, que ocupan estos mismos huecos).
 shorts = [
   { dias = [0, 1, 2, 3, 4, 5, 6], hora = "13:00" },
-  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "19:00" },
+  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "17:00" },
+  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "21:00" },
 ]
 largos = [
   { dias = [1], hora = "18:00" },   # martes
@@ -30,13 +32,13 @@ separacion_temas = 3          # no repetir la misma categoría en los 3 vídeos 
 euros_dia = 0.25              # 28-nov-2026: el gerente acepta ~1,50 €/mes para la voz Gemini (con margen)
 euros_mes = 2.00              # tope duro: pasado esto, todo gasto se bloquea solo
 reintentos = 2                # intentos extra por tarea antes de avisarte
-max_videos_dia = 4            # producción máxima diaria (evita bucles)
+max_videos_dia = 5            # producción máxima diaria (evita bucles). Ojo: la cuota gratis de YouTube da para ~6 subidas al día
 max_versiones = 4             # cambios máximos por vídeo antes de pedirte decisión
 
 [calidad]
 nota_minima = 70              # por debajo no llega a Telegram
 short_max_segundos = 75
-largo_min_segundos = 240
+largo_min_segundos = 420      # 7 min mínimo; objetivo 8-10 min (más horas de visualización para monetizar)
 fuentes_minimas = 1           # por dato con cifra
 similitud_maxima = 0.55       # parecido máximo con un vídeo anterior (0-1)
 

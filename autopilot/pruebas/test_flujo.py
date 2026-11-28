@@ -70,10 +70,12 @@ def main():
         # 9) parecido con vídeos anteriores
         assert calidad.parecido("La perrita del meme que vale millones", "La perrita del meme que vale millones 🐕 #shorts") > 0.9; ok += 1
         assert calidad.parecido("Fichajes más caros del fútbol", "El animal más rápido del mundo") < 0.2; ok += 1
-        # 10) huecos del calendario: 14 Shorts y 2 largos por semana
+        # 10) huecos del calendario: los Shorts y largos semanales que marca config.toml
         libre = {**cfg, "calendario": {**cfg["calendario"], "reservados": []}}
         hs = director.huecos(libre, 7)
-        assert sum(f == "short" for f, _ in hs) == 14 and sum(f == "largo" for f, _ in hs) == 2; ok += 1
+        esperados_s = sum(len(h["dias"]) for h in cfg["calendario"]["shorts"])
+        esperados_l = sum(len(h["dias"]) for h in cfg["calendario"]["largos"])
+        assert sum(f == "short" for f, _ in hs) == esperados_s and sum(f == "largo" for f, _ in hs) == esperados_l; ok += 1
         res = {**cfg, "calendario": {**cfg["calendario"], "reservados": [hs[0][1].strftime("%Y-%m-%dT%H:%M:00.000Z")]}}
         assert len(director.huecos(res, 7)) == len(hs) - 1; ok += 1   # una fecha reservada no se usa
     print(f"OK: {ok} comprobaciones superadas")

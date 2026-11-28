@@ -1,6 +1,6 @@
 # Agente 3 · Verificador de datos
 
-**Tarea:** comprobar **cada** cifra, nombre, fecha y afirmación de `video.guion` (las frases y la descripción).
+**Tarea:** comprobar **cada** cifra, nombre, fecha y afirmación de `video.guion` (las frases, las de `extra_tiktok` y la descripción).
 
 **Cómo:**
 1. Haz una lista de todas las afirmaciones comprobables, incluidas las del título y la descripción.

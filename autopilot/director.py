@@ -222,8 +222,29 @@ def producir(con, cfg, v: dict, enviar: bool = True):
     if not rev["ok"]:
         motivos = rev["vetos"] or [f"nota {rev['puntuacion']} < {cfg['calidad']['nota_minima']}"]
         return devolver(con, cfg, v, motivos)
+    if g["formato"] == "short" and cfg.get("tiktok", {}).get("activo"):
+        version_tiktok(con, g, carpeta, v["id"])
     if enviar:
         enviar_revision(con, cfg, v["id"])
+
+
+def version_tiktok(con, g: dict, carpeta: Path, vid: str):
+    """Versión de más de 61 s para TikTok (Creator Rewards). Si falla, TikTok recibe el Short normal."""
+    import shutil
+    try:
+        ct = G.preparar_tiktok(g, vid, carpeta)
+        if not ct:
+            return
+        r = subprocess.run([sys.executable, str(PROD / "montar.py"), str(ct)], capture_output=True, text=True,
+                           timeout=3600, cwd=REPO)
+        if r.returncode:
+            raise RuntimeError(r.stderr[-800:])
+        dur = calidad.duracion(ct / "salida" / "video.mp4")
+        shutil.copy2(ct / "salida" / "video.mp4", carpeta / "salida" / "video_tiktok.mp4")
+        log(con, f"versión TikTok de {dur:.0f} s" + ("" if dur > 61 else " (¡no llega a 61 s!)"), agente="tiktok",
+            nivel="info" if dur > 61 else "aviso", video_id=vid)
+    except Exception as e:
+        log(con, f"sin versión larga para TikTok: {e}", agente="tiktok", nivel="aviso", video_id=vid)
 
 
 def miniatura(con, g: dict, carpeta: Path, vid: str):
@@ -346,7 +367,8 @@ def ciclo(con):
     cfg = config()
     items = sincronizar(con, cfg) or {}
     from . import youtube
-    for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar)):
+    for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar),
+                 lambda: youtube.comentarios_fijados(con, avisar)):
         try:
             paso()
         except Exception as e:

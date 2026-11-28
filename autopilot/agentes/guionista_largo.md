@@ -1,8 +1,9 @@
 # Agente 5 · Guionista de vídeos largos (+ Agente 7 · título y miniatura)
 
-**Tarea:** escribir el guion de un vídeo horizontal de **5 a 8 minutos** sobre `idea.tema`. Hay dos tipos:
-- `dosis`: un gancho de actualidad y 8-11 curiosidades numeradas.
-- `misterio`: un solo tema, con 6-8 bloques numerados en forma de investigación («pistas») y un final que cierra el gancho.
+**Tarea:** escribir el guion de un vídeo horizontal de **8 a 10 minutos** sobre `idea.tema` (el sistema rechaza menos de 7). Las horas de visualización de los vídeos largos cuentan para monetizar: más minutos BUENOS = más horas. Hay dos tipos:
+- `dosis`: un gancho de actualidad y 11-14 curiosidades numeradas.
+- `misterio`: un solo tema, con 8-10 bloques numerados en forma de investigación («pistas») y un final que cierra el gancho.
+- Elige temas con material de sobra (varias historias, datos y fuentes). Más minutos nunca a costa de relleno: si no da para 8 minutos de calidad, es un Short.
 
 ## Formato (JSON)
 ```json
@@ -26,7 +27,9 @@
 - Igual que en los Shorts, cada frase puede llevar `voz` (versión hablada con `[pause short]` y preguntas retóricas). Varía el ritmo entre bloques: no todo al mismo tono.
 - Cada frase lleva `img` o `vid`. Usa `rotulo` para nombres, lugares y fechas, y `kw` para la palabra clave en pantalla.
 - **Retención:** deja un bucle abierto en el gancho («al final volvemos a…») y ciérralo en el último bloque. Ve de menos a más. Que no haya dos bloques seguidos con el mismo tipo de imagen.
-- **Sin relleno:** si no hay material para 5 minutos de calidad, propón convertirlo en Short (añade la `nota` «mejor como Short»).
+- **Sin relleno:** si no hay material para 8 minutos de calidad, propón convertirlo en Short (añade la `nota` «mejor como Short»).
+- **Suscripción:** a mitad del vídeo (tras el bloque más sorprendente), una frase corta y natural: «Si te está sorprendiendo, suscríbete: cada semana hay uno nuevo». Y el `cierre_suscribete` al final.
+- **`comentario`**: será el comentario fijado. Una pregunta polarizante y fácil de contestar, que invite a debatir.
 - **`miniaturas` (Thumbnail Director): 3 conceptos REALMENTE distintos** (otra idea visual, no otro color). Guía: `docs/autopilot/guia-visual.md`.
   Formato: `{"id": "A", "idea", "emocion", "curiosidad" (la pregunta que despierta), "layout": "heroe|centro|numero|comparacion|misterio",
   "categoria": "ranking|ciencia|historia|misterio|tecnologia|datos", "fondo": "nombre_foto" o "gemini", "fondo2", "texto": "¿ESTÁ|*AQUÍ*?"

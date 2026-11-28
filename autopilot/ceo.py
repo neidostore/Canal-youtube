@@ -81,11 +81,43 @@ def informe(con, cfg, tipo: str = "diario") -> str:
                           "WHERE m.fecha >= ? ORDER BY vistas DESC LIMIT 3", (desde[:10],)).fetchall()
         if top:
             L.append("🏆 Mejores: " + " · ".join(f"«{t}» ({n})" for t, n in top))
+        L.extend(que_funciona(con))
         dec = con.execute("SELECT decision FROM decisiones WHERE requiere_gerente=1 AND estado='pendiente'").fetchall()
         if dec:
             L.append("🙋 Decisiones que necesitan al gerente:\n• " + "\n• ".join(d[0] for d in dec))
         L.append("💡 Recomendación: " + recomendacion(con, c))
     return "\n".join(L)
+
+
+def que_funciona(con) -> list[str]:
+    """Analista: compara tipos y categorías del autopilot (vistas medias, % visto y suscriptores por cada 1.000 vistas).
+    La conclusión se guarda como lección para que los guionistas y el investigador la tengan en cuenta."""
+    filas = con.execute("""
+        SELECT v.formato, v.tipo, COALESCE(v.categoria,'?'), json_extract(m.datos,'$.vistas'),
+               json_extract(m.datos,'$.porcentaje_visto'), json_extract(m.datos,'$.subs')
+        FROM metricas m JOIN videos v ON v.youtube_id = m.youtube_id
+        WHERE m.fecha = (SELECT MAX(fecha) FROM metricas m2 WHERE m2.youtube_id = m.youtube_id)""").fetchall()
+    if len(filas) < 4:
+        return ["🔬 Qué funciona: aún pocos vídeos del autopilot publicados para comparar (hacen falta 4 o más)."]
+    grupos = {}
+    for formato, tipo, cat, vistas, pct, subs in filas:
+        for clave in (f"{formato}·{tipo}", f"{formato}·{cat}"):
+            g = grupos.setdefault(clave, [0, 0.0, 0, 0])
+            g[0] += vistas or 0; g[1] += pct or 0; g[2] += subs or 0; g[3] += 1
+    res = sorted(((k, v[0] / v[3], v[1] / v[3], 1000 * v[2] / max(1, v[0]), v[3]) for k, v in grupos.items() if v[3] >= 2),
+                 key=lambda x: -x[1])
+    if not res:
+        return ["🔬 Qué funciona: todavía no hay 2 vídeos del mismo tipo para comparar."]
+    L = ["🔬 <b>Qué funciona</b> (media por grupo · % visto · suscriptores por 1.000 vistas):"]
+    L += [f"• {k}: {v:.0f} vistas · {p:.0f} % · {s:.1f} subs/1k ({n} vídeos)" for k, v, p, s, n in res[:6]]
+    mejor, peor = res[0], res[-1]
+    if mejor[0] != peor[0] and peor[1] > 0 and mejor[1] > 1.5 * peor[1]:
+        texto = (f"DATOS SEMANALES: «{mejor[0]}» rinde {mejor[1] / peor[1]:.1f}× más que «{peor[0]}» "
+                 f"({mejor[1]:.0f} vs {peor[1]:.0f} vistas de media). Prioriza más de lo primero y menos de lo segundo.")
+        con.execute("INSERT INTO lecciones (fecha, origen, texto) VALUES (?,?,?)",
+                    (datetime.now(timezone.utc).isoformat(), "analista", texto))
+        L.append("➡️ " + texto)
+    return L
 
 
 def recomendacion(con, c: dict) -> str:

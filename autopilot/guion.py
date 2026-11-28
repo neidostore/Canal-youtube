@@ -81,6 +81,15 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
         for n in vid or []:
             if n not in nombres_vid:
                 e.append(f"frase {i + 1}: clip «{n}» no declarado en clips")
+    for i, f in enumerate(g.get("extra_tiktok") or []):   # frases solo de la versión de TikTok
+        for n in f.get("img") or []:
+            if n not in nombres_img:
+                e.append(f"extra_tiktok {i + 1}: foto «{n}» no declarada en fotos")
+        for n in f.get("vid") or []:
+            if n not in nombres_vid:
+                e.append(f"extra_tiktok {i + 1}: clip «{n}» no declarado en clips")
+        if not f.get("t", "").strip() or not (f.get("img") or f.get("vid")):
+            e.append(f"extra_tiktok {i + 1}: necesita texto e img o vid")
     gancho = frases[0]["t"]
     if len(gancho.split()) > 30:
         e.append(f"gancho demasiado largo ({len(gancho.split())} palabras; máximo 30)")
@@ -230,6 +239,34 @@ def preparar(g: dict, video_id: str) -> Path:
         raise ValueError(f"clips de Pexels no disponibles: {faltan} (elige otros ids)")
     (carpeta / "escenas.json").write_text(json.dumps(a_escenas(g, cred), ensure_ascii=False, indent=1), encoding="utf-8")
     return carpeta
+
+
+def version_tiktok(g: dict) -> dict | None:
+    """Short alargado para TikTok (su programa de pago pide más de 1 minuto): las frases de `extra_tiktok`
+    se insertan justo antes del cierre (las 2 últimas frases: pregunta + suscripción)."""
+    extra = g.get("extra_tiktok") or []
+    if g.get("formato") != "short" or not extra:
+        return None
+    g2 = json.loads(json.dumps(g))
+    fr = g2["frases"]
+    corte = max(1, len(fr) - 2)
+    g2["frases"] = fr[:corte] + extra + fr[corte:]
+    return g2
+
+
+def preparar_tiktok(g: dict, video_id: str, carpeta_base: Path) -> Path | None:
+    """Carpeta produccion/auto/<id>-tiktok con las mismas fotos (sin volver a descargarlas) y su escenas.json."""
+    import shutil
+    g2 = version_tiktok(g)
+    if not g2:
+        return None
+    carpeta = PROD / "auto" / f"{video_id}-tiktok"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    if (carpeta_base / "fotos").exists():
+        shutil.copytree(carpeta_base / "fotos", carpeta / "fotos", dirs_exist_ok=True)
+    if (carpeta_base / "creditos_commons.json").exists():
+        shutil.copy2(carpeta_base / "creditos_commons.json", carpeta / "creditos_commons.json")
+    return preparar(g2, f"{video_id}-tiktok")
 
 
 def slug(texto: str) -> str:
