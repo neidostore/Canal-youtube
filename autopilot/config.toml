@@ -26,8 +26,8 @@ cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido ap
 separacion_temas = 3          # no repetir la misma categoría en los 3 vídeos seguidos
 
 [limites]
-euros_dia = 1.00              # gasto máximo en APIs de pago por día (hoy todo es gratis)
-euros_mes = 10.00
+euros_dia = 0                 # 28-nov-2026: el gerente NO quiere pagar nada → todo gasto queda bloqueado
+euros_mes = 0
 reintentos = 2                # intentos extra por tarea antes de avisarte
 max_videos_dia = 4            # producción máxima diaria (evita bucles)
 max_versiones = 4             # cambios máximos por vídeo antes de pedirte decisión
