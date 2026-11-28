@@ -48,10 +48,48 @@ def tg(c, metodo, **kw):
     return j["result"]
 
 
+# Algunas operadoras bloquean a ratos ciertas IP de Cloudflare (p. ej. durante partidos de LaLiga) y devuelven un
+# certificado falso. Cloudflare sirve el bot desde cualquiera de sus IP, así que si la normal falla se prueba otra.
+# El certificado se sigue comprobando igual: solo cambia a qué IP se conecta.
+IPS_RESERVA = ["104.16.0.1", "104.17.0.1", "104.18.0.1", "104.21.0.1", "104.24.0.1"]
+_ip_fija = None
+
+
+def _con_ip(host, ip):
+    import socket
+    original = socket.getaddrinfo
+
+    def resolver(h, *a, **k):
+        return original(ip if h == host else h, *a, **k)
+    return original, resolver
+
+
 def bot(c, ruta, datos=None, **params):
+    global _ip_fija
+    import socket
     url = c["url"].rstrip("/") + "/pc/" + ruta
+    host = urllib.parse.urlparse(url).hostname
     h = {"X-Clave": c["clave"]}
-    r = requests.post(url, json=datos, headers=h, timeout=60) if datos is not None else requests.get(url, params=params, headers=h, timeout=60)
+
+    def pedir():
+        return requests.post(url, json=datos, headers=h, timeout=60) if datos is not None else requests.get(url, params=params, headers=h, timeout=60)
+
+    candidatas = ([_ip_fija] if _ip_fija else []) + [None] + [i for i in IPS_RESERVA if i != _ip_fija]
+    ultimo = None
+    for ip in candidatas:
+        original = socket.getaddrinfo
+        try:
+            if ip:
+                socket.getaddrinfo = _con_ip(host, ip)[1]
+            r = pedir()
+            _ip_fija = ip
+            break
+        except (requests.exceptions.SSLError, requests.exceptions.ConnectionError) as e:
+            ultimo = e
+        finally:
+            socket.getaddrinfo = original
+    else:
+        raise ultimo
     j = r.json()
     if not j.get("ok"):
         raise RuntimeError(f"bot /{ruta}: {j}")
