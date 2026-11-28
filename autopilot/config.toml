@@ -2,7 +2,8 @@
 # Las claves NUNCA van aquí: viven en ~/.canales-youtube/ o en variables de entorno.
 
 [general]
-modo = "prueba"              # "prueba": produce y manda a Telegram marcado como PRUEBA, no sube a YouTube
+modo = "produccion"          # 28-nov-2026: el gerente dijo «a por el punto 2» → producción
+                             # "prueba": produce y manda a Telegram marcado como PRUEBA, no sube a YouTube
                              # "produccion": sube en privado y programa solo tras tu ✅
 zona = "Europe/Madrid"
 canal = "shockmental"
