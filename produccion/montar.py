@@ -102,8 +102,19 @@ def tts_gemini_api(texto, voz, destino):
             time.sleep(2 ** (intento + 1))
     pcm = base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
     _cobrar_gemini(texto, apuntar=True)
-    with wave.open(str(destino), "wb") as w:
+    crudo = destino.with_name(destino.stem + "_crudo.wav")
+    with wave.open(str(crudo), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
+    # Gemini no tiene control de velocidad: se quitan los silencios del principio y del final y se ajusta el tempo
+    # (sin cambiar el tono) para que hable a las mismas palabras por segundo que la voz oficial (A ≈ 3,68 pal/s).
+    recorte = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    tmp = destino.with_name(destino.stem + "_rec.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(crudo), "-af", recorte, str(tmp)], check=True)
+    objetivo = len(texto.split()) / voz.get("palabras_seg", 3.68)
+    factor = min(1.8, max(0.8, duracion(tmp) / max(objetivo, 0.5)))
+    tempo = f"atempo={factor:.4f}" if factor <= 2 else f"atempo=2,atempo={factor / 2:.4f}"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", f"{tempo},aresample=48000", str(destino)], check=True)
+    crudo.unlink(missing_ok=True); tmp.unlink(missing_ok=True)
 
 
 def tts(texto, voz, destino, key):

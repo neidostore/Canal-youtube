@@ -36,10 +36,11 @@ PERFILES = {
 # Va por la API de Gemini (la política de la organización solo deja claves vinculadas para generativelanguage).
 GEMINI = {"nombre_perfil": "Gemini expresiva", "velocidad": 1.0, "estilo": "actual", "api": "gemini", "nombre": "Achird",
           "modelo_api": "gemini-2.5-flash-preview-tts", "modelo": "gemini-2.5-flash-tts",
+          "palabras_seg": 3.68,   # mismo ritmo medido en la voz A (1,15x); montar.py ajusta el tempo a esto
           "idioma_gemini": "es-419",
           "instruccion": ("Eres el narrador de un canal de curiosidades en español latinoamericano neutro. Habla con curiosidad y "
-                          "entusiasmo natural, como un comentarista agradable que disfruta contando cada dato; ritmo ágil pero "
-                          "claro, pequeña pausa antes de cada cifra sorprendente, sin gritar ni exagerar."),
+                          "entusiasmo natural, como un comentarista agradable que disfruta contando cada dato; ritmo rápido y "
+                          "ágil, como un vídeo corto de redes, con pausas muy breves; sin gritar ni exagerar."),
           "explica": "La misma voz Achird con Gemini-TTS e instrucción de estilo (curiosidad y entusiasmo natural). Tiene coste."}
 
 # Mismo contenido para las tres pruebas; cambia solo la DIRECCIÓN (puntuación, pausas y velocidad).
