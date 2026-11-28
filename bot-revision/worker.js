@@ -47,12 +47,59 @@ export default {
       return new Response("<meta charset=utf-8><h2>✅ Listo. Ya puedes cerrar esta página y volver a Telegram.</h2>",
         { headers: { "content-type": "text/html; charset=utf-8" } });
     }
+    if (PAGINAS[url.pathname]) return pagina(PAGINAS[url.pathname]);
     return new Response("Shock Mental · Revisión");
   },
   async scheduled(ev, env, ctx) {
     ctx.waitUntil(recordatorios(env));
   },
 };
+
+// ---------- páginas públicas (exigidas por Google y TikTok para las apps que publican en el canal) ----------
+const PAGINAS = {
+  "/": ["Shock Mental Autopilot", `
+<p><b>Shock Mental Autopilot</b> es la herramienta interna del canal de YouTube
+<a href="https://www.youtube.com/@shockmental_tv">SHOCK MENTAL</a> (curiosidades, rankings, ciencia, historia y misterios).</p>
+<p>Sirve únicamente al propio canal para preparar vídeos, enviarlos a revisión del dueño del canal por Telegram y,
+solo tras su aprobación, subirlos y programarlos en sus propias cuentas de YouTube y TikTok mediante las API oficiales.</p>
+<p>No es un servicio abierto al público: ninguna otra persona inicia sesión ni concede permisos a esta herramienta.</p>
+<p><a href="/privacidad">Política de privacidad</a> · <a href="/condiciones">Condiciones del servicio</a></p>`],
+  "/privacidad": ["Política de privacidad · Shock Mental Autopilot", `
+<p><i>Última actualización: 28 de noviembre de 2026.</i></p>
+<h3>Quién usa la herramienta</h3>
+<p>Solo el dueño del canal SHOCK MENTAL, con sus propias cuentas de Google (YouTube) y TikTok.</p>
+<h3>Qué datos usa y para qué</h3>
+<ul>
+<li><b>YouTube (API de datos y de estadísticas):</b> subir y programar los vídeos del canal que el dueño aprueba,
+leer las estadísticas del canal para el informe interno y leer comentarios para preparar borradores de respuesta que el dueño revisa.</li>
+<li><b>TikTok (Content Posting API):</b> enviar a la cuenta del canal los vídeos que el dueño aprueba.</li>
+<li><b>Telegram:</b> enviar al dueño los avisos y vídeos para revisar.</li>
+</ul>
+<h3>Qué no hace</h3>
+<p>No vende, comparte ni cede datos a terceros; no muestra anuncios; no recoge datos de espectadores ni de otras personas;
+no usa los datos para entrenar modelos de inteligencia artificial.</p>
+<h3>Dónde se guardan</h3>
+<p>Las autorizaciones se guardan cifradas en el ordenador del dueño y en su cuenta de Cloudflare. Las estadísticas se guardan solo en el ordenador del dueño.</p>
+<h3>Cómo revocar el acceso</h3>
+<p>En cualquier momento desde <a href="https://myaccount.google.com/permissions">permisos de tu cuenta de Google</a>
+o desde la configuración de apps de TikTok. Al revocarlo, la herramienta deja de poder acceder.</p>
+<p>El uso de datos de las API de Google cumple la
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de las API de Google</a>,
+incluidos los requisitos de uso limitado.</p>
+<h3>Contacto</h3>
+<p>A través del canal de YouTube <a href="https://www.youtube.com/@shockmental_tv">@shockmental_tv</a>.</p>`],
+  "/condiciones": ["Condiciones del servicio · Shock Mental Autopilot", `
+<p><i>Última actualización: 28 de noviembre de 2026.</i></p>
+<p>Shock Mental Autopilot es una herramienta privada de uso exclusivo del dueño del canal SHOCK MENTAL. No se ofrece a terceros.</p>
+<p>Todo el contenido se publica solo con la aprobación del dueño y respetando las condiciones de YouTube y TikTok.
+El dueño es responsable del contenido publicado en sus cuentas.</p>
+<p>La herramienta se ofrece tal cual, sin garantías. Ver también la <a href="/privacidad">política de privacidad</a>.</p>`],
+};
+const pagina = ([titulo, cuerpo]) => new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>${titulo}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 18px;line-height:1.6;color:#1a1a1a}
+h1{font-size:1.6rem}a{color:#0a66c2}</style></head><body><h1>${titulo}</h1>${cuerpo}</body></html>`,
+  { headers: { "content-type": "text/html; charset=utf-8" } });
 
 // ---------- utilidades ----------
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
