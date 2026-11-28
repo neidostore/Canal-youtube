@@ -37,6 +37,7 @@ PERFILES = {
 GEMINI = {"nombre_perfil": "Gemini expresiva", "velocidad": 1.0, "estilo": "actual", "api": "gemini", "nombre": "Achird",
           "modelo_api": "gemini-2.5-flash-preview-tts", "modelo": "gemini-2.5-flash-tts",
           "palabras_seg": 3.68,   # mismo ritmo medido en la voz A (1,15x); montar.py ajusta el tempo a esto
+          "aire": [0, 0],         # «primer ajuste», el elegido por el gerente (28-nov-2026): pausas cortas, sin aire extra
           "idioma_gemini": "es-419",
           "instruccion": ("Eres el narrador de un canal de curiosidades en español latinoamericano neutro. Habla con curiosidad y "
                           "entusiasmo natural, como un comentarista agradable que disfruta contando cada dato; ritmo rápido y "
@@ -74,8 +75,13 @@ def perfil_actual() -> dict:
 
 
 def guardar_perfil(letra: str):
-    p = {**BASE, **{k: v for k, v in PERFILES[letra].items() if k in ("velocidad", "estilo")}, "letra": letra,
-         "nombre_perfil": PERFILES[letra]["nombre_perfil"]}
+    from datetime import datetime, timezone
+    fecha = datetime.now(timezone.utc).isoformat()
+    if letra == "G":   # Gemini (clave gratuita de AI Studio), primer ajuste: mismo ritmo al hablar, pausas cortas
+        p = {**{k: v for k, v in GEMINI.items() if k != "explica"}, "letra": "G", "fecha": fecha}
+    else:
+        p = {**BASE, **{k: v for k, v in PERFILES[letra].items() if k in ("velocidad", "estilo")}, "letra": letra,
+             "nombre_perfil": PERFILES[letra]["nombre_perfil"], "fecha": fecha}
     PERFIL_OFICIAL.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
     return p
 

@@ -372,6 +372,8 @@ def main(carpeta):
         if not e["texto"]:
             return
         clave_voz = voz["nombre"] + str(voz.get("velocidad", 1.0)) + (voz.get("modelo", "") + voz.get("instruccion", "") if voz.get("modelo") else "")
+        if voz.get("api") == "gemini":
+            clave_voz = json.dumps(voz, sort_keys=True)
         h = hashlib.md5((clave_voz + e["voz_texto"]).encode()).hexdigest()[:12]
         e["wav"] = trabajo / "tts" / f"{h}.wav"
         tts(e["voz_texto"], voz, e["wav"], key)

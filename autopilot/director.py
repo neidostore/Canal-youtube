@@ -55,7 +55,9 @@ def sincronizar(con, cfg):
         items = {i["id"]: i for i in RV.bot(c, "items")["items"]}
         from . import voz as VZ
         aj = RV.bot(c, "ajustes")
-        elegida = (aj.get("voz_elegida") or {}).get("letra")
+        ve = aj.get("voz_elegida") or {}
+        # solo cuenta un botón de Telegram pulsado DESPUÉS del último perfil guardado (p. ej. la G elegida por chat)
+        elegida = ve.get("letra") if ve.get("fecha", "") > VZ.perfil_actual().get("fecha", "") else None
         if aj.get("respuestas_ok"):
             from .youtube import publicar_respuestas
             try:

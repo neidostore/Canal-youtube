@@ -144,10 +144,14 @@ def a_escenas_largo(g: dict, cred: dict) -> dict:
 
 def _voz_oficial(g: dict | None = None) -> dict:
     """Perfil oficial, o el elegido para este vídeo desde Telegram (🎙️ VOZ). «Regenerar» varía la velocidad un 1 %."""
-    from .voz import PERFILES, perfil_actual
+    from .voz import PERFILES, perfil_actual, BASE as BASE_VOZ
     p = dict(perfil_actual())
+    if p.get("api") == "gemini" and not (g and g.get("perfil_voz") in PERFILES):
+        # Gemini: «regenerar» pide otra interpretación (cambia la clave de caché con un número de toma)
+        return {k: p[k] for k in ("api", "nombre", "modelo_api", "instruccion", "palabras_seg", "aire") if k in p} | \
+               {"toma": (g or {}).get("regenerar_voz", 0)}
     if g and g.get("perfil_voz") in PERFILES:
-        p["velocidad"] = PERFILES[g["perfil_voz"]]["velocidad"]
+        p = {**p, **BASE_VOZ, "velocidad": PERFILES[g["perfil_voz"]]["velocidad"]}
     if g and g.get("regenerar_voz"):
         p["velocidad"] = round(p["velocidad"] + (0.01 if g["regenerar_voz"] % 2 else -0.01), 2)
     return {"idioma": p["idioma"], "nombre": p["nombre"], "velocidad": p["velocidad"],
