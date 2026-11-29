@@ -508,7 +508,10 @@ async function pc(url, req, env) {
     if (cuerpo.nota) await decir(env, esc(cuerpo.nota));
     return { ok: true };
   }
-  if (ruta === "avisar") { await decir(env, esc(cuerpo.texto)); return { ok: true }; }
+  if (ruta === "avisar") {   // se escapa todo y solo se permiten negritas, cursivas y código (los informes los usan)
+    await decir(env, esc(cuerpo.texto).replace(/&lt;(\/?)(b|i|code)&gt;/g, "<$1$2>"));
+    return { ok: true };
+  }
   if (ruta === "ideas") {
     const ideas = await leer(env, "ideas", []);
     if (req.method === "POST" && Number.isInteger(cuerpo.usar)) {

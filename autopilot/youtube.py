@@ -104,14 +104,19 @@ def analizar(con, cfg, avisar):
         con.execute("INSERT OR REPLACE INTO metricas (video_id, youtube_id, fecha, datos) VALUES "
                     "((SELECT id FROM videos WHERE youtube_id=?),?,?,?)",
                     (r[0], r[0], hoy, js({"vistas": r[1], "duracion_media": r[2], "porcentaje_visto": r[3], "subs": r[4]})))
-    # alertas
+    # alertas: solo vídeos hechos por el autopilot y UNA sola vez por vídeo (los antiguos ya los conoces)
+    from .nucleo import ajuste
     for r in filas[:5]:
-        if media and r[1] > 2.5 * media:
-            t = con.execute("SELECT titulo FROM videos WHERE youtube_id=?", (r[0],)).fetchone()
-            avisar(f"🚀 Un vídeo va muy por encima de la media ({r[1]} vistas vs {media}): "
-                   f"{t[0] if t else 'https://youtu.be/' + r[0]}\n¿Hacemos una segunda parte? Responde /idea segunda parte de …")
-            con.execute("INSERT INTO lecciones (fecha, origen, texto) VALUES (?,?,?)",
-                        (ahora(), "analista", f"ÉXITO: «{t[0] if t else r[0]}» hizo {r[1]} vistas ({r[3]:.0f} % visto). Repite tema, gancho y formato."))
+        t = con.execute("SELECT titulo FROM videos WHERE youtube_id=?", (r[0],)).fetchone()
+        if not t or not media or r[1] <= 2.5 * media or ajuste(con, f"alerta_exito_{r[0]}"):
+            continue
+        ajuste(con, f"alerta_exito_{r[0]}", hoy)
+        avisar(f"🚀 «{t[0]}» va muy por encima de la media ({r[1]} vistas; la media es {media}). "
+               f"Le he dicho al investigador que proponga una segunda parte. https://youtu.be/{r[0]}")
+        con.execute("INSERT INTO ideas (tema, formato, tipo, origen, puntuacion, creada) VALUES (?,?,?,?,?,?)",
+                    (f"Segunda parte de «{t[0]}» (mismo formato y gancho, datos nuevos)", "short", "ranking", "analista", 90, ahora()))
+        con.execute("INSERT INTO lecciones (fecha, origen, texto) VALUES (?,?,?)",
+                    (ahora(), "analista", f"ÉXITO: «{t[0]}» hizo {r[1]} vistas ({r[3]:.0f} % visto). Repite tema, gancho y formato."))
     log(con, f"métricas: {datos}", agente="analista")
     leer_comentarios(con, yt)
 
