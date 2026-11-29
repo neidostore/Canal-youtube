@@ -4,6 +4,7 @@ Ejecutar:  python -m autopilot.pruebas.test_flujo
 """
 import json
 import tempfile
+from datetime import date, timedelta
 from pathlib import Path
 
 from autopilot import calidad, cerebro, director, guion as G, nucleo
@@ -73,8 +74,10 @@ def main():
         # 10) huecos del calendario: los Shorts y largos semanales que marca config.toml
         libre = {**cfg, "calendario": {**cfg["calendario"], "reservados": []}}
         hs = director.huecos(libre, 7)
-        esperados_s = sum(len(h["dias"]) for h in cfg["calendario"]["shorts"])
-        esperados_l = sum(len(h["dias"]) for h in cfg["calendario"]["largos"])
+        manana = (date.today() + timedelta(days=1)).isoformat()
+        vigentes = lambda clave: [h for h in cfg["calendario"][clave] if not h.get("hasta") or h["hasta"] >= manana]
+        esperados_s = sum(len(h["dias"]) for h in vigentes("shorts"))
+        esperados_l = sum(len(h["dias"]) for h in vigentes("largos"))
         assert sum(f == "short" for f, _ in hs) == esperados_s and sum(f == "largo" for f, _ in hs) == esperados_l; ok += 1
         res = {**cfg, "calendario": {**cfg["calendario"], "reservados": [hs[0][1].strftime("%Y-%m-%dT%H:%M:00.000Z")]}}
         assert len(director.huecos(res, 7)) == len(hs) - 1; ok += 1   # una fecha reservada no se usa

@@ -16,6 +16,7 @@ shorts = [
   { dias = [0, 1, 2, 3, 4, 5, 6], hora = "13:00" },
   { dias = [0, 1, 2, 3, 4, 5, 6], hora = "17:00" },
   { dias = [0, 1, 2, 3, 4, 5, 6], hora = "21:00" },
+  { dias = [6], hora = "22:00", hasta = "2026-11-29" },   # excepcional: solo hoy (pedido por el usuario); caduca solo
 ]
 largos = [
   { dias = [1], hora = "18:00" },   # martes

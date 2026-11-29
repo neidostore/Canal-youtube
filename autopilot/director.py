@@ -30,6 +30,8 @@ def huecos(cfg: dict, dias: int = 7) -> list[tuple[str, datetime]]:
         dia = hoy + timedelta(days=k)
         for formato, clave in (("short", "shorts"), ("largo", "largos")):
             for h in cfg["calendario"][clave]:
+                if h.get("hasta") and dia.isoformat() > h["hasta"]:
+                    continue   # hueco excepcional que ya caducó
                 if dia.weekday() in h["dias"]:
                     hh, mm = map(int, h["hora"].split(":"))
                     f = datetime(dia.year, dia.month, dia.day, hh, mm, tzinfo=zona).astimezone(timezone.utc)
@@ -41,8 +43,10 @@ def huecos(cfg: dict, dias: int = 7) -> list[tuple[str, datetime]]:
 def calendario_para_bot(cfg: dict) -> dict:
     """Formato del Worker: {short: [[dow_js, h, m]], largo: [...]} con 0 = domingo."""
     out = {}
+    hoy = datetime.now(ZoneInfo(cfg["general"]["zona"])).date().isoformat()
     for formato, clave in (("short", "shorts"), ("largo", "largos")):
-        out[formato] = [[(d + 1) % 7, *map(int, h["hora"].split(":"))] for h in cfg["calendario"][clave] for d in h["dias"]]
+        out[formato] = [[(d + 1) % 7, *map(int, h["hora"].split(":"))] for h in cfg["calendario"][clave]
+                        if not h.get("hasta") or hoy <= h["hasta"] for d in h["dias"]]
     out["reservados"] = cfg["calendario"].get("reservados", [])
     return out
 
@@ -198,7 +202,12 @@ def producir(con, cfg, v: dict, enviar: bool = True):
     if errores:
         return devolver(con, cfg, v, errores)
     try:
-        carpeta = G.preparar(g, v["id"])
+        try:
+            carpeta = G.preparar(g, v["id"])
+        except ValueError as e:   # clip o foto que no existe: es fallo del guion, no del montaje → al guionista
+            if "no disponibles" in str(e):
+                return devolver(con, cfg, v, [str(e)])
+            raise
         r = subprocess.run([sys.executable, str(PROD / "montar.py"), str(carpeta)], capture_output=True, text=True,
                            timeout=3600, cwd=REPO)
         if r.returncode:
