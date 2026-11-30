@@ -16,7 +16,7 @@ from .nucleo import (PROD, REPO, ahora, ajuste, cerrar_tarea, config, estado_vid
 sys.path.insert(0, str(PROD / "herramientas"))
 import revision as RV  # noqa: E402  (bot de Telegram: conf, tg, bot, para_telegram, transcribir)
 
-CEREBRO = {"investigador", "verificador", "guionista_short", "guionista_largo", "corrector", "radar", "reciclador"}
+CEREBRO = {"investigador", "verificador", "guionista_short", "guionista_largo", "corrector", "radar", "reciclador", "estratega"}
 ACTIVOS = ("guion", "verificacion", "produccion", "calidad", "revision", "cambios", "aprobado", "programado")
 
 
@@ -375,9 +375,9 @@ def avisar(texto: str):
 def ciclo(con):
     cfg = config()
     items = sincronizar(con, cfg) or {}
-    from . import youtube
+    from . import referentes, youtube
     for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar),
-                 lambda: youtube.comentarios_fijados(con, avisar)):
+                 lambda: youtube.comentarios_fijados(con, avisar), lambda: referentes.semanal(con)):   # lunes: canales virales
         try:
             paso()
         except Exception as e:

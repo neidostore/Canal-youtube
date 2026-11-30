@@ -15,7 +15,7 @@ from . import guion as G
 from .nucleo import ahora, cerrar_tarea, config, estado_video, fila, js, lecciones, log, nueva_tarea
 
 AGENTES = Path(__file__).with_name("agentes")
-ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "radar", "community",
+ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "radar", "estratega", "community",
          "investigador"]   # prioridad
 
 
@@ -98,8 +98,37 @@ def entregar(con, tarea_id: int, resultado: dict) -> str:
         log(con, f"{n} tema(s) en tendencia", agente=a)
         return f"{n} tendencias guardadas"
 
+    if a == "estratega":
+        n_l = n_i = 0
+        for txt in resultado.get("lecciones", [])[:5]:
+            if txt and str(txt).strip():
+                con.execute("INSERT INTO lecciones (fecha, origen, texto) VALUES (?,?,?)",
+                            (ahora(), "estratega", "REFERENTES: " + str(txt).strip()))
+                n_l += 1
+        for i in resultado.get("ideas", [])[:8]:
+            p = dict(i.get("puntos", {}))
+            if not i.get("tema") or p.get("riesgo_desinformacion", 0) >= 7:
+                continue
+            nota = (0.4 * p.get("interes", 5) + 0.25 * p.get("originalidad", 5) + 0.2 * p.get("facilidad", 5)
+                    + 0.15 * (10 - p.get("riesgo_desinformacion", 5))) * 10
+            con.execute("INSERT INTO ideas (tema, formato, tipo, categoria, origen, notas, puntos, puntuacion, creada) "
+                        "VALUES (?,?,?,?,?,?,?,?,?)",
+                        (i["tema"], i.get("formato", "short"), i.get("tipo", "ranking"), i.get("categoria"), "referentes",
+                         f"{i.get('por_que', '')} · inspirado en: {i.get('inspirado_en', '')}", js(p),
+                         round(min(100, nota + 10), 1), ahora()))   # +10: patrón probado por canales que están rompiendo
+            n_i += 1
+        cerrar_tarea(con, tarea_id, {"lecciones": n_l, "ideas": n_i})
+        log(con, f"análisis de referentes: {n_l} lecciones, {n_i} ideas", agente=a)
+        try:
+            from .director import avisar
+            avisar("📈 <b>Qué está funcionando en el nicho (análisis semanal)</b>\n\n" + str(resultado.get("resumen", ""))[:1500]
+                   + f"\n\nHe guardado {n_l} reglas nuevas para los guionistas y {n_i} ideas adaptadas (sobre todo rankings).")
+        except Exception as e:
+            log(con, f"no pude mandar el resumen a Telegram: {e}", agente=a, nivel="aviso")
+        return f"{n_l} lecciones y {n_i} ideas guardadas"
+
     if a == "reciclador":
-        largo = fila(con.execute("SELECT * FROM videos WHERE id=?", (t["video_id"],)).fetchone())
+        largo =fila(con.execute("SELECT * FROM videos WHERE id=?", (t["video_id"],)).fetchone())
         aceptados, rechazados = [], []
         for g in resultado.get("shorts", [])[:3]:
             errores = G.validar(g, cfg)

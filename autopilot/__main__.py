@@ -42,6 +42,7 @@ def main():
     tk = s.add_parser("tiktok"); tk.add_argument("accion", choices=["conectar", "estado", "vuelta"])
     tk.add_argument("direccion", nargs="?", help="con «vuelta»: la dirección completa de la página de vuelta de TikTok")
     vz = s.add_parser("voz"); vz.add_argument("accion", choices=["pruebas", "perfil"])
+    s.add_parser("referentes")   # analiza ya los canales virales del nicho (normalmente va solo cada lunes)
     a = p.parse_args()
 
     with db() as con:
@@ -112,6 +113,12 @@ def main():
             else:
                 url_bot = director.RV.conf()["url"].rstrip("/") + "/tiktok/callback"
                 print("Abre este enlace OFICIAL de TikTok con la cuenta de Shock Mental y pulsa Autorizar:\n" + TT.url_autorizacion(url_bot))
+        elif a.orden == "referentes":
+            from . import referentes
+            lista = referentes.semanal(con, forzar=True) or []
+            for x in lista[:15]:
+                print(f"{x['vistas']:>11,} vistas · {x['vistas_por_suscriptor']:>5}×subs · {x['duracion_s']:>4}s · {x['canal'][:22]:22} · {x['titulo'][:70]}")
+            print(f"{len(lista)} referentes → tarea del estratega creada")
         elif a.orden == "voz":
             from . import voz
             if a.accion == "perfil":
