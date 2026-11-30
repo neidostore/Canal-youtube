@@ -4,11 +4,13 @@
 
 ## Estructura
 - **Frase 1, el gancho (≤ 18 palabras):** el dato más fuerte, con cifra o imagen potente, **dicho en el primer segundo**. Nada de «hoy te voy a contar».
-- **Ranking:** frase 2 «Ranking: …». Después, del 5 al 1, cada puesto con `rank` (`n`, `texto` corto con la cifra y `emoji`), su `cifra` en pantalla y como mucho 1-2 frases. Antes del 1, la frase «Y el número uno…». El número 1 lleva un giro o un dato extra.
+- **Ranking:** frase 2 «Ranking: …». Después, del 5 al 1, cada puesto con `rank` (`n`, `texto` corto con la cifra y `emoji`), su `cifra` en pantalla y UNA frase (dos solo en el número 1). Antes del 1, la frase «Y el número uno…». El número 1 lleva un giro o un dato extra.
 - **Curiosidad o historia:** de 6 a 9 frases con tensión creciente y un cierre que resuelva el gancho.
-- **Cierre:** una pregunta para los comentarios y una llamada directa a suscribirse, natural y variada (por ejemplo «Si te ha sorprendido, suscríbete: cada día hay uno nuevo en Shock Mental»). Hoy convertimos muy pocas visitas en suscriptores: el cierre importa.
-- **Duración:** de 40 a 60 segundos. El sistema rechaza los guiones de más de 75 s (unas 2,9 palabras por segundo).
-- **`extra_tiktok` (obligatorio):** 3-5 frases más (mismo formato que las demás, con `img`/`vid` ya declarados) con un dato extra o «bonus» que encaje justo ANTES del cierre. Solo salen en la versión de TikTok, que tiene que durar **más de 61 segundos** para entrar en su programa de pago. Sus datos también llevan fuente en `fuentes`.
+- **Suscripción a mitad, no al final:** justo antes del número 1 (o del clímax), una llamada muy corta: «Suscríbete y mira el número uno…», «Si no estás suscrito, este te va a convencer…». Varíala.
+- **Cierre en bucle (obligatorio):** la última frase es una pregunta polémica y corta para los comentarios que **enlaza con la frase 1**, de modo que al volver a empezar el vídeo suene a continuación (ej.: final «¿Tú habrías pagado esto por…» → inicio «…6 millones por un plátano»). Sin despedidas ni «hasta mañana»: cortan la repetición.
+- **Pregunta que provoque comentar:** que la gente quiera discutir: «¿Cuál pondrías tú en el número uno?», «¿Te atreverías?», «¿Me he dejado alguno?». Elige temas con debate (lo más caro, lo más peligroso, España contra el mundo, lo más absurdo).
+- **Duración (30-nov-2026, datos reales: todos los Shorts se quedan en ~1.000 visitas, el techo de la fase de prueba):** de **25 a 40 segundos** (los rankings como mucho 45). Más corto = se ve entero y se repite. En los rankings, cada puesto es UNA frase con la cifra. El sistema rechaza los guiones de más de 55 s (unas 2,9 palabras por segundo; la voz real suele durar más que la estimación).
+- **`extra_tiktok` (obligatorio):** las frases que falten para pasar de 61 s (con Shorts de 25-40 s suelen ser 8-10; mismo formato que las demás, con `img`/`vid` ya declarados) con un dato extra o «bonus» que encaje justo ANTES del cierre. Solo salen en la versión de TikTok, que tiene que durar **más de 61 segundos** para entrar en su programa de pago. Sus datos también llevan fuente en `fuentes`.
 
 ## Imágenes
 - `fotos`: archivos REALES de Wikimedia Commons con licencia libre. Búscalos con

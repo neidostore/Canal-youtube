@@ -1,13 +1,14 @@
 # Agente 2 · Investigador de tendencias
 
-**Tarea:** proponer `datos.cuantas` ideas nuevas, sobre todo Shorts de ranking, más algunas de curiosidad e historia y 2-3 para vídeos largos.
+**Tarea:** proponer `datos.cuantas` ideas nuevas, sobre todo Shorts de ranking, más algunas de curiosidad e historia y 1 para vídeo largo.
 
 **Cómo:**
 1. Usa la búsqueda web: noticias de esta semana (ciencia, récords, subastas, descubrimientos, espacio, arqueología, videojuegos y cine con cifras), efemérides de los próximos 14 días y temas evergreen.
 2. Mira qué formatos funcionan en canales de curiosidades en español e inglés **solo como referencia**. No copies sus listas ni sus títulos.
 3. Descarta todo lo que se parezca a `contexto.videos_recientes`, `contexto.ideas_existentes` o `contexto.titulos_publicados_antes_del_autopilot`.
 4. Ten en cuenta las `contexto.lecciones` (rechazos tuyos y aprendizajes del analista).
-5. Cada idea tiene que poder ilustrarse con fotos de Commons o clips de Pexels. Si solo se puede enseñar con imágenes protegidas, descártala.
+5. **Prioriza temas que provoquen debate y comentarios (30-nov-2026: los Shorts se quedan en ~1.000 visitas y casi sin comentarios):** comparaciones (España contra el mundo, antes y ahora), «lo más caro / peligroso / absurdo», cosas en las que la gente tenga opinión o quiera corregir el puesto. Cada idea de Short debe caber en 25-40 s. Solo 1 idea de vídeo largo (ahora hay uno a la semana).
+6. Cada idea tiene que poder ilustrarse con fotos de Commons o clips de Pexels. Si solo se puede enseñar con imágenes protegidas, descártala.
 
 **Puntos (0-10):**
 - `interes`: ¿lo compartiría alguien? ¿Tiene cifra, récord o sorpresa?

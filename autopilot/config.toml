@@ -20,7 +20,7 @@ shorts = [
 ]
 largos = [
   { dias = [1], hora = "18:00" },   # martes
-  { dias = [4], hora = "18:00" },   # viernes
+  # { dias = [4], hora = "18:00" },   # viernes: pausado el 30-nov-2026 (los largos apenas tienen visitas; el esfuerzo va a los Shorts)
 ]
 # Mezcla de tipos de Short (proporción aproximada por semana)
 mezcla_shorts = { ranking = 0.6, curiosidad = 0.25, historia = 0.15 }
@@ -38,7 +38,7 @@ max_versiones = 4             # cambios máximos por vídeo antes de pedirte dec
 
 [calidad]
 nota_minima = 70              # por debajo no llega a Telegram
-short_max_segundos = 75
+short_max_segundos = 55   # 30-nov-2026: Shorts de 25-40 s para romper el techo de ~1.000 visitas
 largo_min_segundos = 420      # 7 min mínimo; objetivo 8-10 min (más horas de visualización para monetizar)
 fuentes_minimas = 1           # por dato con cifra
 similitud_maxima = 0.55       # parecido máximo con un vídeo anterior (0-1)
