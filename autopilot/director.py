@@ -393,10 +393,16 @@ def ciclo(con):
         producir(con, cfg, v)
         con.commit()
     pend = con.execute("SELECT agente, COUNT(*) FROM tareas WHERE estado='pendiente' GROUP BY agente").fetchall()
-    falladas = con.execute("SELECT COUNT(*) FROM tareas WHERE estado='fallida' AND actualizada >= ?",
-                           ((datetime.now(timezone.utc) - timedelta(days=1)).isoformat(),)).fetchone()[0]
-    if falladas:
-        avisar(f"⚠️ {falladas} tarea(s) han fallado en las últimas 24 h. Escribe /panel para ver el estado.")
+    # fallos: se avisa UNA vez por tarea y diciendo cuál (antes se repetía en cada ciclo durante 24 h)
+    avisados = set(ajuste(con, "fallos_avisados") or [])
+    nuevas = [fila(r) for r in con.execute(
+        "SELECT t.id, t.agente, v.titulo, v.tema FROM tareas t LEFT JOIN videos v ON v.id = t.video_id "
+        "WHERE t.estado='fallida' AND t.actualizada >= ?", ((datetime.now(timezone.utc) - timedelta(days=1)).isoformat(),))
+        if r[0] not in avisados]
+    if nuevas:
+        avisar("⚠️ Ha fallado: " + "; ".join(f"{t['agente']} de «{t['titulo'] or t['tema'] or 'sin vídeo'}»" for t in nuevas)
+               + ". Escribe /panel para ver el estado.")
+        ajuste(con, "fallos_avisados", sorted(avisados | {t["id"] for t in nuevas})[-200:])
     try:
         ceo.informes_programados(con, cfg, avisar)
     except Exception as e:
