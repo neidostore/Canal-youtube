@@ -145,9 +145,8 @@ def comentarios_fijados(con, avisar):
             continue
         g["comentario_publicado"] = True
         con.execute("UPDATE videos SET guion=? WHERE id=?", (js(g), v["id"]))
-        avisar(f"📌 He publicado el comentario en «{v['titulo']}». Fíjalo: en la app de YouTube, abre los comentarios del vídeo → "
-               f"⋮ junto al comentario → Fijar. https://youtu.be/{v['youtube_id']}")
-        log(con, "comentario publicado (pendiente de fijar a mano)", agente="community", video_id=v["id"])
+        # 30-nov-2026: el dueño decidió no fijarlos (no es imprescindible) → sin aviso por Telegram
+        log(con, "comentario publicado (sin fijar, por decisión del dueño)", agente="community", video_id=v["id"])
 
 
 # ---------- Community Manager (borradores; publicar requiere tu ✅) ----------
