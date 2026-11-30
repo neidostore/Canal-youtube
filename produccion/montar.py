@@ -700,34 +700,31 @@ def main(carpeta):
         logo_r = RAIZ.parent / marca_v["logo"]
         MK.marca_vertical(mdir / "marca.png", logo_r, marca_v.get("nombre", "SHOCK MENTAL"))
         MK.cierre_vertical(mdir / "cierre.png", logo_r)
-        ult_e = [e for e in escenas if e.get("texto")][-1]; ini = ult_e["ini"] + 0.25; d = t - ini
-        entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{t:.2f}", "-i", str(mdir / "marca.png"), "-loop", "1", "-framerate", str(FPS), "-t", f"{d:.2f}", "-i", str(mdir / "cierre.png")]
-        video_fc += (f";[{n_in + 1}:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,setpts=PTS-STARTPTS+{ini:.3f}/TB[cz];"
-                     f"[vv][cz]overlay=0:0:eof_action=pass[v1];[v1][{n_in}:v]overlay=0:0[vfin]")
+        # Con ffmpeg 9, las capas desplazadas con setpts se pintaban a destiempo (el cierre salía al principio, el logo
+        # desaparecía a ratos). Ahora todas las capas duran el vídeo entero y se encienden con enable=between(t,…).
+        ult_e = [e for e in escenas if e.get("texto")][-1]; ini_c = ult_e["ini"] + 0.25
+        capas_v = []   # (png, desde, hasta, filtro previo)
+
+        def capa(png, desde, hasta, pre="format=rgba"):
+            capas_v.append((png, max(0.0, desde), min(t, hasta), pre))
+
+        capa(mdir / "cierre.png", ini_c, t, f"format=rgba,fade=t=in:st={ini_c:.3f}:d=0.25:alpha=1")
         rk = spec.get("ranking")
         if rk:   # lista de ranking que se va rellenando (5, 4, 3, 2, 1), visible hasta el cierre
-            n_in += 2; revel = {}; tramos = []
+            revel = {}; tramos = []
             for e in escenas:
                 if e.get("rank"):
                     r = e["rank"]; revel = dict(revel); revel[r["n"]] = (r["texto"], r.get("emoji"))
                     tramos.append((e["ini"] + r.get("en", 0.15), dict(revel)))
-            fin_r = ult_e["ini"] + 0.25
-            cad = "[vfin]"
-            for j, (a0, rv) in enumerate(tramos):
-                png = mdir / f"ranking_{j}.png"; MK.ranking_png(png, rk["titulo"], rk.get("puestos", [5, 4, 3, 2, 1]), rv)
-                a1 = tramos[j + 1][0] if j + 1 < len(tramos) else fin_r
-                entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{max(0.1, a1 - a0):.2f}", "-i", str(png)]
-                video_fc = video_fc[:-len("[vfin]")] + f"[r{j}];[{n_in}:v]format=rgba,setpts=PTS-STARTPTS+{a0:.3f}/TB[rk{j}];[r{j}][rk{j}]overlay=0:0:eof_action=pass[vfin]"
-                n_in += 1
             if tramos:   # lista vacía (solo números) hasta el primer puesto; con "desde_frase": 1 el gancho queda limpio (portada)
                 con_texto = [e for e in escenas if e.get("texto")]
                 d0 = rk.get("desde_frase", 0)
                 v0 = con_texto[d0]["ini"] if 0 < d0 < len(con_texto) else 0.0
                 png = mdir / "ranking_vacio.png"; MK.ranking_png(png, rk["titulo"], rk.get("puestos", [5, 4, 3, 2, 1]), {})
-                entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{max(0.1, tramos[0][0] - v0):.2f}", "-i", str(png)]
-                video_fc = video_fc[:-len("[vfin]")] + (f"[rv];[{n_in}:v]format=rgba,setpts=PTS-STARTPTS+{v0:.3f}/TB[rvp];"
-                                                        f"[rv][rvp]overlay=0:0:eof_action=pass[vfin]")
-                n_in += 1
+                capa(png, v0, tramos[0][0])
+            for j, (a0, rv) in enumerate(tramos):
+                png = mdir / f"ranking_{j}.png"; MK.ranking_png(png, rk["titulo"], rk.get("puestos", [5, 4, 3, 2, 1]), rv)
+                capa(png, a0, tramos[j + 1][0] if j + 1 < len(tramos) else ini_c)
         nm = 0
         for e in escenas:      # Shorts: anotaciones (emojis, etiquetas, flechas…) con coordenadas relativas a la pantalla
             for j, m in enumerate(e.get("marcas", [])):
@@ -736,14 +733,19 @@ def main(carpeta):
                 ini = e["ini"] + m.get("en", 0.4 + 0.45 * j); d = e["ini"] + e["dur"] - ini - 0.05
                 if d < 0.3:
                     continue
-                entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.2f}", "-i", str(png)]
-                video_fc = video_fc[:-len("[vfin]")] + (f"[mv{nm}];[{n_in}:v]format=rgba,fade=t=in:st=0:d=0.15:alpha=1,fade=t=out:st={d - 0.12:.2f}:d=0.12:alpha=1,"
-                                                        f"setpts=PTS-STARTPTS+{ini:.3f}/TB[mk{nm}];[mv{nm}][mk{nm}]overlay=0:0:eof_action=pass[vfin]")
-                n_in += 1
+                capa(png, ini, ini + d, f"format=rgba,fade=t=in:st={ini:.3f}:d=0.15:alpha=1,fade=t=out:st={ini + d - 0.12:.3f}:d=0.12:alpha=1")
+        capa(mdir / "marca.png", 0, t)   # el logo y el nombre del canal, encima de todo y TODO el rato (también en la portada)
+        cad = "vv"
+        for j, (png, desde, hasta, pre) in enumerate(capas_v):
+            entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{t:.2f}", "-i", str(png)]
+            video_fc += (f";[{n_in}:v]{pre}[q{j}];[{cad}][q{j}]overlay=0:0:enable='between(t,{desde:.3f},{hasta:.3f})'"
+                         f"[w{j}]")
+            cad = f"w{j}"; n_in += 1
+        video_fc += f";[{cad}]null[vfin]"
     sh("ffmpeg", "-y", *entradas,
        "-filter_complex", video_fc, "-map", "[vfin]" if (MARCO or marca_v) else "[vv]", "-map", "1:a",
        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-       "-c:a", "aac", "-b:a", "192k", "-shortest", str(salida / "video.mp4"))
+       "-c:a", "aac", "-b:a", "192k", "-shortest", "-t", f"{t:.3f}", str(salida / "video.mp4"))   # -t: con ffmpeg 9, -shortest solo no corta (salían ~27 s de más)
     caps = [(e["ini"], e["bloque"]) for e in escenas if e.get("bloque")]
     (salida / "capitulos.txt").write_text("".join(f"{int(a//60):02d}:{int(a%60):02d} {n}\n" for a, n in caps))
     print(f"OK: {salida / 'video.mp4'}  ({t/60:.1f} min, {len(escenas)} escenas)")
