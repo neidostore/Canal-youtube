@@ -315,7 +315,14 @@ async function manejar(upd, env) {
       return decir(env, `«${esc(it.titulo)}» ya está ${ESTADOS[it.estado] || it.estado}.`);
     const quitarBotones = () => tg(env, "editMessageReplyMarkup", {
       chat_id: cb.message.chat.id, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } });
-    if (accion === "ok") return aprobar(env, it, quitarBotones);
+    if (accion === "ok") {   // si el Short va a TikTok, antes se eligen sus ajustes (normas de la Content Posting API)
+      if (it.tiktok_info && !it.tiktok) {
+        const b = tiktokBorrador(it);
+        return decir(env, panelTexto(it, b), { reply_markup: panelBotones(it, b) });
+      }
+      return aprobar(env, it, quitarBotones);
+    }
+    if (["tp", "tt", "tok", "tx"].includes(accion)) return accionTikTok(env, it, accion, extra, cb.message, quitarBotones);
     if (accion === "cam") {
       it.estado = "esperando_cambios"; await putItem(env, it);
       await guardar(env, "esperando", id);
@@ -439,6 +446,74 @@ async function programarEnYouTube(env, it) {
   });
   if (!r.ok) throw new Error(`YouTube respondió ${r.status}: ${(await r.text()).slice(0, 300)}`);
 }
+// ---------- TikTok: pantalla previa a publicar (normas de la Content Posting API de TikTok) ----------
+// Se ve la cuenta de destino, el vídeo y su texto; el dueño elige quién puede verlo (sin opción por defecto), si permite
+// comentarios/dúo/stitch (nada marcado de entrada), si es contenido comercial, y acepta la confirmación de uso de música.
+const PRIV = { PUBLIC_TO_EVERYONE: "🌍 Todo el mundo", MUTUAL_FOLLOW_FRIENDS: "👥 Amigos", FOLLOWER_OF_CREATOR: "➕ Seguidores", SELF_ONLY: "🔒 Solo yo" };
+const tiktokBorrador = (it) => it.tiktok_borrador ||
+  { privacidad: null, comentarios: false, duo: false, stitch: false, comercial: false, marca_propia: false, marca_ajena: false };
+function panelTexto(it, b) {
+  const inf = it.tiktok_info, ck = (x) => (x ? "☑️" : "⬜"), dur = Math.round(it.duracion_tiktok || it.duracion || 0);
+  let t = `🎵 <b>Publicar en TikTok</b>\nCuenta: <b>${esc(inf.nombre)}</b>\n` +
+    `Vídeo: «${esc(it.titulo)}» · ${dur} s` + (inf.max_dur ? ` (máximo de tu cuenta: ${inf.max_dur} s)` : "") + "\n" +
+    `Texto: ${esc(it.tiktok_titulo || it.titulo)}\n` + `Hora: ${esc(fechaTexto(it.fecha_utc))} (a la vez que YouTube)\n\n` +
+    `<b>¿Quién puede verlo?</b> ${b.privacidad ? esc(PRIV[b.privacidad] || b.privacidad) : "— elige una opción —"}\n` +
+    `<b>Permitir:</b> ${ck(b.comentarios)} comentarios · ${ck(b.duo)} dúo · ${ck(b.stitch)} stitch\n` +
+    `<b>Contenido comercial:</b> ${b.comercial ? "sí" : "no"}` +
+    (b.comercial ? ` (${ck(b.marca_propia)} tu marca · ${ck(b.marca_ajena)} contenido de marca)` : "") + "\n\n";
+  if (b.comercial && b.marca_ajena) t += "Tu vídeo se etiquetará como «Colaboración pagada».\n";
+  else if (b.comercial && b.marca_propia) t += "Tu vídeo se etiquetará como «Contenido promocional».\n";
+  return t + "Al publicar, aceptas la <a href=\"https://www.tiktok.com/legal/page/global/music-usage-confirmation/en\">Confirmación de uso de música</a>" +
+    (b.comercial && b.marca_ajena ? " y la <a href=\"https://www.tiktok.com/legal/page/global/bc-policy/en\">Política de contenido de marca</a>" : "") +
+    " de TikTok.\nCuando se publique, TikTok puede tardar unos minutos en procesarlo y mostrarlo en tu perfil.";
+}
+function panelBotones(it, b) {
+  const inf = it.tiktok_info, ck = (x) => (x ? "☑️ " : "⬜ ");
+  const priv = (inf.privacidades || []).map((p) => ({ text: (b.privacidad === p ? "🔘 " : "⚪ ") + (PRIV[p] || p), callback_data: `tp:${it.id}:${p}` }));
+  const filas = [];
+  for (let i = 0; i < priv.length; i += 2) filas.push(priv.slice(i, i + 2));
+  const inter = [];
+  if (!inf.comentarios_off) inter.push({ text: ck(b.comentarios) + "Comentarios", callback_data: `tt:${it.id}:c` });
+  if (!inf.duo_off) inter.push({ text: ck(b.duo) + "Dúo", callback_data: `tt:${it.id}:d` });
+  if (!inf.stitch_off) inter.push({ text: ck(b.stitch) + "Stitch", callback_data: `tt:${it.id}:s` });
+  if (inter.length) filas.push(inter);
+  filas.push([{ text: ck(b.comercial) + "Contenido comercial", callback_data: `tt:${it.id}:m` }]);
+  if (b.comercial) filas.push([{ text: ck(b.marca_propia) + "Tu marca", callback_data: `tt:${it.id}:mp` },
+                               { text: ck(b.marca_ajena) + "Contenido de marca", callback_data: `tt:${it.id}:ma` }]);
+  filas.push([{ text: "✅ PUBLICAR EN YOUTUBE Y TIKTOK", callback_data: `tok:${it.id}` }]);
+  filas.push([{ text: "📺 Solo YouTube (sin TikTok)", callback_data: `tx:${it.id}` }]);
+  return { inline_keyboard: filas };
+}
+async function accionTikTok(env, it, accion, extra, msg, quitarBotones) {
+  if (!it.tiktok_info) return decir(env, "Este vídeo no va a TikTok.");
+  const b = tiktokBorrador(it);
+  if (accion === "tp") { b.privacidad = extra; if (extra === "SELF_ONLY") b.marca_ajena = false; }
+  if (accion === "tt") {
+    const k = { c: "comentarios", d: "duo", s: "stitch", m: "comercial", mp: "marca_propia", ma: "marca_ajena" }[extra];
+    if (k) b[k] = !b[k];
+    if (k === "comercial" && !b.comercial) { b.marca_propia = false; b.marca_ajena = false; }
+    if (k === "marca_ajena" && b.marca_ajena && b.privacidad === "SELF_ONLY") {
+      b.marca_ajena = false;
+      await decir(env, "El contenido de marca no puede publicarse como «Solo yo». Elige otra visibilidad.");
+    }
+  }
+  if (accion === "tx") { it.tiktok = { omitir: true }; await putItem(env, it); return aprobar(env, it, quitarBotones); }
+  if (accion === "tok") {
+    if (!b.privacidad) return decir(env, "Elige primero quién puede verlo en TikTok.");
+    if (b.comercial && !b.marca_propia && !b.marca_ajena)
+      return decir(env, "Si es contenido comercial, marca «Tu marca», «Contenido de marca» o las dos.");
+    const dur = it.duracion_tiktok || it.duracion || 0;
+    if (it.tiktok_info.max_dur && dur > it.tiktok_info.max_dur)
+      return decir(env, `Este vídeo dura ${Math.round(dur)} s y tu cuenta de TikTok admite ${it.tiktok_info.max_dur} s. Pulsa «Solo YouTube».`);
+    it.tiktok = { ...b, confirmado: new Date().toISOString() }; it.tiktok_borrador = b;
+    await putItem(env, it);
+    return aprobar(env, it, quitarBotones);
+  }
+  it.tiktok_borrador = b; await putItem(env, it);
+  return tg(env, "editMessageText", { chat_id: msg.chat.id, message_id: msg.message_id, text: panelTexto(it, b),
+    parse_mode: "HTML", disable_web_page_preview: true, reply_markup: panelBotones(it, b) });
+}
+
 async function aprobar(env, it, quitarBotones) {
   if (!it.fecha_utc || Date.parse(it.fecha_utc) < Date.now() + 20 * 60 * 1000) it.fecha_utc = await hueco(env, it.tipo, it.id);
   if (it.prueba || !it.youtube_id) {
@@ -491,7 +566,7 @@ async function pc(url, req, env) {
   }
   if (ruta === "revision") {         // el PC ya mandó el vídeo; aquí va la ficha con los botones
     const previo = await getItem(env, cuerpo.id);
-    const it = { ...(previo || {}), ...cuerpo, estado: "revision", cambios: [],
+    const it = { ...(previo || {}), ...cuerpo, estado: "revision", cambios: [], tiktok: null, tiktok_borrador: null,   // versión nueva: se vuelve a elegir
       version: cuerpo.version || (previo ? (previo.version || 1) + 1 : 1), enviado: new Date().toISOString() };
     if (previo && previo.cambios && previo.cambios.length) it.cambios_anteriores = [...(previo.cambios_anteriores || []), ...previo.cambios];
     await putItem(env, it);

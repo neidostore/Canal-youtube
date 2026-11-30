@@ -89,6 +89,9 @@ def sincronizar(con, cfg):
         if not it or it.get("version") != v["version"]:
             continue
         e = it.get("estado")
+        if it.get("tiktok") and (v["guion"] or {}).get("tiktok_opciones") != it["tiktok"]:   # ajustes de TikTok elegidos en Telegram
+            g = v["guion"]; g["tiktok_opciones"] = it["tiktok"]
+            con.execute("UPDATE videos SET guion=? WHERE id=?", (js(g), v["id"]))
         if e in ("programado", "aprobado") and v["estado"] != e:
             estado_video(con, v["id"], e, fecha_sugerida=it.get("fecha_utc"))
             log(con, f"aprobado por ti (versión {v['version']}) → {it.get('fecha_utc')}", video_id=v["id"])
@@ -294,6 +297,21 @@ def devolver(con, cfg, v, motivos):
     log(con, f"devuelto al guionista: {motivos}", agente="calidad", video_id=v["id"])
 
 
+def _extra_tiktok(v: dict, g: dict, carpeta: Path) -> dict:
+    """Con publicación directa en TikTok, la ficha lleva lo que exige su pantalla previa (cuenta, privacidades, límites)."""
+    from . import tiktok as TT
+    if v["formato"] != "short" or not TT.directo():
+        return {}
+    try:
+        from .distribucion import titulo_tiktok
+        larga = carpeta / "salida" / "video_tiktok.mp4"
+        return {"tiktok_info": TT.creator_info(), "tiktok_titulo": titulo_tiktok(g),
+                "duracion_tiktok": round(calidad.duracion(larga)) if larga.exists() else None}
+    except Exception as e:   # sin datos de TikTok la ficha sale normal y TikTok irá por Telegram
+        print(f"sin datos de TikTok para la ficha: {e}")
+        return {}
+
+
 def enviar_revision(con, cfg, vid: str):
     v = fila(con.execute("SELECT * FROM videos WHERE id=?", (vid,)).fetchone())
     g, carpeta = v["guion"], REPO / v["carpeta"]
@@ -358,7 +376,7 @@ def enviar_revision(con, cfg, vid: str):
         "avisos_calidad": avisos, "nota_voz": loc.get("nota"), "nota_visual": mz.get("nota"),
         "perfil_voz": g.get("perfil_voz") or perfil_actual().get("letra"), "plataformas": plataformas, "recomendacion": recomendacion,
         "miniaturas": [{"id": x["id"], "idea": x.get("idea", ""), "nota": x.get("nota")} for x in conceptos],
-        "miniatura_elegida": mz.get("elegida"),
+        "miniatura_elegida": mz.get("elegida"), **_extra_tiktok(v, g, carpeta),
     })
     estado_video(con, vid, "revision", fecha_sugerida=h["fecha_utc"])
     log(con, f"enviado a Telegram (versión {v['version']}) para {h['fecha_texto']}", agente="publicador", video_id=vid)

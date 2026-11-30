@@ -15,7 +15,8 @@ def main():
     TT.conf = lambda: {"modo": "directo"}   # la prueba cubre la subida por API; el envío por Telegram (inbox) no se prueba aquí
     fallar = {"n": 2}
 
-    def publicar_falso(video, titulo):
+    def publicar_falso(video, titulo, opciones=None):
+        assert opciones and opciones["privacidad"] == "PUBLIC_TO_EVERYONE"   # usa lo elegido en Telegram
         subidas.append(titulo)
         if fallar["n"] > 0:
             fallar["n"] -= 1
@@ -23,7 +24,8 @@ def main():
         return {"publish_id": "P1", "modo": "inbox"}
     TT.publicar = publicar_falso
     with nucleo.db() as con:
-        g = {"titulo": "Pagó 6 millones por un plátano 🍌 #shorts", "etiquetas": ["arte", "subastas"]}
+        g = {"titulo": "Pagó 6 millones por un plátano 🍌 #shorts", "etiquetas": ["arte", "subastas"],
+             "tiktok_opciones": {"privacidad": "PUBLIC_TO_EVERYONE", "comentarios": True}}
         con.execute("INSERT INTO videos (id, formato, estado, version, carpeta, guion, titulo) VALUES (?,?,?,?,?,?,?)",
                     ("s1", "short", "programado", 2, "x", json.dumps(g), g["titulo"]))
         v = nucleo.fila(con.execute("SELECT * FROM videos WHERE id='s1'").fetchone())
@@ -60,6 +62,14 @@ def main():
         con.execute("UPDATE videos SET version=2 WHERE id='s3'")
         D.ejecutar(con, avisos.append)
         assert con.execute("SELECT estado FROM publicaciones WHERE video_id='s3' AND plataforma='tiktok'").fetchone()[0] == "cancelado"; ok += 1
+        # «Solo YouTube» elegido en Telegram → TikTok se omite sin subir nada
+        g4 = {**g, "tiktok_opciones": {"omitir": True}}
+        con.execute("INSERT INTO videos (id, formato, estado, version, carpeta, guion, titulo) VALUES (?,?,?,?,?,?,?)",
+                    ("s4", "short", "programado", 1, "x", json.dumps(g4), "solo yt"))
+        D.preparar(con, nucleo.fila(con.execute("SELECT * FROM videos WHERE id='s4'").fetchone()), hora, "YT4")
+        n = len(subidas); D.ejecutar(con, avisos.append)
+        assert con.execute("SELECT estado FROM publicaciones WHERE video_id='s4' AND plataforma='tiktok'").fetchone()[0] == "omitido" \
+            and len(subidas) == n; ok += 1
         # informe del CEO
         txt = ceo.informe(con, nucleo.config(), "semanal")
         assert "Informe semanal" in txt and "Objetivo 200" in txt; ok += 1

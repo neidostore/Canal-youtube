@@ -99,20 +99,40 @@ def _post(ruta: str, cuerpo: dict) -> dict:
     return r.get("data", {})
 
 
-def publicar(video: Path, titulo: str) -> dict:
-    """Sube el MISMO archivo aprobado (sin marcas de agua). Devuelve {publish_id, modo}."""
+def directo() -> bool:
+    return conf().get("modo") == "directo" and conectado()
+
+
+def creator_info() -> dict:
+    """Lo que la ficha de Telegram debe enseñar antes de publicar (normas de TikTok): cuenta, privacidades, límites."""
+    i = _post("/post/publish/creator_info/query/", {})
+    return {"nombre": i.get("creator_nickname") or i.get("creator_username") or conf().get("cuenta"),
+            "avatar": i.get("creator_avatar_url"), "privacidades": i.get("privacy_level_options", []),
+            "max_dur": i.get("max_video_post_duration_sec"), "comentarios_off": bool(i.get("comment_disabled")),
+            "duo_off": bool(i.get("duet_disabled")), "stitch_off": bool(i.get("stitch_disabled"))}
+
+
+def publicar(video: Path, titulo: str, opciones: dict | None = None) -> dict:
+    """Sube el MISMO archivo aprobado (sin marcas de agua). Devuelve {publish_id, modo}.
+    En modo directo, `opciones` son las que eligió el dueño en Telegram (privacidad, interacciones, contenido comercial)."""
     c = conf()
     tam = video.stat().st_size
     if tam > 64 * 1024 * 1024:
         raise RuntimeError("vídeo de más de 64 MB: hace falta subirlo por trozos")   # los Shorts del canal pesan ~20-30 MB
     fuente = {"source": "FILE_UPLOAD", "video_size": tam, "chunk_size": tam, "total_chunk_count": 1}
     if c.get("modo") == "directo":
-        info = _post("/post/publish/creator_info/query/", {})
-        privacidad = c.get("privacidad")        # la elige el gerente expresamente (sin valor por defecto)
+        o = opciones or {}
+        info = _post("/post/publish/creator_info/query/", {})   # se vuelve a consultar justo antes de publicar
+        privacidad = o.get("privacidad")         # la elige el dueño en Telegram (sin valor por defecto)
         if privacidad not in info.get("privacy_level_options", []):
             raise RuntimeError(f"privacidad «{privacidad}» no permitida; opciones: {info.get('privacy_level_options')}")
-        d = _post("/post/publish/video/init/", {"post_info": {"title": titulo[:2200], "privacy_level": privacidad,
-                  "disable_comment": False, "disable_duet": False, "disable_stitch": False}, "source_info": fuente})
+        d = _post("/post/publish/video/init/", {"post_info": {
+            "title": titulo[:2200], "privacy_level": privacidad,
+            "disable_comment": not o.get("comentarios") or bool(info.get("comment_disabled")),
+            "disable_duet": not o.get("duo") or bool(info.get("duet_disabled")),
+            "disable_stitch": not o.get("stitch") or bool(info.get("stitch_disabled")),
+            "brand_organic_toggle": bool(o.get("comercial") and o.get("marca_propia")),
+            "brand_content_toggle": bool(o.get("comercial") and o.get("marca_ajena"))}, "source_info": fuente})
     else:
         d = _post("/post/publish/inbox/video/init/", {"source_info": fuente})
     with open(video, "rb") as fh:

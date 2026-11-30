@@ -127,5 +127,31 @@ ok((await pc("tiktok_code")).auth === null, "el código de TikTok se entrega una
 await msg("/tiktok"); ok(ultimo().includes("Nunca me des tu contraseña"), "/tiktok explica la conexión segura");
 await msg("/organigrama"); ok(ultimo().includes("CEO"), "/organigrama");
 
+// TikTok (publicación directa): antes de aprobar se eligen los ajustes, sin nada marcado de entrada
+const tinfo = { nombre: "SHOCK MENTAL", privacidades: ["PUBLIC_TO_EVERYONE", "FOLLOWER_OF_CREATOR", "SELF_ONLY"], max_dur: 600, duo_off: true };
+await pc("revision", { id: "t1", tipo: "short", version: 1, titulo: "Medusa", descripcion: "d", fecha_utc: h.fecha_utc, prueba: true,
+  duracion: 56, tiktok_info: tinfo, tiktok_titulo: "¿Un animal que no muere? #curiosidades" });
+await esperar();
+await boton("ok:t1:1");
+let pan = ultimoB(); let cbs = pan.reply_markup.inline_keyboard.flat().map((b) => b.callback_data);
+ok(pan.text.includes("SHOCK MENTAL") && pan.text.includes("elige una opción") && pan.text.includes("Confirmación de uso de música"),
+  "panel de TikTok: cuenta, privacidad sin elegir y confirmación de música");
+ok(cbs.includes("tp:t1:SELF_ONLY") && !cbs.some((c) => c === "tt:t1:d") && cbs.includes("tt:t1:c") && cbs.includes("tok:t1"),
+  "opciones de privacidad de la cuenta; sin dúo si la cuenta lo tiene desactivado");
+ok(JSON.parse(kv.get("item:t1")).estado === "revision", "abrir el panel todavía NO aprueba");
+await boton("tok:t1"); ok(ultimo().includes("Elige primero"), "no se puede publicar sin elegir quién lo ve");
+await boton("tp:t1:PUBLIC_TO_EVERYONE"); await boton("tt:t1:c"); await boton("tt:t1:m");
+await boton("tok:t1"); ok(ultimo().includes("Tu marca"), "contenido comercial exige marcar tipo");
+await boton("tt:t1:mp");
+const edit = enviados.filter((e) => e.m === "editMessageText").at(-1).b;
+ok(edit.text.includes("Contenido promocional") && edit.text.includes("☑️ comentarios"), "el panel se actualiza con lo elegido");
+await boton("tok:t1");
+const t1 = JSON.parse(kv.get("item:t1"));
+ok(t1.estado === "aprobado" && t1.tiktok.privacidad === "PUBLIC_TO_EVERYONE" && t1.tiktok.comentarios && !t1.tiktok.duo && t1.tiktok.marca_propia,
+  "confirmar aprueba y guarda los ajustes de TikTok");
+await pc("revision", { id: "t2", tipo: "short", version: 1, titulo: "Otro", descripcion: "d", fecha_utc: h.fecha_utc, prueba: true, tiktok_info: tinfo });
+await esperar(); await boton("ok:t2:1"); await boton("tx:t2");
+ok(JSON.parse(kv.get("item:t2")).tiktok.omitir === true && JSON.parse(kv.get("item:t2")).estado === "aprobado", "«Solo YouTube» aprueba sin TikTok");
+
 console.log(fallos ? `\n${fallos} FALLOS` : "\nTODO OK");
 process.exitCode = fallos ? 1 : 0;

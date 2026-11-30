@@ -76,7 +76,13 @@ def ejecutar(con, avisar):
             salida = REPO / v["carpeta"] / "salida"
             larga = salida / "video_tiktok.mp4"   # versión de más de 61 s (Creator Rewards), si existe
             archivo = larga if larga.exists() else salida / "video.mp4"
-            if TT.conf().get("modo", "inbox") == "inbox":
+            opciones = (v["guion"] or {}).get("tiktok_opciones")
+            if opciones and opciones.get("omitir"):   # en Telegram elegiste «Solo YouTube»
+                con.execute("UPDATE publicaciones SET estado='omitido', actualizado=? WHERE video_id=? AND plataforma='tiktok'",
+                            (ahora(), p["video_id"]))
+                continue
+            if TT.conf().get("modo", "inbox") == "inbox" or not opciones:
+                # Sin publicación directa (o sin los ajustes elegidos en Telegram) no se publica nada en TikTok por API:
                 # la app de TikTok sigue en «sandbox»: sus borradores nunca llegan (se quedan «procesando»).
                 # Hasta que TikTok apruebe la app, el vídeo y el texto van por Telegram y el dueño lo sube con «Crear».
                 enviar_por_telegram(v, archivo, titulo_tiktok(v["guion"]))
@@ -84,7 +90,7 @@ def ejecutar(con, avisar):
                             "actualizado=? WHERE video_id=? AND plataforma='tiktok'", (ahora(), ahora(), p["video_id"]))
                 log(con, "TikTok: vídeo y texto enviados por Telegram para subirlo a mano", agente="tiktok", video_id=p["video_id"])
                 continue
-            r = TT.publicar(archivo, titulo_tiktok(v["guion"]))
+            r = TT.publicar(archivo, titulo_tiktok(v["guion"]), opciones)
             dif = round((datetime.now(timezone.utc) - hora).total_seconds() / 60)
             estado = "en_borradores" if r["modo"] == "inbox" else "publicado"
             con.execute("UPDATE publicaciones SET estado=?, id_externo=?, hora_real=?, intentos=intentos+1, error=NULL, actualizado=? "
