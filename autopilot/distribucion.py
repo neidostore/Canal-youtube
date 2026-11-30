@@ -31,6 +31,24 @@ def titulo_tiktok(g: dict) -> str:
     return f"{t} " + " ".join("#" + x.replace(" ", "") for x in tags) + " #curiosidades #shockmental"
 
 
+def enviar_por_telegram(v: dict, archivo: Path, texto: str):
+    """Manda al dueño el vídeo de TikTok (comprimido si pasa de los 50 MB de los bots de Telegram) y el texto aparte."""
+    import subprocess
+    from .director import RV
+    envio = archivo
+    if archivo.stat().st_size > 48 * 1024 * 1024:
+        envio = archivo.with_name("tiktok_telegram.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(archivo), "-c:v", "libx264", "-crf", "25", "-preset", "medium",
+                        "-c:a", "copy", "-movflags", "+faststart", str(envio)], check=True)
+    c = RV.conf()
+    with open(envio, "rb") as fh:
+        RV.tg(c, "sendVideo", data={"chat_id": c["dueno_id"], "supports_streaming": "true",
+                                    "caption": f"🎵 TikTok · «{v['titulo']}»\nGuárdalo (⋮ → Guardar en la galería) y súbelo con + Crear. "
+                                               "El texto para pegar va en el mensaje siguiente."},
+              files={"video": (f"{v['id']}_tiktok.mp4", fh, "video/mp4")})
+    RV.tg(c, "sendMessage", data={"chat_id": c["dueno_id"], "text": texto})
+
+
 def ejecutar(con, avisar):
     """Publica en TikTok lo que ya ha llegado a su hora; marca YouTube como publicado cuando pasa su hora."""
     ahora_dt = datetime.now(timezone.utc)
@@ -57,7 +75,16 @@ def ejecutar(con, avisar):
         try:
             salida = REPO / v["carpeta"] / "salida"
             larga = salida / "video_tiktok.mp4"   # versión de más de 61 s (Creator Rewards), si existe
-            r = TT.publicar(larga if larga.exists() else salida / "video.mp4", titulo_tiktok(v["guion"]))
+            archivo = larga if larga.exists() else salida / "video.mp4"
+            if TT.conf().get("modo", "inbox") == "inbox":
+                # la app de TikTok sigue en «sandbox»: sus borradores nunca llegan (se quedan «procesando»).
+                # Hasta que TikTok apruebe la app, el vídeo y el texto van por Telegram y el dueño lo sube con «Crear».
+                enviar_por_telegram(v, archivo, titulo_tiktok(v["guion"]))
+                con.execute("UPDATE publicaciones SET estado='enviado_telegram', hora_real=?, intentos=intentos+1, error=NULL, "
+                            "actualizado=? WHERE video_id=? AND plataforma='tiktok'", (ahora(), ahora(), p["video_id"]))
+                log(con, "TikTok: vídeo y texto enviados por Telegram para subirlo a mano", agente="tiktok", video_id=p["video_id"])
+                continue
+            r = TT.publicar(archivo, titulo_tiktok(v["guion"]))
             dif = round((datetime.now(timezone.utc) - hora).total_seconds() / 60)
             estado = "en_borradores" if r["modo"] == "inbox" else "publicado"
             con.execute("UPDATE publicaciones SET estado=?, id_externo=?, hora_real=?, intentos=intentos+1, error=NULL, actualizado=? "

@@ -6,7 +6,7 @@ compatibility_date = "2026-11-01"
 workers_dev = true
 
 [vars]
-AUDITADO = "no"   # cambiar a "si" cuando Google apruebe la auditoría de la API
+AUDITADO = "si"   # 30-nov-2026: comprobado con 3 Shorts que YouTube los publica solo a su hora (publishAt) sin auditoría
 
 [triggers]
 crons = ["*/15 * * * *"]   # avisos de publicación cada 15 minutos

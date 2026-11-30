@@ -12,6 +12,7 @@ def main():
     avisos, subidas = [], []
     ok = 0
     TT.conectado = lambda: True
+    TT.conf = lambda: {"modo": "directo"}   # la prueba cubre la subida por API; el envío por Telegram (inbox) no se prueba aquí
     fallar = {"n": 2}
 
     def publicar_falso(video, titulo):
