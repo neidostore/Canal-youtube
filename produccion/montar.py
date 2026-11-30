@@ -631,7 +631,10 @@ def main(carpeta):
     for k, (f, vol) in enumerate(pistas_extra, start=1):
         bucle = ["-stream_loop", "-1"] if "musica" in str(f) else []
         ent_a += [*bucle, "-i", str(f)]
-        fade = f",afade=t=in:d=2,afade=t=out:st={max(0, t-3):.2f}:d=3" if bucle else ""
+        # Shorts: música a tope desde el fotograma 0 y sin fundido largo al final, para que el bucle no se note
+        # (30-nov-2026: el 70 % deslizaba en el primer segundo). Largos: fundidos suaves de siempre.
+        fade = ((",afade=t=in:d=0.05,afade=t=out:st=" + f"{max(0, t-0.4):.2f}:d=0.4") if vertical else
+                f",afade=t=in:d=2,afade=t=out:st={max(0, t-3):.2f}:d=3") if bucle else ""
         mezcla += f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},atrim=0:{t:.2f}{fade}[x{k}];"
         etiquetas.append(f"[x{k}]")
     mezcla += "".join(etiquetas) + f"amix=inputs={len(etiquetas)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]"

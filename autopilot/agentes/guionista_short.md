@@ -4,7 +4,11 @@
 
 ## Estructura
 - **Frase 1, el gancho (≤ 18 palabras):** el dato más fuerte, con cifra o imagen potente, **dicho en el primer segundo**. Nada de «hoy te voy a contar».
-- **Ranking:** frase 2 «Ranking: …». Después, del 5 al 1, cada puesto con `rank` (`n`, `texto` corto con la cifra y `emoji`), su `cifra` en pantalla y UNA frase (dos solo en el número 1). Antes del 1, la frase «Y el número uno…». El número 1 lleva un giro o un dato extra.
+- **Dato real (30-nov-2026, Short de los tiburones):** el 70,7 % desliza sin quedarse y, de los que se quedan, casi la mitad se va entre el segundo 4 y el 7, justo después del gancho, cuando llega la frase de presentación. Por eso:
+  - la frase 1 empieza YA con lo más fuerte: sin presentación ni contexto, y con una imagen que se entienda en medio segundo;
+  - **prohibida la frase de presentación** («Ranking: …», «Hoy vemos…», «Te cuento…»). La frase 2 ya es el número 5 o el primer giro de la historia;
+  - cada 3-4 segundos tiene que pasar algo nuevo: una cifra, una imagen o una sorpresa.
+- **Ranking:** justo después del gancho, del 5 al 1, cada puesto con `rank` (`n`, `texto` corto con la cifra y `emoji`), su `cifra` en pantalla y UNA frase (dos solo en el número 1). Antes del 1, la frase «Y el número uno…». El número 1 lleva un giro o un dato extra.
 - **Curiosidad o historia:** de 6 a 9 frases con tensión creciente y un cierre que resuelva el gancho.
 - **Suscripción a mitad, no al final:** justo antes del número 1 (o del clímax), una llamada muy corta: «Suscríbete y mira el número uno…», «Si no estás suscrito, este te va a convencer…». Varíala.
 - **Cierre en bucle (obligatorio):** la última frase es una pregunta polémica y corta para los comentarios que **enlaza con la frase 1**, de modo que al volver a empezar el vídeo suene a continuación (ej.: final «¿Tú habrías pagado esto por…» → inicio «…6 millones por un plátano»). Sin despedidas ni «hasta mañana»: cortan la repetición.
