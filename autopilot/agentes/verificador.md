@@ -11,6 +11,10 @@
    - `dudoso`: las fuentes no coinciden, solo hay fuentes flojas o la cifra está redondeada de forma engañosa.
    - `falso`: las fuentes dicen otra cosa.
 5. En `nota`, explica el problema y la versión correcta.
+6. **Las imágenes también son datos.** Para cada frase que nombra algo concreto (modelo, obra, animal, lugar, persona),
+   mira su `img`/`vid` en `fotos`/`clips`. Añade un dato «imagen de <elemento>» que solo es `verificado` si el título
+   del archivo de Commons corresponde a ESE elemento exacto. Si es un clip genérico de Pexels, o la foto de otro
+   modelo, márcalo `falso` (nota: «la imagen no muestra <elemento>; busca una foto de <elemento> en Commons»).
 
 **Shorts reciclados de un largo:** si existe `datos.verificacion_del_largo`, esos datos ya se comprobaron. Reutiliza esas fuentes para los datos que coincidan tal cual (no hace falta volver a buscarlos) y comprueba con la web solo lo que sea nuevo o esté redondeado de otra forma.
 

@@ -18,6 +18,13 @@
   `python -c "from autopilot import medios; print(medios.buscar_pexels(r'regex'))"`.
 - Cada frase lleva `img` o `vid` (listas de 1-2 nombres). Cambia de imagen como mucho cada 2 frases.
 - La frase 1 debe tener la imagen más llamativa, porque será la portada.
+- **REGLA OBLIGATORIA (pedida por el dueño, 30-nov-2026): lo que se nombra es lo que se ve.** Cuando una frase nombra
+  algo concreto (un modelo de moto o coche, un cuadro, un animal, un edificio, una persona, un lugar), esa frase lleva
+  una FOTO de ESE elemento exacto (mismo modelo y, si importa, misma generación). Nunca un clip genérico ni la foto
+  de otro modelo parecido. En los rankings, cada puesto lleva la foto de su propio elemento.
+  - Comprueba el título del archivo de Commons: debe nombrar el mismo modelo/elemento.
+  - Si no existe foto libre de algún puesto, NO entregues ese guion: cambia el enfoque o el tema y explícalo en `autoevaluacion`.
+  - Los clips de Pexels solo valen para frases sin un elemento concreto (ambiente, transiciones, la frase final).
 
 ## Escrito para hablarse (Voice Director)
 - `t` es el subtítulo. En `voz` puedes poner la versión hablada de esa misma frase, con las mismas palabras y mejor dirigida:
