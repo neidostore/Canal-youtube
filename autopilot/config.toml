@@ -23,7 +23,7 @@ largos = [
   # { dias = [4], hora = "18:00" },   # viernes: pausado el 30-nov-2026 (los largos apenas tienen visitas; el esfuerzo va a los Shorts)
 ]
 # Mezcla de tipos de Short (proporción aproximada por semana)
-mezcla_shorts = { ranking = 0.6, curiosidad = 0.25, historia = 0.15 }
+mezcla_shorts = { ranking = 0.5, curiosidad = 0.4, historia = 0.1 }   # 1-dic-2026: + «¿Sabías que…?»
 # Fechas ya ocupadas por vídeos programados a mano (UTC). El sistema no publica nada a esas horas.
 reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z", "2026-12-04T18:00:00.000Z"]
 cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido aprobado
@@ -38,7 +38,7 @@ max_versiones = 4             # cambios máximos por vídeo antes de pedirte dec
 
 [calidad]
 nota_minima = 70              # por debajo no llega a Telegram
-short_max_segundos = 55   # 30-nov-2026: Shorts de 25-40 s para romper el techo de ~1.000 visitas
+short_max_segundos = 70   # 1-dic-2026: objetivo 30-60 s (los virales del nicho tienen una mediana de 69 s)
 largo_min_segundos = 420      # 7 min mínimo; objetivo 8-10 min (más horas de visualización para monetizar)
 fuentes_minimas = 1           # por dato con cifra
 similitud_maxima = 0.55       # parecido máximo con un vídeo anterior (0-1)
