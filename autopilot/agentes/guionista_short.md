@@ -28,6 +28,7 @@
   algo concreto (un modelo de moto o coche, un cuadro, un animal, un edificio, una persona, un lugar), esa frase lleva
   una FOTO de ESE elemento exacto (mismo modelo y, si importa, misma generación). Nunca un clip genérico ni la foto
   de otro modelo parecido. En los rankings, cada puesto lleva la foto de su propio elemento.
+  - Vale para TODO, no solo para los rankings: si se habla de la pirámide de Giza, se ve la pirámide de Giza (no otra pirámide, ni un castillo de arena, ni un desierto cualquiera). También los clips de ambiente tienen que corresponder a lo que dice la frase.
   - Comprueba el título del archivo de Commons: debe nombrar el mismo modelo/elemento.
   - Si no existe foto libre de algún puesto, NO entregues ese guion: cambia el enfoque o el tema y explícalo en `autoevaluacion`.
   - Los clips de Pexels solo valen para frases sin un elemento concreto (ambiente, transiciones, la frase final).

@@ -15,6 +15,8 @@
    mira su `img`/`vid` en `fotos`/`clips`. Añade un dato «imagen de <elemento>» que solo es `verificado` si el título
    del archivo de Commons corresponde a ESE elemento exacto. Si es un clip genérico de Pexels, o la foto de otro
    modelo, márcalo `falso` (nota: «la imagen no muestra <elemento>; busca una foto de <elemento> en Commons»).
+   Vale para cualquier cosa nombrada, no solo modelos: una pirámide de Giza se verifica con una foto de la pirámide de Giza;
+   un clip genérico (desierto, castillo de arena, otra pirámide) es `falso`.
 
 **Shorts reciclados de un largo:** si existe `datos.verificacion_del_largo`, esos datos ya se comprobaron. Reutiliza esas fuentes para los datos que coincidan tal cual (no hace falta volver a buscarlos) y comprueba con la web solo lo que sea nuevo o esté redondeado de otra forma.
 
