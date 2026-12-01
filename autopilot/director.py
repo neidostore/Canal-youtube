@@ -162,6 +162,8 @@ def planificar(con, cfg):
             g["reciclado"] = True
             con.execute("UPDATE videos SET guion=? WHERE id=?", (js(g), v["id"]))
             log(con, "largo aprobado → encargo al reciclador 2-3 Shorts", agente="director", video_id=v["id"])
+    from . import algoritmo
+    algoritmo.encargar_diario(con, cfg)   # YouTube Algorithm Master: un análisis al día (domingo: semanal)
     hs = huecos(cfg, 7)
     activos = {f: con.execute("SELECT COUNT(*) FROM videos WHERE formato=? AND estado IN (%s)" % ",".join("?" * len(ACTIVOS)),
                               (f, *ACTIVOS)).fetchone()[0] for f in ("short", "largo")}
@@ -182,7 +184,12 @@ def planificar(con, cfg):
                                        (formato, *ultimas, tipo)).fetchone()
                     if idea:
                         break
-            idea = idea or con.execute(filtro + " ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
+                pausados = list(algoritmo.pausas_activas(con))
+                if not idea:
+                    idea = con.execute(filtro + " AND COALESCE(tipo,'') NOT IN (%s) ORDER BY puntuacion DESC LIMIT 1"
+                                       % (",".join("?" * len(pausados)) or "''"), (formato, *ultimas, *pausados)).fetchone()
+            else:
+                idea = con.execute(filtro + " ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
             if not idea:
                 break
             idea = fila(idea)
@@ -202,7 +209,9 @@ def planificar(con, cfg):
 def tipos_por_mezcla(con, cfg, ultimos: int = 12) -> list[str]:
     """Tipos de Short ordenados de más a menos «atrasados» respecto a `calendario.mezcla_shorts`
     (comparando con los últimos Shorts encargados)."""
-    mezcla = cfg["calendario"].get("mezcla_shorts") or {"ranking": 1.0}
+    from . import algoritmo
+    pausados = algoritmo.pausas_activas(con)   # pausas cortas aprobadas por el CEO
+    mezcla = {t: p for t, p in algoritmo.mezcla_actual(con, cfg).items() if t not in pausados} or {"ranking": 1.0}
     total = sum(mezcla.values()) or 1
     hechos = [r[0] for r in con.execute("SELECT tipo FROM videos WHERE formato='short' ORDER BY creado DESC LIMIT ?",
                                         (ultimos,))]
@@ -422,8 +431,9 @@ def avisar(texto: str):
 def ciclo(con):
     cfg = config()
     items = sincronizar(con, cfg) or {}
-    from . import referentes, youtube
+    from . import algoritmo, referentes, youtube
     for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar),
+                 lambda: algoritmo.recoger(con, cfg),   # YouTube Algorithm Master: fichas diarias
                  lambda: youtube.comentarios_fijados(con, avisar), lambda: referentes.semanal(con)):   # lunes: canales virales
         try:
             paso()

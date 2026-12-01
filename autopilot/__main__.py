@@ -42,6 +42,9 @@ def main():
     tk = s.add_parser("tiktok"); tk.add_argument("accion", choices=["conectar", "estado", "vuelta"])
     tk.add_argument("direccion", nargs="?", help="con «vuelta»: la dirección completa de la página de vuelta de TikTok")
     vz = s.add_parser("voz"); vz.add_argument("accion", choices=["pruebas", "perfil"])
+    al = s.add_parser("algoritmo")   # YouTube Algorithm Master
+    al.add_argument("accion", choices=["recoger", "pregunta", "fichas", "propuestas"]); al.add_argument("texto", nargs="?")
+    al.add_argument("--de", default="CEO", choices=["CEO", "gerente"])
     s.add_parser("referentes")   # analiza ya los canales virales del nicho (normalmente va solo cada lunes)
     a = p.parse_args()
 
@@ -119,6 +122,22 @@ def main():
             for x in lista[:15]:
                 print(f"{x['vistas']:>11,} vistas · {x['vistas_por_suscriptor']:>5}×subs · {x['duracion_s']:>4}s · {x['canal'][:22]:22} · {x['titulo'][:70]}")
             print(f"{len(lista)} referentes → tarea del estratega creada")
+        elif a.orden == "algoritmo":
+            from . import algoritmo as AL
+            AL.tablas(con)
+            if a.accion == "recoger":
+                print(f"{AL.recoger(con, config(), forzar=True)} fichas actualizadas")
+            elif a.accion == "pregunta":
+                if not a.texto:
+                    sys.exit("Escribe la pregunta entre comillas.")
+                print(f"pregunta añadida a la tarea {AL.preguntar(con, a.texto, a.de)}; la respuesta llegará por Telegram")
+            elif a.accion == "fichas":
+                for f in map(fila, con.execute("SELECT * FROM fichas ORDER BY publicado DESC LIMIT 40")):
+                    t = json.loads(f["total"] or "{}")
+                    print(f"{f['publicado'][:10]} {f['formato']:5} {t.get('vistas', 0):>6} vistas · {(f['escenario'] or '')[:70]} · {f['titulo'][:45]}")
+            else:
+                for p in map(fila, con.execute("SELECT * FROM propuestas ORDER BY id DESC LIMIT 20")):
+                    print(f"#{p['id']} {p['fecha'][:10]} {p['tipo']}: {p['estado']} — {p['respuesta']}")
         elif a.orden == "voz":
             from . import voz
             if a.accion == "perfil":

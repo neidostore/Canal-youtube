@@ -8,13 +8,16 @@ contraseñas ni permisos, ni cambiar la identidad del canal. Esas decisiones se 
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from .nucleo import ajuste, config, decision, fila
 
 ORGANIGRAMA = {
-    "Dirección": ["CEO (director.py + ceo.py): planificación, coordinación de tareas, prioridades, costes, informes"],
+    "Dirección": ["CEO (director.py + ceo.py): planificación, coordinación de tareas, prioridades, costes, informes",
+                  "YouTube Algorithm Master (algoritmo.py, depende del CEO): crecimiento, algoritmo, experimentos; "
+                  "dirige la estrategia de los agentes operativos; lo estratégico lo aprueba el CEO"],
     "Contenido": ["Radar de tendencias (lo viral de la semana, con fecha de caducidad)", "Investigador", "Verificador de datos",
                   "Guionista de Shorts (+ títulos y posicionamiento)", "Guionista de vídeos largos",
                   "Reciclador (2-3 Shorts de cada vídeo largo aprobado)"],
@@ -85,6 +88,12 @@ def informe(con, cfg, tipo: str = "diario") -> str:
         dec = con.execute("SELECT decision FROM decisiones WHERE requiere_gerente=1 AND estado='pendiente'").fetchall()
         if dec:
             L.append("🙋 Decisiones que necesitan al gerente:\n• " + "\n• ".join(d[0] for d in dec))
+        try:
+            exp = con.execute("SELECT id, hipotesis FROM experimentos WHERE estado='en_curso'").fetchall()
+            if exp:
+                L.append("🧪 Experimentos del Algorithm Master: " + " · ".join(f"#{i} {h[:70]}" for i, h in exp))
+        except Exception:
+            pass
         L.append("💡 Recomendación: " + recomendacion(con, c))
     return "\n".join(L)
 
@@ -118,6 +127,91 @@ def que_funciona(con) -> list[str]:
                     (datetime.now(timezone.utc).isoformat(), "analista", texto))
         L.append("➡️ " + texto)
     return L
+
+
+# ---------- autoridad del CEO sobre el YouTube Algorithm Master ----------
+TIPOS_SHORT = {"ranking", "curiosidad", "quiz", "versus", "historia"}
+SIEMPRE_GERENTE = {"presupuesto", "objetivos", "arquitectura", "horario", "frecuencia", "identidad", "otro"}
+PROHIBIDAS = {"jerarquia", "nuevo_agente", "publicacion", "trafico_pagado"}
+
+
+def evaluar_propuesta(con, cfg, p: dict) -> tuple[str, str]:
+    """El CEO decide sobre lo que le eleva el Algorithm Master: «aprobada», «rechazada» o «gerente» (te lo sube a ti).
+    Solo aprueba por sí mismo cambios pequeños, reversibles y apoyados en datos; lo demás no lo toca."""
+    from . import algoritmo as AL
+    from .nucleo import ahora, js
+    AL.tablas(con)
+    tipo, cambio, motivo = str(p.get("tipo", "otro")), p.get("cambio") or {}, str(p.get("motivo", ""))[:500]
+    estado, resp = "gerente", "decisión del gerente"
+    if tipo in PROHIBIDAS:
+        estado, resp = "rechazada", "regla innegociable: ni jerarquía, ni agentes nuevos, ni publicar, ni tráfico pagado"
+    elif tipo in SIEMPRE_GERENTE:
+        estado, resp = "gerente", "afecta a estrategia general, configuración del canal o dinero"
+    elif tipo == "mezcla":
+        actual = AL.mezcla_actual(con, cfg)
+        nueva = {k: float(v) for k, v in cambio.items() if k in TIPOS_SHORT and float(v) >= 0}
+        nueva = {**actual, **nueva}
+        total = sum(nueva.values()) or 1
+        nueva = {k: round(v / total, 3) for k, v in nueva.items()}
+        cuenta = {t: con.execute("SELECT COUNT(*) FROM fichas WHERE formato='short' AND tipo=? AND hitos LIKE '%d7%'",
+                                 (t,)).fetchone()[0] for t in nueva}
+        bajan = [t for t in nueva if nueva[t] < actual.get(t, 0) - 0.001]
+        if set(cambio) - TIPOS_SHORT:
+            estado, resp = "rechazada", f"tipos desconocidos: {sorted(set(cambio) - TIPOS_SHORT)}"
+        elif nueva.get("ranking", 0) < 0.25:
+            estado, resp = "gerente", "dejaría los rankings por debajo del 25 % (formato fuerte del canal)"
+        elif any(abs(nueva[t] - actual.get(t, 0)) > 0.10 for t in nueva):
+            estado, resp = "gerente", "cambio de más de 10 puntos en algún formato"
+        elif any(cuenta[t] < 3 for t in bajan):
+            estado, resp = "rechazada", "muestra insuficiente: hacen falta 3 Shorts con datos a 7 días del formato que baja"
+        else:
+            ajuste(con, "mezcla_shorts", nueva)
+            estado, resp = "aprobada", f"nueva mezcla {nueva}"
+    elif tipo == "duracion":
+        mn, mx = cambio.get("min"), cambio.get("max")
+        if isinstance(mn, (int, float)) and isinstance(mx, (int, float)) and 20 <= mn < mx <= cfg["calidad"].get("short_max_segundos", 70):
+            con.execute("INSERT INTO lecciones (fecha, origen, texto) VALUES (?,?,?)",
+                        (ahora(), "ceo", f"DURACIÓN (aprobada por el CEO a propuesta del Algorithm Master): Shorts de {mn:.0f} a {mx:.0f} s. {motivo}"))
+            estado, resp = "aprobada", f"objetivo {mn:.0f}-{mx:.0f} s (el veto técnico no cambia)"
+        else:
+            estado, resp = "gerente", "fuera de los límites técnicos actuales"
+    elif tipo == "pausa":
+        t, dias, activas = cambio.get("tipo"), int(cambio.get("dias") or 7), AL.pausas_activas(con)
+        if t not in TIPOS_SHORT:
+            estado, resp = "rechazada", "tipo desconocido"
+        elif t == "ranking":
+            estado, resp = "gerente", "pausar los rankings cambia la estrategia general"
+        elif dias > 7 or (activas and t not in activas):
+            estado, resp = "gerente", "máximo una línea en pausa y 7 días"
+        else:
+            hasta = (datetime.now().date() + timedelta(days=dias)).isoformat()
+            ajuste(con, "algoritmo_pausas", {**activas, t: hasta})
+            estado, resp = "aprobada", f"«{t}» en pausa hasta {hasta}"
+    elif tipo == "experimento":
+        activos = con.execute("SELECT COUNT(*) FROM experimentos WHERE estado='en_curso'").fetchone()[0]
+        var = str(cambio.get("variable", ""))
+        if activos >= 2:
+            estado, resp = "rechazada", "ya hay 2 experimentos en curso"
+        elif not (cambio.get("hipotesis") and cambio.get("variante_a") and cambio.get("variante_b") and var) or re.search(r"\by\b|,|\+", var):
+            estado, resp = "rechazada", "un experimento debe cambiar UNA sola variable con dos variantes claras"
+        else:
+            tipo_s = cambio.get("tipo_short") if cambio.get("tipo_short") in TIPOS_SHORT else None
+            cur = con.execute("INSERT INTO experimentos (fecha, hipotesis, variable, variante_a, variante_b, tipo_short, metrica, "
+                              "muestra_minima, estado) VALUES (?,?,?,?,?,?,?,?,?)",
+                              (ahora(), cambio["hipotesis"], var, cambio["variante_a"], cambio["variante_b"], tipo_s,
+                               cambio.get("metrica", "vistas_interesadas/vistas a 7 días"), max(3, int(cambio.get("muestra_minima") or 3)),
+                               "en_curso"))
+            n = cur.lastrowid
+            con.execute("INSERT INTO lecciones (fecha, origen, texto) VALUES (?,?,?)", (ahora(), "algoritmo",
+                        f"EXPERIMENTO #{n}: en los Shorts{' de tipo ' + tipo_s if tipo_s else ''}, alterna la variable «{var}»: "
+                        f"A = {cambio['variante_a']} / B = {cambio['variante_b']}. Cambia SOLO eso. Pon en el guion "
+                        f"\"experimento\": {{\"id\": {n}, \"variante\": \"A\" o \"B\"}} (la contraria del último Short del experimento)."))
+            estado, resp = "aprobada", f"experimento #{n} en marcha"
+    con.execute("INSERT INTO propuestas (fecha, tipo, cambio, motivo, estado, respuesta) VALUES (?,?,?,?,?,?)",
+                (ahora(), tipo, js(cambio), motivo, estado, resp))
+    decision(con, "crecimiento", f"Algorithm Master propone {tipo}: {js(cambio)[:200]} → {estado}", resp,
+             requiere_gerente=(estado == "gerente"))
+    return estado, resp
 
 
 def recomendacion(con, c: dict) -> str:

@@ -15,7 +15,7 @@ from . import guion as G
 from .nucleo import ahora, cerrar_tarea, config, estado_video, fila, js, lecciones, log, nueva_tarea
 
 AGENTES = Path(__file__).with_name("agentes")
-ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "radar", "estratega", "community",
+ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "algoritmo", "radar", "estratega", "community",
          "investigador"]   # prioridad
 
 
@@ -50,6 +50,9 @@ def siguiente(con) -> dict | None:
             if agente == "community":
                 t["datos"] = {**(t["datos"] or {}), "comentarios": [fila(r) for r in con.execute(
                     "SELECT id, autor, texto, youtube_id FROM comentarios WHERE estado='nuevo' LIMIT 40")]}
+            if agente == "algoritmo":   # YouTube Algorithm Master: fichas, medianas, experimentos (datos frescos)
+                from . import algoritmo as AL
+                t["datos"] = {**(t["datos"] or {}), **AL.paquete(con, config())}
             return {"tarea_id": t["id"], "agente": agente,
                     "instrucciones": (AGENTES / f"{agente}.md").read_text(encoding="utf-8"),
                     "identidad": (AGENTES / "identidad.md").read_text(encoding="utf-8"),
@@ -126,6 +129,13 @@ def entregar(con, tarea_id: int, resultado: dict) -> str:
         except Exception as e:
             log(con, f"no pude mandar el resumen a Telegram: {e}", agente=a, nivel="aviso")
         return f"{n_l} lecciones y {n_i} ideas guardadas"
+
+    if a == "algoritmo":
+        from . import algoritmo as AL
+        from .director import avisar
+        res = AL.procesar(con, cfg, t, resultado, avisar)
+        cerrar_tarea(con, tarea_id, {"resumen": res})
+        return res
 
     if a == "reciclador":
         largo =fila(con.execute("SELECT * FROM videos WHERE id=?", (t["video_id"],)).fetchone())
