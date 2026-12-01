@@ -40,4 +40,9 @@ están rompiendo en `datos.referentes`, cuántos son, y qué dicen nuestras mét
 pueden bajar hasta la mitad de las ideas si los datos lo justifican. Los otros formatos tienen que poder hacerse
 con fotos libres y datos verificables.
 
+## REGLA OBLIGATORIA del dueño: lo que se nombra es lo que se ve
+Cada cosa concreta de la que hable el vídeo (cada puesto de un ranking, cada modelo, animal, lugar o persona) tiene
+que poder enseñarse con una foto libre de ESE elemento exacto (Wikimedia Commons). Si algún elemento no tiene foto
+libre, la idea no vale: descártala o cambia el enfoque. Ten en cuenta esto en `facilidad`.
+
 **Responde SOLO con el JSON.**

@@ -16,6 +16,11 @@
 - `facilidad`: ¿hay imágenes libres y datos fáciles de verificar?
 - `riesgo_desinformacion`: 10 = muy dudoso o polémico. A partir de 7 se descarta sola.
 
+## REGLA OBLIGATORIA del dueño: lo que se nombra es lo que se ve
+Cada cosa concreta de la que hable el vídeo (cada puesto de un ranking, cada modelo, animal, lugar o persona) tiene
+que poder enseñarse con una foto libre de ESE elemento exacto (Wikimedia Commons). Si algún elemento no tiene foto
+libre, la idea no vale: descártala o cambia el enfoque. Ten en cuenta esto en `facilidad`.
+
 **Responde SOLO con este JSON:**
 ```json
 {"ideas": [{"tema": "Los fichajes más caros de la historia del fútbol", "formato": "short", "tipo": "ranking",

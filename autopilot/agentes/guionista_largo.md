@@ -39,4 +39,12 @@
   - El sistema renderiza los 3, comprueba la legibilidad en móvil y el contraste, y elige el mejor. El dueño puede cambiarlo desde Telegram.
 - Las fotos y los clips se buscan igual que en los Shorts (`medios.buscar_commons` y `medios.buscar_pexels`).
 
+## REGLA OBLIGATORIA del dueño: lo que se nombra es lo que se ve
+Cuando una frase nombra algo concreto (un modelo de moto o de coche, un cuadro, un animal, un edificio, una persona,
+un lugar), esa frase lleva una FOTO de ESE elemento exacto, físicamente el mismo: mismo modelo y, si importa, la misma
+generación. Por ejemplo, si se habla de la moto china más vendida, se ve esa moto en concreto, no otra parecida.
+Nunca un clip genérico ni la foto de otro modelo. Comprueba que el título del archivo de Commons nombra ese mismo
+elemento. Si no existe una foto libre, cambia ese elemento o el enfoque y explícalo; no entregues un guion con una
+imagen que no corresponda.
+
 **Responde SOLO con el JSON del guion.**
