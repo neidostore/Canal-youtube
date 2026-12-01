@@ -173,9 +173,16 @@ def planificar(con, cfg):
                                          (cfg["calendario"]["separacion_temas"],))]
     for formato in ("largo", "short"):
         for _ in range(min(necesarios[formato], cupo)):
-            idea = con.execute("SELECT * FROM ideas WHERE estado='nueva' AND (formato=? OR formato IS NULL) "
-                               "AND COALESCE(categoria,'') NOT IN (%s) ORDER BY puntuacion DESC LIMIT 1"
-                               % (",".join("?" * len(ultimas)) or "''"), (formato, *ultimas)).fetchone()
+            filtro = ("SELECT * FROM ideas WHERE estado='nueva' AND (formato=? OR formato IS NULL) "
+                      "AND COALESCE(categoria,'') NOT IN (%s)" % (",".join("?" * len(ultimas)) or "''"))
+            idea = None
+            if formato == "short":   # 1-dic-2026: respetar la mezcla de formatos (antes ganaba siempre el ranking)
+                for tipo in tipos_por_mezcla(con, cfg):
+                    idea = con.execute(filtro + " AND tipo=? ORDER BY puntuacion DESC LIMIT 1",
+                                       (formato, *ultimas, tipo)).fetchone()
+                    if idea:
+                        break
+            idea = idea or con.execute(filtro + " ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
             if not idea:
                 break
             idea = fila(idea)
@@ -190,6 +197,17 @@ def planificar(con, cfg):
             log(con, f"encargado {formato}: {idea['tema']}", video_id=vid)
     if con.execute("SELECT COUNT(*) FROM ideas WHERE estado='nueva'").fetchone()[0] < 15:
         nueva_tarea(con, "investigador", datos={"cuantas": 20})
+
+
+def tipos_por_mezcla(con, cfg, ultimos: int = 12) -> list[str]:
+    """Tipos de Short ordenados de más a menos «atrasados» respecto a `calendario.mezcla_shorts`
+    (comparando con los últimos Shorts encargados)."""
+    mezcla = cfg["calendario"].get("mezcla_shorts") or {"ranking": 1.0}
+    total = sum(mezcla.values()) or 1
+    hechos = [r[0] for r in con.execute("SELECT tipo FROM videos WHERE formato='short' ORDER BY creado DESC LIMIT ?",
+                                        (ultimos,))]
+    n = len(hechos) + 1
+    return sorted(mezcla, key=lambda t: hechos.count(t) / n - mezcla[t] / total)
 
 
 def nuevo_id(con, formato: str) -> str:

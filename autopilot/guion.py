@@ -42,7 +42,7 @@ MUSICAS = {   # 1-dic-2026: el dueño decide quedarse SOLO con Wallpaper (la de 
     "epica": [("wallpaper", "Wallpaper", 0.09)],
     "curiosa": [("wallpaper", "Wallpaper", 0.09)],
 }
-AMBIENTE_TIPO = {"ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa"}
+AMBIENTE_TIPO = {"ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa", "quiz": "curiosa", "versus": "epica"}
 
 
 def poner_musica(g: dict, video_id: str, evitar=()) -> dict:

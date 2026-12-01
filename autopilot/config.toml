@@ -23,7 +23,9 @@ largos = [
   # { dias = [4], hora = "18:00" },   # viernes: pausado el 30-nov-2026 (los largos apenas tienen visitas; el esfuerzo va a los Shorts)
 ]
 # Mezcla de tipos de Short (proporción aproximada por semana)
-mezcla_shorts = { ranking = 0.5, curiosidad = 0.4, historia = 0.1 }   # 1-dic-2026: + «¿Sabías que…?»
+# 1-dic-2026: experimento de formatos (el dueño pide probar formatos virales y derivar hacia lo que funcione).
+# Se aplica de verdad al elegir ideas (director.tipos_por_mezcla). El analista compara por tipo cada semana.
+mezcla_shorts = { ranking = 0.35, curiosidad = 0.35, quiz = 0.15, versus = 0.15 }
 # Fechas ya ocupadas por vídeos programados a mano (UTC). El sistema no publica nada a esas horas.
 reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z", "2026-12-04T18:00:00.000Z"]
 cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido aprobado

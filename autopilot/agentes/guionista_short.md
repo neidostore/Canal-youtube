@@ -10,6 +10,14 @@
   - cada 3-4 segundos tiene que pasar algo nuevo: una cifra, una imagen o una sorpresa.
 - **Ranking:** justo después del gancho, del 5 al 1, cada puesto con `rank` (`n`, `texto` corto con la cifra y `emoji`), su `cifra` en pantalla y UNA frase (dos solo en el número 1). Antes del 1, la frase «Y el número uno…». El número 1 lleva un giro o un dato extra.
 - **«¿Sabías que…?» (el formato que más rompe en el nicho en español, 1-dic-2026):** el gancho habla al espectador en segunda persona y sobre algo de SU día a día (tu cuerpo, tu perro, tu casa, lo que comes, un objeto que usas): «¿Sabías que llevas toda la vida usando mal…?». Después, la explicación con 2-3 sorpresas encadenadas y el cierre en bucle. Variante «¿Qué pasaría si…?» / «¿Puede…?» (pregunta imposible: «¿Puede una bomba nuclear apagar un fuego?»): respuesta con datos reales y un giro.
+- **Quiz «¿Adivinas cuál…?»** (`tipo`: «quiz», experimento 1-dic-2026): el espectador juega. Gancho con el reto
+  («Solo 1 de cada 10 acierta esta»). Se enseñan 3 opciones (A, B, C) con su foto y su `cifra` («A», «B», «C»), y una frase
+  «Piénsalo… tienes 3 segundos» con `[pause short]`. Luego la respuesta con el dato sorprendente y POR QUÉ falla la gente.
+  Si hay material, 2 rondas seguidas (la segunda más difícil). Cierre: «¿Cuántas acertaste? Dímelo en los comentarios.»
+- **Versus «A contra B»** (`tipo`: «versus», experimento 1-dic-2026): dos cosas concretas enfrentadas (animal contra animal,
+  España contra Japón, antes contra ahora, barato contra caro). Gancho: la pregunta del duelo. 3 asaltos con una cifra
+  cada uno (fuerza, precio, velocidad…), con la foto del que gana cada asalto, y el ganador con un giro final.
+  Cierre: «¿Con cuál te quedas tú?». Cada contrincante lleva su propia foto exacta.
 - **Curiosidad o historia:** de 6 a 9 frases con tensión creciente y un cierre que resuelva el gancho.
 - **Suscripción a mitad, no al final:** justo antes del número 1 (o del clímax), una llamada muy corta: «Suscríbete y mira el número uno…», «Si no estás suscrito, este te va a convencer…». Varíala.
 - **Cierre (corregido el 1-dic-2026 por el dueño):** la última frase tiene que estar COMPLETA y entenderse sola. Nunca termines con una frase cortada que dependa del principio («Porque recuerda…», «Y es que…»): al dueño le parece que falta algo. Termina con una pregunta corta para los comentarios. El bucle se consigue de forma sutil: que esa pregunta remita al gancho («¿Lo habías adivinado?», «¿Tú habrías pagado 6 millones?»), sin cortar la frase. Sin despedidas ni «hasta mañana».
