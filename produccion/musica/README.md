@@ -13,3 +13,8 @@ Crédito obligatorio en la descripción de cada vídeo:
 ```
 Música: "Wallpaper" de Kevin MacLeod (incompetech.com). Licencia Creative Commons BY 4.0: http://creativecommons.org/licenses/by/4.0/
 ```
+
+## Biblioteca actual (1-dic-2026, elegida por el dueño)
+- Tensión: Spy Glass, Darkest Child · Épica: Volatile Reaction, Five Armies (recortada desde el 0:18) · Curiosa: Sneaky Snitch, Investigations, Wallpaper.
+- La elige `autopilot/guion.py` (`MUSICAS`, `poner_musica`) según el tipo, sin repetir la de los 2 últimos vídeos, y pone su crédito en la descripción.
+- `candidatas/` no se sube a git.

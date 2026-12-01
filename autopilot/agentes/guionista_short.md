@@ -43,6 +43,9 @@
 - En los rankings, cada puesto debe sonar como una sorpresa nueva: varía cómo empiezan («Número cuatro…», «Y en el cuatro…», «Ojo al cuatro:»).
 - Que no parezca un artículo leído: frases de 6-14 palabras, sujeto-verbo-dato.
 
+## Música
+- La elige el sistema según el tipo: ranking → épica; historia/misterio → tensión; curiosidad → curiosa. Si el tema pide otro ambiente, pon `musica_ambiente`: `tension`, `epica` o `curiosa`.
+
 ## Portada del Short (Thumbnail Director)
 - La frase 1 es la portada: la imagen más potente, el sujeto grande y sin lista de ranking encima (el sistema la oculta en el gancho).
 - `portada_texto`: 1-3 palabras en mayúsculas que complementen el título sin repetirlo (por ejemplo «6 MILLONES», «¿REAL?»). Aparece sobre el gancho.
@@ -50,7 +53,7 @@
 
 ## Textos de publicación
 - `titulo`: ≤ 70 caracteres + « #shorts», con curiosidad y sin engañar. No repitas el patrón de los últimos títulos.
-- `descripcion`: dato gancho, los 5 puestos con cifra, una pregunta, las fuentes, los créditos de las fotos («Fotos (Wikimedia Commons): autor (licencia)…»), «Vídeos: Pexels», la música («"Wallpaper" de Kevin MacLeod (incompetech.com), licencia CC BY 4.0») y 4-6 hashtags.
+- `descripcion`: dato gancho, los 5 puestos con cifra, una pregunta, las fuentes, los créditos de las fotos («Fotos (Wikimedia Commons): autor (licencia)…»), «Vídeos: Pexels», la música («"Wallpaper" de Kevin MacLeod (incompetech.com), licencia CC BY 4.0»: el sistema cambia el título por el de la música que elija) y 4-6 hashtags.
 - `comentario`: una pregunta polarizante y fácil de contestar.
 - `portada_segundo`: el segundo con el fotograma más visual (normalmente el gancho o el número 1).
 

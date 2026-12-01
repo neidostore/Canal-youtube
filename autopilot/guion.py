@@ -34,6 +34,35 @@ BASE_ESTILO = {
     "marca": {"logo": "marca/shockmental/perfil-sin-eslogan.png", "nombre": "SHOCK MENTAL"},
     "musica": {"archivo": "musica/wallpaper.mp3", "volumen": 0.09, "credito": '"Wallpaper" de Kevin MacLeod (incompetech.com)'},
 }
+# Biblioteca de música (elegida por el dueño el 1-dic-2026; Kevin MacLeod, incompetech.com, CC BY 4.0).
+# Cada vídeo usa la de su ambiente y no repite la de los últimos vídeos montados.
+# El volumen de cada tema iguala su sonoridad a la de Wallpaper (medida con volumedetect); five_armies.mp3 empieza en el 0:18.
+MUSICAS = {
+    "tension": [("spy_glass", "Spy Glass", 0.22), ("darkest_child", "Darkest Child", 0.13)],
+    "epica": [("volatile_reaction", "Volatile Reaction", 0.08), ("five_armies", "Five Armies", 0.12)],
+    "curiosa": [("sneaky_snitch", "Sneaky Snitch", 0.21), ("investigations", "Investigations", 0.30), ("wallpaper", "Wallpaper", 0.09)],
+}
+AMBIENTE_TIPO = {"ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa"}
+
+
+def poner_musica(g: dict, video_id: str, evitar=()) -> dict:
+    """Elige la música del vídeo (una sola vez) y pone su crédito en la descripción."""
+    import zlib
+    if not (g.get("musica") or {}).get("id"):
+        amb = g.get("musica_ambiente") if g.get("musica_ambiente") in MUSICAS else AMBIENTE_TIPO.get(g.get("tipo"), "curiosa")
+        ops = [m for m in MUSICAS[amb] if m[0] not in evitar] or MUSICAS[amb]
+        mid, titulo, vol = ops[zlib.crc32(video_id.encode()) % len(ops)]
+        g["musica"] = {"id": mid, "titulo": titulo, "archivo": f"musica/{mid}.mp3", "volumen": vol,
+                       "credito": f'"{titulo}" de Kevin MacLeod (incompetech.com)'}
+    cred = g["musica"]["credito"]
+    desc = g.get("descripcion") or ""
+    if cred not in desc:
+        import re
+        nueva, n = re.subn(r'["«“][^"»”\n]{1,40}["»”] de Kevin MacLeod \(incompetech\.com\)', cred.replace("\\", "\\\\"), desc)
+        g["descripcion"] = nueva if n else desc.rstrip() + f"\nMúsica: {cred}. Licencia CC BY 4.0: http://creativecommons.org/licenses/by/4.0/"
+    return g
+
+
 PALABRAS_POR_SEGUNDO = 2.9   # voz del canal a 1,15x (medido en los rankings 07-09)
 BASE_LARGO = {
     "tema": "shock", "tarjetas": "tarjetas-shock.html",
@@ -130,6 +159,8 @@ def _frase_larga(f: dict) -> dict:
 def a_escenas_largo(g: dict, cred: dict) -> dict:
     """Vídeo largo horizontal con el estilo de las Dosis: gancho, intro, bloques numerados y cierre."""
     d = copy.deepcopy(BASE_LARGO)
+    if (g.get("musica") or {}).get("archivo"):
+        d["musica"] = {k: g["musica"][k] for k in ("archivo", "volumen", "credito")}
     d["titulo"] = g["titulo"]
     d["videos"] = dict(g.get("clips", {}))
     d["fotos"] = {n: 0 for n in g.get("fotos", {})}
@@ -188,6 +219,8 @@ def a_escenas(g: dict, cred: dict) -> dict:
                     _texto_voz(b_src["frases"], [f for f in b["frases"] if "card" not in f])
         return d
     d = copy.deepcopy(BASE_ESTILO)
+    if (g.get("musica") or {}).get("archivo"):
+        d["musica"] = {k: g["musica"][k] for k in ("archivo", "volumen", "credito")}
     d["voz"] = _voz_oficial(g)
     d["titulo"] = g["titulo"]
     if g["tipo"] == "ranking":

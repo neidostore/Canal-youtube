@@ -204,6 +204,17 @@ def producir(con, cfg, v: dict, enviar: bool = True):
     errores = G.validar(g, cfg)
     if errores:
         return devolver(con, cfg, v, errores)
+    # Música según el ambiente, sin repetir la de los 2 últimos vídeos montados (se guarda en el guion: TikTok usa la misma)
+    if not (g.get("musica") or {}).get("id"):
+        usadas = []
+        for (gj,) in con.execute("SELECT guion FROM videos WHERE id != ? AND carpeta IS NOT NULL ORDER BY actualizado DESC LIMIT 2",
+                                 (v["id"],)):
+            try:
+                usadas.append(((json.loads(gj) if isinstance(gj, str) else gj or {}).get("musica") or {}).get("id"))
+            except Exception:
+                pass
+        G.poner_musica(g, v["id"], usadas)
+        con.execute("UPDATE videos SET guion=?, descripcion=? WHERE id=?", (json.dumps(g, ensure_ascii=False), g["descripcion"], v["id"]))
     try:
         try:
             carpeta = G.preparar(g, v["id"])
