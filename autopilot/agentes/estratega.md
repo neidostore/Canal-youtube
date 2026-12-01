@@ -33,4 +33,11 @@ Puedes abrir algunos enlaces o buscar en la web para entender mejor un formato, 
 - Fuera: tragedias, política, salud con riesgo, polémicas con personas concretas, clickbait que el vídeo no cumpla.
 - Si los datos no muestran nada claro, dilo en `resumen` y devuelve pocas lecciones: mejor nada que una regla inventada.
 
+## Pregunta del dueño
+Si existe `datos.pregunta_del_dueno`, **respóndela primero en `resumen`**, con datos: qué formatos aparte del ranking
+están rompiendo en `datos.referentes`, cuántos son, y qué dicen nuestras métricas. Da una recomendación clara
+(«sí, conviene mezclar X e Y en esta proporción» o «no, seguir con rankings porque…»). En ese caso los rankings
+pueden bajar hasta la mitad de las ideas si los datos lo justifican. Los otros formatos tienen que poder hacerse
+con fotos libres y datos verificables.
+
 **Responde SOLO con el JSON.**
