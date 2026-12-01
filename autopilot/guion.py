@@ -37,10 +37,10 @@ BASE_ESTILO = {
 # Biblioteca de música (elegida por el dueño el 1-dic-2026; Kevin MacLeod, incompetech.com, CC BY 4.0).
 # Cada vídeo usa la de su ambiente y no repite la de los últimos vídeos montados.
 # El volumen de cada tema iguala su sonoridad a la de Wallpaper (medida con volumedetect); five_armies.mp3 empieza en el 0:18.
-MUSICAS = {
-    "tension": [("spy_glass", "Spy Glass", 0.22), ("darkest_child", "Darkest Child", 0.13)],
-    "epica": [("volatile_reaction", "Volatile Reaction", 0.08), ("five_armies", "Five Armies", 0.12)],
-    "curiosa": [("sneaky_snitch", "Sneaky Snitch", 0.21), ("investigations", "Investigations", 0.30), ("wallpaper", "Wallpaper", 0.09)],
+MUSICAS = {   # 1-dic-2026: el dueño decide quedarse SOLO con Wallpaper (la de siempre). Las otras siguen en produccion/musica.
+    "tension": [("wallpaper", "Wallpaper", 0.09)],
+    "epica": [("wallpaper", "Wallpaper", 0.09)],
+    "curiosa": [("wallpaper", "Wallpaper", 0.09)],
 }
 AMBIENTE_TIPO = {"ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa"}
 
