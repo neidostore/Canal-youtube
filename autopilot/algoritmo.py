@@ -261,6 +261,12 @@ def paquete(con, cfg) -> dict:
         fichas[formato] = [{k: (json.loads(v) if k in ("total", "hitos", "trafico", "retencion") and v else v)
                             for k, v in fila(r).items() if k not in ("actualizado",)}
                            for r in con.execute("SELECT * FROM fichas WHERE formato=? ORDER BY publicado DESC LIMIT 40", (formato,))]
+    # Cuántos Shorts salieron cerca de cada uno: en este canal, los publicados en grupo apenas se mostraron.
+    fechas = [(f["youtube_id"], datetime.fromisoformat(f["publicado"].replace("Z", "+00:00"))) for f in fichas["short"] if f.get("publicado")]
+    for f in fichas["short"]:
+        t = dict(fechas).get(f["youtube_id"])
+        if t:
+            f["shorts_a_menos_de_12h"] = sum(1 for y, u in fechas if y != f["youtube_id"] and abs((u - t).total_seconds()) < 12 * 3600)
     return {
         "jerarquia": "Gerente humano > CEO > YouTube Algorithm Master (tú) > agentes operativos",
         "objetivos_del_ceo": cfg.get("objetivos", {}),

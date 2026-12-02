@@ -28,7 +28,7 @@ largos = [
 # Se aplica de verdad al elegir ideas (director.tipos_por_mezcla). El analista compara por tipo cada semana.
 mezcla_shorts = { ranking = 0.35, curiosidad = 0.35, quiz = 0.15, versus = 0.15 }
 # Fechas ya ocupadas por vídeos programados a mano (UTC). El sistema no publica nada a esas horas.
-reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z", "2026-12-04T18:00:00.000Z",
+reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z",
               "2026-12-03T18:00:00.000Z",   # jueves: ya sale el Short del Arca a las 18:00 → nada más ese día
               "2026-12-05T17:00:00.000Z", "2026-12-05T20:00:00.000Z", "2026-12-06T17:00:00.000Z"]   # recolocados el 2-dic
 cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido aprobado
