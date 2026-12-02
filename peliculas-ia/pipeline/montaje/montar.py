@@ -86,12 +86,16 @@ def preparar_plano(p, prod, tmp):
 
 
 def main():
-    global PROD_DATOS
+    global PROD_DATOS, W, H, BANDA
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     prod = Path(sys.argv[1]).resolve()
     con_cortinilla = "--sin-cortinilla" not in sys.argv
     PROD_DATOS = json.loads((prod / "planos.json").read_text())
+    vertical = PROD_DATOS.get("formato") == "vertical"     # Shorts 9:16: sin bandas ni cortinilla, color vivo
+    if vertical:
+        W, H, BANDA = 1080, 1920, 0
+        con_cortinilla = False
     tmp = prod / "salida" / "tmp"; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
 
     # 1) cada plano a un clip uniforme
@@ -116,7 +120,8 @@ def main():
         shutil.copy(cuerpo, union)
 
     # 3) acabado de la casa: color, grano, viñeteado y bandas 2,39:1
-    acabado = (f"eq=saturation=0.88:contrast=1.04,curves=all='0/0.035 0.5/0.49 1/0.97',"
+    acabado = ("eq=saturation=1.08:contrast=1.03,vignette=PI/7" if vertical else
+               f"eq=saturation=0.88:contrast=1.04,curves=all='0/0.035 0.5/0.49 1/0.97',"
                f"noise=alls=7:allf=t,vignette=PI/5,"
                f"drawbox=x=0:y=0:w=iw:h={BANDA}:color=black:t=fill,"
                f"drawbox=x=0:y=ih-{BANDA}:w=iw:h={BANDA}:color=black:t=fill")

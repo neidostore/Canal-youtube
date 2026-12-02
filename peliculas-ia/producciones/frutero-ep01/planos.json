@@ -1,0 +1,173 @@
+{
+  "titulo": "La familia Frutero · Ep. 1: La mancha",
+  "formato": "vertical",
+  "estilo": "high-quality 3D animated feature film style, cute anthropomorphic fruit characters with big expressive glossy eyes, small rubbery arms and legs, soft warm morning sunlight from a window, cozy modern kitchen countertop, fruit bowl, shallow depth of field, vibrant saturated colors, subsurface scattering, detailed textures, cinematic lighting, vertical composition",
+  "negativo": "photo, realistic human, text, watermark, logo, blurry, deformed, extra limbs, extra eyes, ugly, low quality, dark, creepy, horror, nsfw",
+  "personajes": {
+    "paco": {
+      "descripcion": "Paco, a ripe yellow banana character with big round worried eyes and thin eyebrows, small rubbery arms and legs, one small brown spot on his peel",
+      "voz": {
+        "nombre": "es-MX-Alejo:MAI-Voice-2.1",
+        "idioma": "es-MX",
+        "estilo": "fearful",
+        "velocidad": "+5%"
+      }
+    },
+    "fresi": {
+      "descripcion": "Fresi, a bright red shiny strawberry character with green leaves on top like a hairstyle, long eyelashes, big sparkling eyes, tiny pink sunglasses resting on her leaves",
+      "voz": {
+        "nombre": "es-MX-Valeria:MAI-Voice-2.1",
+        "idioma": "es-MX",
+        "estilo": "excited",
+        "velocidad": "+5%"
+      }
+    },
+    "limon": {
+      "descripcion": "Don Limon, an old grumpy yellow lemon character with a thick white bushy mustache, thick white eyebrows, a tiny grey flat cap, half-closed tired eyes",
+      "voz": {
+        "nombre": "es-ES-Tristan:DragonHDLatestNeural",
+        "idioma": "es-ES",
+        "velocidad": "-3%"
+      }
+    }
+  },
+  "planos": [
+    {
+      "n": 1,
+      "duracion": 5.0,
+      "tipo": "video",
+      "personajes": [
+        "paco"
+      ],
+      "prompt": "Extreme close-up of {paco} in the fruit bowl, looking down in horror at the small brown spot on his peel, eyes wide open, mouth open in shock",
+      "movimiento_video": "he gasps and shakes in panic, fast camera push-in on his face, talking",
+      "audio": [
+        {
+          "quien": "paco",
+          "texto": "¿¡Qué es esto!? ¡Una mancha!"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "duracion": 4.5,
+      "tipo": "video",
+      "personajes": [
+        "fresi"
+      ],
+      "prompt": "Medium shot of {fresi} standing on the kitchen counter next to the fruit bowl, holding a tiny smartphone in front of her and filming, a small ring light glowing behind her, smiling excitedly",
+      "movimiento_video": "she talks excitedly to her phone, bouncing a little, talking",
+      "audio": [
+        {
+          "quien": "fresi",
+          "texto": "¡Mis amores! ¡Mi primo se está pochando en vivo!"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "duracion": 3.8,
+      "tipo": "video",
+      "personajes": [
+        "paco"
+      ],
+      "prompt": "Medium close-up of {paco} in the fruit bowl, waving his small arms in panic, shouting towards the camera",
+      "movimiento_video": "he waves his arms frantically and shouts, talking",
+      "audio": [
+        {
+          "quien": "paco",
+          "texto": "¡No me grabes! ¡Llama a un médico!"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "duracion": 5.8,
+      "tipo": "video",
+      "personajes": [
+        "limon"
+      ],
+      "prompt": "Medium shot of {limon} sitting at the edge of the fruit bowl with his small arms crossed, unimpressed, looking sideways",
+      "movimiento_video": "he slowly shakes his head and grumbles, talking, mustache moving",
+      "audio": [
+        {
+          "quien": "limon",
+          "texto": "¿Médico? A tu edad, chaval, yo ya era ralladura. Y no me quejaba."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "duracion": 2.4,
+      "tipo": "video",
+      "personajes": [
+        "paco"
+      ],
+      "prompt": "Extreme close-up of {paco}, eyes huge with terror, mouth wide open screaming",
+      "movimiento_video": "he screams in terror, quick zoom in, talking",
+      "audio": [
+        {
+          "quien": "paco",
+          "texto": "¿¡Ralladura!?"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "duracion": 3.5,
+      "tipo": "video",
+      "personajes": [
+        "fresi"
+      ],
+      "prompt": "Close-up selfie shot of {fresi} looking directly into the camera, winking, holding up her tiny phone",
+      "movimiento_video": "she winks and talks to the camera, playful, talking",
+      "audio": [
+        {
+          "quien": "fresi",
+          "texto": "Denle like si creen que a Paco le quedan dos días."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "duracion": 3.0,
+      "tipo": "video",
+      "personajes": [
+        "paco",
+        "limon"
+      ],
+      "prompt": "Wide shot of the fruit bowl on the kitchen counter with {paco} and {limon} inside, a large realistic human hand slowly reaching down from above towards the banana, dramatic shadow falling over the bowl",
+      "movimiento_video": "the human hand slowly descends towards the banana, the banana trembles in fear",
+      "audio": []
+    },
+    {
+      "n": 8,
+      "duracion": 3.5,
+      "tipo": "video",
+      "personajes": [
+        "limon"
+      ],
+      "prompt": "Medium shot of a human hand lifting {limon} up out of the fruit bowl, the lemon looks surprised, mustache drooping, eyebrows raised",
+      "movimiento_video": "the hand lifts the lemon up and away, the lemon blinks in surprise, talking",
+      "audio": [
+        {
+          "quien": "limon",
+          "texto": "...Esto no me lo esperaba."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "duracion": 2.5,
+      "tipo": "video",
+      "personajes": [
+        "paco",
+        "fresi"
+      ],
+      "prompt": "Medium shot of {paco} and {fresi} side by side in the fruit bowl, slowly turning their heads to look at each other in awkward silence",
+      "movimiento_video": "they slowly turn their heads and look at each other, awkward silence",
+      "audio": [],
+      "final": "negro"
+    }
+  ]
+}
