@@ -433,7 +433,7 @@ def ciclo(con):
     items = sincronizar(con, cfg) or {}
     from . import algoritmo, referentes, youtube
     for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar),
-                 lambda: algoritmo.recoger(con, cfg),   # YouTube Algorithm Master: fichas diarias
+                 lambda: algoritmo.recoger(con, cfg, avisar),   # YouTube Algorithm Master: fichas diarias
                  lambda: youtube.comentarios_fijados(con, avisar), lambda: referentes.semanal(con)):   # lunes: canales virales
         try:
             paso()

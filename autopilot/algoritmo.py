@@ -78,12 +78,13 @@ def _videos_canal(yt) -> list[dict]:
             break
     out = []
     for k in range(0, len(ids), 50):
-        r = yt.videos().list(part="snippet,contentDetails,status", id=",".join(ids[k:k + 50])).execute()
+        r = yt.videos().list(part="snippet,contentDetails,status,statistics", id=",".join(ids[k:k + 50])).execute()
         for v in r.get("items", []):
             if v["status"].get("privacyStatus") != "public":
                 continue
             out.append({"youtube_id": v["id"], "titulo": v["snippet"]["title"], "publicado": v["snippet"]["publishedAt"],
-                        "duracion": _iso_duracion(v["contentDetails"]["duration"])})
+                        "duracion": _iso_duracion(v["contentDetails"]["duration"]),
+                        "directo": int(v.get("statistics", {}).get("viewCount", 0))})   # contador en directo (sin retraso)
     return out
 
 
@@ -146,8 +147,19 @@ def recoger(con, cfg, avisar=None, forzar: bool = False) -> int:
                        actualizado=excluded.actualizado""",
                     (v["youtube_id"], nuestro.get("id"), v["titulo"], formato, nuestro.get("tipo"), nuestro.get("categoria"),
                      v["publicado"], v["duracion"], frases[0] if frases else None, estructura,
-                     js(totales.get(v["youtube_id"], {})), js(hitos), trafico, retencion, f.get("conclusiones"), ahora()))
+                     js({**totales.get(v["youtube_id"], {}), "vistas_directo": v["directo"],
+                         "horas_publicado": round((datetime.now(timezone.utc) - datetime.fromisoformat(
+                             v["publicado"].replace("Z", "+00:00"))).total_seconds() / 3600)}), js(hitos), trafico, retencion, f.get("conclusiones"), ahora()))
     clasificar(con)
+    lentos = [f for f in map(fila, con.execute("SELECT youtube_id, titulo, escenario FROM fichas WHERE escenario LIKE 'A?%'"))
+              if not ajuste(con, f"alerta_lento_{f['youtube_id']}")]
+    if lentos and avisar:
+        avisar(f"🐢 <b>{NOMBRE}</b>: " + str(len(lentos)) + " Short(s) van muy por debajo de lo normal:\n• "
+               + "\n• ".join(f"«{f['titulo'][:50]}» — {f['escenario'][4:120]}" for f in lentos)
+               + "\n\nSi puedes, mándame captura de Studio (Estadísticas → Interacción) de alguno: así sé si YouTube no lo "
+                 "muestra o si la gente desliza.")
+        for f in lentos:
+            ajuste(con, f"alerta_lento_{f['youtube_id']}", hoy.isoformat())
     ajuste(con, "algoritmo_recogida", hoy.isoformat())
     log(con, f"fichas actualizadas: {len(lista)} vídeos, {consultas} consultas", agente=AGENTE)
     return len(lista)
@@ -171,7 +183,9 @@ def medianas(con, formato: str = "short") -> dict:
         h = json.loads(f["hitos"] or "{}")
         ms.append(h.get("d2") or json.loads(f["total"] or "{}"))
     ms = [m for m in ms if m.get("vistas")]
-    return {"n": len(ms), "vistas": _med([m["vistas"] for m in ms]),
+    d1 = [json.loads(f[0] or "{}").get("d1", {}).get("vistas") for f in
+          con.execute("SELECT hitos FROM fichas WHERE formato=?", (formato,))]
+    return {"n": len(ms), "vistas": _med([m["vistas"] for m in ms]), "d1": _med([x for x in d1 if x]),
             "interes": _med([_ratio(m, "vistas_interesadas", "vistas") for m in ms]),
             "porcentaje_visto": _med([m.get("porcentaje_visto") for m in ms]),
             "subs_1k": _med([1000 * (m.get("subs") or 0) / m["vistas"] for m in ms])}
@@ -181,7 +195,12 @@ def escenario(m: dict, med: dict, formato: str = "short") -> tuple[str, str]:
     """Devuelve (escenario, explicación). Los umbrales son RELATIVOS al propio canal y del mismo formato.
     En los largos no hay escenario B por API: «decidió verlo» depende del CTR, que la API no da."""
     if not m or not m.get("vistas"):
-        return "?", "aún sin datos (YouTube Analytics tarda ~2 días)"
+        d, h = (m or {}).get("vistas_directo"), (m or {}).get("horas_publicado") or 0
+        if d is not None and h >= 18 and med.get("n", 0) >= 4 and med.get("d1") and d < 0.3 * med["d1"]:
+            return "A?", (f"va LENTO: {d} vistas en {h} h (lo normal en el canal son ~{med['d1']:.0f} el primer día). "
+                          "Sin Analytics aún no se sabe si es A (no lo muestran) o B (deslizan): mira en Studio "
+                          "«Mostrado en el feed» y «Lo vieron / Deslizaron»")
+        return "?", f"aún sin datos de Analytics (tarda ~2 días){f'; en directo: {d} vistas en {h} h' if d is not None else ''}"
     if not med.get("n") or med["n"] < 4:
         return "?", "muestra insuficiente para comparar (hacen falta 4 vídeos del mismo formato con datos)"
     interes = _ratio(m, "vistas_interesadas", "vistas")
