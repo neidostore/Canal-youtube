@@ -5,6 +5,7 @@ La base de datos vive FUERA del repositorio (que es público): ~/.canales-youtub
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import tomllib
 from contextlib import contextmanager
@@ -125,7 +126,16 @@ def js(o) -> str:
     return json.dumps(o, ensure_ascii=False)
 
 
+_SECRETO = re.compile(r"bot\d{6,}:[\w-]{20,}|(access_token|refresh_token|client_secret|key)=[^&\s]+", re.I)
+
+
+def sin_secretos(texto) -> str:
+    """Quita tokens de bots y credenciales de un texto (p. ej. URLs dentro de un error) antes de guardarlo o mostrarlo."""
+    return _SECRETO.sub(lambda m: "bot***" if m.group(0).lower().startswith("bot") else f"{m.group(1)}=***", str(texto))
+
+
 def log(con, mensaje: str, agente: str = "director", nivel: str = "info", video_id: str | None = None):
+    mensaje = sin_secretos(mensaje)
     con.execute("INSERT INTO registro (fecha, nivel, agente, video_id, mensaje) VALUES (?,?,?,?,?)",
                 (ahora(), nivel, agente, video_id, mensaje))
     print(f"[{nivel}] {agente}{' ' + video_id if video_id else ''}: {mensaje}")

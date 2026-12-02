@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import tiktok as TT
-from .nucleo import REPO, ahora, config, decision, fila, log
+from .nucleo import REPO, ahora, config, decision, fila, log, sin_secretos
 
 
 def preparar(con, v: dict, hora_utc: str, youtube_id: str | None):
@@ -47,10 +47,17 @@ def enviar_por_telegram(v: dict, archivo: Path, texto: str):
     import subprocess
     from .director import RV
     envio = archivo
-    if archivo.stat().st_size > 48 * 1024 * 1024:
+    limite = 45 * 1024 * 1024   # los bots de Telegram no mandan archivos de más de 50 MB
+    if archivo.stat().st_size > limite:
         envio = archivo.with_name("tiktok_telegram.mp4")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(archivo), "-c:v", "libx264", "-crf", "25", "-preset", "medium",
-                        "-c:a", "copy", "-movflags", "+faststart", str(envio)], check=True)
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(archivo)],
+                                   capture_output=True, text=True, check=True).stdout.strip())
+        kbps = max(800, int(limite * 8 / 1024 / dur) - 160)   # vídeo a la tasa justa para caber (160 kbps de margen y audio)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(archivo), "-c:v", "libx264", "-preset", "medium",
+                        "-b:v", f"{kbps}k", "-maxrate", f"{kbps}k", "-bufsize", f"{2 * kbps}k",
+                        "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(envio)], check=True)
+        if envio.stat().st_size > 49 * 1024 * 1024:
+            raise RuntimeError(f"la versión para Telegram pesa {envio.stat().st_size // 2**20} MB (máx. 50)")
     c = RV.conf()
     with open(envio, "rb") as fh:
         RV.tg(c, "sendVideo", data={"chat_id": c["dueno_id"], "supports_streaming": "true",
@@ -136,6 +143,7 @@ def _ejecutar(con, avisar):
                    + f"\n⏱️ Diferencia con YouTube: {dif} min")
             log(con, f"TikTok {estado} ({dif} min tras YouTube)", agente="tiktok", video_id=p["video_id"])
         except Exception as e:
+            e = sin_secretos(e)   # nunca guardar ni mandar tokens (las URLs de Telegram los llevan)
             intentos = p["intentos"] + 1
             nuevo = "reintentar" if intentos < 3 else "fallido"
             con.execute("UPDATE publicaciones SET estado=?, intentos=?, error=?, actualizado=? WHERE video_id=? AND plataforma='tiktok'",

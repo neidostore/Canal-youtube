@@ -140,8 +140,9 @@ def ejecutar(orden: str, trabajo, avisar=None, necesita_red: bool = True, max_ho
                 _registrar(orden, True, None, avisar)
                 return "ok"
             except Exception as e:
-                traceback.print_exc()
-                _registrar(orden, False, f"{type(e).__name__}: {e}"[:400], avisar)
+                from .nucleo import sin_secretos
+                print(sin_secretos(traceback.format_exc()))   # el log nunca lleva tokens
+                _registrar(orden, False, sin_secretos(f"{type(e).__name__}: {e}")[:400], avisar)
                 return "error"
     except Ocupado as e:
         print(f"{ahora()} {e}; no hago nada")
