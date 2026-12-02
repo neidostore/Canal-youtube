@@ -64,7 +64,10 @@ def enviar_por_telegram(v: dict, archivo: Path, texto: str):
                                     "caption": f"🎵 TikTok · «{v['titulo']}»\nGuárdalo (⋮ → Guardar en la galería) y súbelo con + Crear. "
                                                "El texto para pegar va en el mensaje siguiente."},
               files={"video": (f"{v['id']}_tiktok.mp4", fh, "video/mp4")})
-    RV.tg(c, "sendMessage", data={"chat_id": c["dueno_id"], "text": texto})
+    import html
+    # En formato «código», Telegram lo copia entero con UN toque (sin seleccionar a mano)
+    RV.tg(c, "sendMessage", data={"chat_id": c["dueno_id"], "parse_mode": "HTML",
+                                  "text": f"<code>{html.escape(texto)}</code>\n\n👆 Toca el texto para copiarlo y pégalo en la descripción de TikTok."})
 
 
 def ejecutar(con, avisar):
