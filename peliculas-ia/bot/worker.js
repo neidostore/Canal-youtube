@@ -73,8 +73,8 @@ export default {
 
 // ---------------------------------------------------------------- almacenamiento (KV)
 // Un bot personal mueve muy pocos datos: se guarda todo en una sola clave JSON.
-const VACIO = () => ({ seq: { rev: 0, cambio: 0, idea: 0 }, revisiones: [], cambios: [], ideas: [], ajustes: {} });
-async function leer(env) { return (await env.KV.get("estado", "json")) || VACIO(); }
+const VACIO = () => ({ seq: { rev: 0, cambio: 0, idea: 0 }, revisiones: [], cambios: [], ideas: [], decisiones: [], ajustes: {} });
+async function leer(env) { const e = (await env.KV.get("estado", "json")) || VACIO(); e.decisiones ||= []; return e; }
 async function guardar(env, e) { await env.KV.put("estado", JSON.stringify(e)); }
 const ahora = () => new Date().toISOString().slice(0, 16).replace("T", " ");
 
@@ -160,6 +160,14 @@ async function atenderTelegram(u, env) {
 
   // Texto o audio: si se estaban pidiendo cambios, se guardan como cambios de esa revisión
   const e = await leer(env);
+  const esperandoD = e.ajustes.esperando_decision;
+  if (esperandoD && (texto || m.voice || m.audio)) {
+    const d = e.decisiones.find(x => String(x.id) === String(esperandoD));
+    if (d && !d.respuesta) Object.assign(d, { respuesta: "cambios", comentario: texto || null,
+      voz_file_id: m.voice?.file_id || m.audio?.file_id || null, respondida: ahora() });
+    e.ajustes.esperando_decision = null; await guardar(env, e);
+    return decir(env, `📝 Cambios anotados para <b>${esc(d?.titulo || "")}</b>. La productora los aplicará y te lo volverá a enseñar.`);
+  }
   const esperando = e.ajustes.esperando_cambios;
   if (esperando && (texto || m.voice || m.audio)) {
     const voz = m.voice?.file_id || m.audio?.file_id || null;
@@ -170,7 +178,46 @@ async function atenderTelegram(u, env) {
   return decir(env, "No he entendido el mensaje. Usa /ayuda para ver lo que puedo hacer.\nSi quieres pedir cambios, pulsa primero ✏️ en el vídeo correspondiente.");
 }
 
+// ---------------------------------------------------------------- Decisiones de la productora (fase 2)
+const BOTONES_D = {
+  aprobar: (id) => [[{ text: "✅ APROBAR", callback_data: `d:aprobar:${id}` }, { text: "❌ RECHAZAR", callback_data: `d:rechazar:${id}` }],
+                    [{ text: "✏️ SOLICITAR CAMBIOS", callback_data: `d:cambios:${id}` }, { text: "👁 VER RESULTADO", callback_data: `d:ver:${id}` }]],
+  publicar: (id) => [[{ text: "🚀 PUBLICAR", callback_data: `d:publicar:${id}` }, { text: "❌ RECHAZAR", callback_data: `d:rechazar:${id}` }],
+                     [{ text: "✏️ SOLICITAR CAMBIOS", callback_data: `d:cambios:${id}` }, { text: "👁 VER RESULTADO", callback_data: `d:ver:${id}` }]],
+  gasto: (id) => [[{ text: "✅ APROBAR", callback_data: `d:aprobar:${id}` }, { text: "❌ RECHAZAR", callback_data: `d:rechazar:${id}` }]],
+};
+const NOMBRE_R = { aprobar: "✅ APROBADO", rechazar: "❌ RECHAZADO", cambios: "✏️ CAMBIOS PEDIDOS", publicar: "🚀 PUBLICAR autorizado" };
+
+async function botonDecision(q, env) {
+  const [, accion, id] = q.data.split(":");      // id = "<instancia>-<número>" (texto)
+  await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
+  const e = await leer(env);
+  const d = e.decisiones.find(x => String(x.id) === id);
+  if (!d) return decir(env, "No encuentro esa decisión.");
+  if (accion === "ver") {
+    if (d.video_file_id) return tg(env, "sendVideo", { chat_id: env.OWNER, video: d.video_file_id, caption: d.titulo });
+    return decir(env, d.enlace ? `👁 <a href="${esc(d.enlace)}">Ver resultado</a>` : `👁 ${esc(d.detalle || "Todavía no hay nada que ver para esta decisión.")}`);
+  }
+  if (d.respuesta) return decir(env, `Esa decisión ya está tomada: ${NOMBRE_R[d.respuesta]}.`);
+  if (accion === "publicar") {
+    return decir(env, `🚀 ¿Publicar <b>${esc(d.titulo)}</b>? Una vez publicado lo verá todo el mundo.`, { reply_markup: { inline_keyboard: [[
+      { text: "Sí, publicar", callback_data: `d:publicar_ok:${id}` }, { text: "Todavía no", callback_data: `d:nada:${id}` }]] } });
+  }
+  if (accion === "nada") return decir(env, "De acuerdo, sigue pendiente.");
+  if (accion === "cambios") {
+    e.ajustes.esperando_decision = id; await guardar(env, e);
+    return decir(env, `✏️ ¿Qué quieres cambiar de <b>${esc(d.titulo)}</b>? Escríbemelo o mándame un audio.`);
+  }
+  const respuesta = accion === "publicar_ok" ? "publicar" : accion;
+  if (!["aprobar", "rechazar", "publicar"].includes(respuesta)) return;
+  if (respuesta === "publicar" && d.tipo !== "publicar") return decir(env, "Esa decisión no es de publicación.");
+  if (respuesta === "aprobar" && d.tipo === "publicar") return decir(env, "Para publicar hay que pulsar 🚀 PUBLICAR.");
+  Object.assign(d, { respuesta, respondida: ahora() }); await guardar(env, e);
+  return decir(env, `${NOMBRE_R[respuesta]}: <b>${esc(d.titulo)}</b>. La productora lo recoge en su próxima pasada.`);
+}
+
 async function botonPulsado(q, env) {
+  if ((q.data || "").startsWith("d:")) return botonDecision(q, env);
   const [accion, idTxt] = (q.data || "").split(":");
   const id = Number(idTxt);
   const e = await leer(env);
@@ -265,6 +312,41 @@ async function api(url, req, env) {
   }
 
   // Mensaje libre al dueño
+  // Productora: nueva decisión para el propietario {id, proyecto, tipo: aprobar|publicar|gasto, titulo, texto, enlace?, detalle?}
+  if (ruta === "decision" && req.method === "POST") {
+    const form = (req.headers.get("content-type") || "").includes("multipart") ? await req.formData() : null;
+    const d = form ? JSON.parse(form.get("datos")) : await req.json();
+    if (!BOTONES_D[d.tipo]) return json({ error: "tipo no válido" }, 400);
+    const e = await leer(env);
+    d.id = String(d.id);
+    if (e.decisiones.some(x => String(x.id) === d.id)) return json({ ok: true, repetida: true });
+    let video_file_id = null;
+    const video = form?.get("video");
+    if (video && typeof video !== "string") {
+      const f = new FormData(); f.append("chat_id", env.OWNER); f.append("caption", String(d.titulo).slice(0, 1000));
+      f.append("supports_streaming", "true"); f.append("video", video, video.name || "video.mp4");
+      const r = await (await fetch(`https://api.telegram.org/bot${env.TELEGRAM_TOKEN}/sendVideo`, { method: "POST", body: f })).json();
+      if (!r.ok) return json({ error: "Telegram rechazó el vídeo", detalle: r }, 502);
+      video_file_id = r.result.video?.file_id || r.result.document?.file_id || null;
+    }
+    e.decisiones.push({ id: d.id, proyecto: d.proyecto, tipo: d.tipo, titulo: d.titulo, enlace: d.enlace || null, detalle: d.detalle || null,
+                        video_file_id, respuesta: null, comentario: null, voz_file_id: null, recogida: 0, creada: ahora() });
+    e.decisiones = e.decisiones.slice(-300); await guardar(env, e);
+    const cab = { aprobar: "🎬 DECISIÓN", publicar: "🚀 AUTORIZACIÓN PARA PUBLICAR", gasto: "💶 GASTO PROPUESTO" }[d.tipo];
+    await decir(env, `<b>${cab}</b> · proyecto ${esc(d.proyecto)}\n\n<b>${esc(d.titulo)}</b>\n\n${esc(d.texto || "")}`.slice(0, 4000),
+                { reply_markup: { inline_keyboard: BOTONES_D[d.tipo](d.id) } });
+    return json({ ok: true });
+  }
+  // Productora: decisiones respondidas que aún no ha recogido
+  if (ruta === "decisiones") {
+    const e = await leer(env);
+    return json({ decisiones: e.decisiones.filter(x => x.respuesta && !x.recogida) });
+  }
+  if (ruta === "decisiones/recogidas" && req.method === "POST") {
+    const { ids } = await req.json(); const e = await leer(env);
+    for (const x of e.decisiones) if ((ids || []).map(String).includes(String(x.id))) x.recogida = 1;
+    await guardar(env, e); return json({ ok: true });
+  }
   if (ruta === "mensaje" && req.method === "POST") { const d = await req.json(); return json(await decir(env, d.texto)); }
 
   // Token de acceso de YouTube (lo genera el bot con los secretos; Claude nunca ve el refresh token)

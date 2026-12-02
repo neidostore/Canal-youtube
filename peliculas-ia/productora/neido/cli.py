@@ -5,8 +5,10 @@
   python -m neido.cli pendientes
   python -m neido.cli decidir <decision> aprobar|rechazar|cambios|publicar ["comentario"]
   python -m neido.cli registro [<proyecto>]
-  python -m neido.cli agentes"""
-import sys, time
+  python -m neido.cli agentes
+  python -m neido.cli sincronizar          # recoge las respuestas de Telegram
+Con NEIDO_TELEGRAM=1 los avisos y decisiones van al bot de Telegram."""
+import os, sys, time
 from pathlib import Path
 from .db import BD
 from .agentes.base import crear_agentes
@@ -22,7 +24,12 @@ def main(argv=None):
     if not a:
         print(__doc__); return
     bd = BD(RAIZ / "productora.sqlite")
-    o = Orquestador(bd, crear_agentes(bd), Notificador(RAIZ / "avisos.jsonl"))
+    if os.environ.get("NEIDO_TELEGRAM") == "1":
+        from .telegram import TelegramNotificador
+        noti = TelegramNotificador(RAIZ / "avisos.jsonl", bd.instancia)
+    else:
+        noti = Notificador(RAIZ / "avisos.jsonl")
+    o = Orquestador(bd, crear_agentes(bd), noti)
     if o.recuperar():
         print("Se reanudaron tareas interrumpidas.")
     cmd = a[0]
@@ -43,6 +50,9 @@ def main(argv=None):
         filas = bd.q("SELECT * FROM registro" + (" WHERE proyecto=?" if len(a) > 1 else "") + " ORDER BY id", *([int(a[1])] if len(a) > 1 else []))
         for r in filas:
             print(time.strftime("%d/%m %H:%M", time.localtime(r["fecha"])), f"[{r['nivel']}]", r["agente"], "·", r["mensaje"])
+    elif cmd == "sincronizar":
+        from .telegram import sincronizar
+        print("Decisiones recogidas:", sincronizar(o))
     elif cmd == "agentes":
         for clave, (n, dep, nombre, fun) in ROLES.items():
             print(f"{n:2d}. {nombre} ({dep}) — {fun}")

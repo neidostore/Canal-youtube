@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS costes (
   id INTEGER PRIMARY KEY, proyecto INTEGER, concepto TEXT, importe_eur REAL,
   estado TEXT DEFAULT 'solicitado',                          -- solicitado | autorizado | denegado
   decision INTEGER REFERENCES decisiones(id), fecha REAL);
+CREATE TABLE IF NOT EXISTS ajustes (clave TEXT PRIMARY KEY, valor TEXT);
 """
 
 class BD:
@@ -29,6 +30,11 @@ class BD:
         self.c = sqlite3.connect(str(ruta), isolation_level=None)   # autocommit: cada cambio se guarda al momento
         self.c.row_factory = sqlite3.Row
         self.c.execute("PRAGMA journal_mode=WAL"); self.c.executescript(ESQUEMA)
+        # identificador de esta base de datos: evita que dos instalaciones mezclen decisiones en Telegram
+        if not self.q1("SELECT 1 FROM ajustes WHERE clave='instancia'"):
+            import secrets
+            self.x("INSERT INTO ajustes VALUES('instancia', ?)", secrets.token_hex(3))
+        self.instancia = self.q1("SELECT valor FROM ajustes WHERE clave='instancia'")["valor"]
 
     def q(self, sql, *a): return self.c.execute(sql, a).fetchall()
     def q1(self, sql, *a): return self.c.execute(sql, a).fetchone()
