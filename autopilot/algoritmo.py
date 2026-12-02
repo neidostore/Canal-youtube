@@ -275,6 +275,7 @@ def paquete(con, cfg) -> dict:
         "cola_videos": [fila(r) for r in con.execute(
             "SELECT id, tipo, titulo, estado FROM videos WHERE estado IN ('guion','verificacion','produccion','revision') ORDER BY creado")],
         "limitaciones_de_datos": NO_DISPONIBLE,
+        "capturas_studio": ajuste(con, "studio_capturas") or [],   # datos que el gerente pasa de Studio (la API no los da)
     }
 
 
