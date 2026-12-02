@@ -5,9 +5,9 @@ Arquitectura y plan por fases: [../07-productora-agentes.md](../07-productora-ag
 ## Estado por fases
 | Fase | Estado |
 |---|---|
-| 0. Auditoría | ⏳ falta el informe del PC (`dxdiag`) |
+| 0. Auditoría | ✅ PC: Intel Core i7 + AMD Radeon (modelo y VRAM sin confirmar). AMD en Windows no sirve para vídeo con IA → núcleo en la nube, GPU en Colab/Kaggle |
 | 1. Núcleo | ✅ base de datos SQLite, 22 roles, flujo de 22 pasos, puertas del propietario, reintentos, recuperación tras cortes, control de gastos, registro por agente. 10 pruebas pasan |
-| 2. Telegram | ⏳ siguiente |
+| 2. Telegram | ✅ decisiones con botones APROBAR / RECHAZAR / CAMBIOS (texto o audio) / VER / PUBLICAR (con confirmación), avisos y alertas, `sincronizar`. Probado de punta a punta con el propietario el 02/12 |
 | 3-7 | ⏳ |
 
 Los agentes que aún no tienen implementación real **lo dicen** (`sin_implementar`) y el proyecto se queda bloqueado con un aviso: no se simula nada.
