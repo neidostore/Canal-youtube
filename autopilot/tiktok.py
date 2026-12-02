@@ -49,7 +49,8 @@ def url_autorizacion(redirect_uri: str) -> str:
     c["state"] = secrets.token_urlsafe(16)
     c["redirect_uri"] = redirect_uri
     _guardar(c)
-    alcance = "user.info.basic,video.upload" + (",video.publish" if c.get("modo") == "directo" else "")
+    # video.list (Display API): leer las métricas públicas de NUESTROS vídeos (visualizaciones, me gusta, comentarios, compartidos)
+    alcance = "user.info.basic,video.upload,video.list" + (",video.publish" if c.get("modo") == "directo" else "")
     return "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
         "client_key": c["client_key"], "scope": alcance, "response_type": "code",
         "redirect_uri": redirect_uri, "state": c["state"]})
@@ -117,9 +118,8 @@ def publicar(video: Path, titulo: str, opciones: dict | None = None) -> dict:
     En modo directo, `opciones` son las que eligió el dueño en Telegram (privacidad, interacciones, contenido comercial)."""
     c = conf()
     tam = video.stat().st_size
-    if tam > 64 * 1024 * 1024:
-        raise RuntimeError("vídeo de más de 64 MB: hace falta subirlo por trozos")   # los Shorts del canal pesan ~20-30 MB
-    fuente = {"source": "FILE_UPLOAD", "video_size": tam, "chunk_size": tam, "total_chunk_count": 1}
+    trozo, n = plan_trozos(tam)
+    fuente = {"source": "FILE_UPLOAD", "video_size": tam, "chunk_size": trozo, "total_chunk_count": n}
     if c.get("modo") == "directo":
         o = opciones or {}
         info = _post("/post/publish/creator_info/query/", {})   # se vuelve a consultar justo antes de publicar
@@ -136,12 +136,50 @@ def publicar(video: Path, titulo: str, opciones: dict | None = None) -> dict:
     else:
         d = _post("/post/publish/inbox/video/init/", {"source_info": fuente})
     with open(video, "rb") as fh:
-        r = requests.put(d["upload_url"], data=fh, timeout=600, headers={
-            "Content-Type": "video/mp4", "Content-Length": str(tam), "Content-Range": f"bytes 0-{tam - 1}/{tam}"})
-    if r.status_code not in (200, 201):
-        raise RuntimeError(f"subida a TikTok: HTTP {r.status_code} {r.text[:200]}")
+        for k in range(n):   # el último trozo se lleva el resto (puede pasar de chunk_size, hasta 128 MB)
+            ini = k * trozo
+            fin = tam - 1 if k == n - 1 else ini + trozo - 1
+            fh.seek(ini)
+            datos = fh.read(fin - ini + 1)
+            r = requests.put(d["upload_url"], data=datos, timeout=600, headers={
+                "Content-Type": "video/mp4", "Content-Length": str(len(datos)), "Content-Range": f"bytes {ini}-{fin}/{tam}"})
+            if r.status_code not in (200, 201, 206):
+                raise RuntimeError(f"subida a TikTok (trozo {k + 1}/{n}): HTTP {r.status_code} {r.text[:200]}")
     return {"publish_id": d["publish_id"], "modo": c.get("modo", "inbox")}
+
+
+def plan_trozos(tam: int, trozo: int = 10 * 1024 * 1024) -> tuple[int, int]:
+    """Reglas de la Content Posting API (Media Transfer Guide): hasta 64 MB, un solo trozo del tamaño del vídeo;
+    si no, trozos de 5-64 MB, total = parte entera de tamaño/trozo, y el último lleva el resto."""
+    if tam <= 64 * 1024 * 1024:
+        return tam, 1
+    return trozo, tam // trozo
 
 
 def estado(publish_id: str) -> dict:
     return _post("/post/publish/status/fetch/", {"publish_id": publish_id})
+
+
+CAMPOS_VIDEO = "id,title,video_description,create_time,duration,view_count,like_count,comment_count,share_count,share_url"
+
+
+def puede_leer_metricas() -> bool:
+    return conectado() and "video.list" in (conf().get("scope") or "")
+
+
+def videos(maximo: int = 20) -> list[dict]:
+    """Display API oficial (/v2/video/list/): los vídeos públicos más recientes de la cuenta conectada, con sus métricas
+    reales. Necesita el permiso video.list (si no está, se lanza SinConexion y no se inventa nada)."""
+    if not puede_leer_metricas():
+        raise SinConexion("falta el permiso video.list: hay que volver a autorizar TikTok (python -m autopilot tiktok conectar)")
+    out, cursor = [], None
+    while len(out) < maximo:
+        cuerpo = {"max_count": min(20, maximo - len(out))}
+        if cursor:
+            cuerpo["cursor"] = cursor
+        d = _post(f"/video/list/?fields={CAMPOS_VIDEO}", cuerpo)
+        out += d.get("videos", [])
+        if not d.get("has_more"):
+            break
+        cursor = d.get("cursor")
+    return out

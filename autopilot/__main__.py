@@ -7,6 +7,8 @@
   python -m autopilot panel                      estado del canal, la cola y los objetivos
   python -m autopilot probar GUION.json [--id X] produce un guion sin pasar por la cola (para pruebas)
   python -m autopilot enviar ID                  manda a Telegram un vídeo que ya pasó la calidad
+  python -m autopilot estado                     estado del servicio (tareas de Windows, red, TikTok, colas, copias)
+  python -m autopilot copia                      copia de seguridad de la base de datos ahora
 """
 from __future__ import annotations
 
@@ -38,6 +40,8 @@ def main():
     pr = s.add_parser("probar"); pr.add_argument("guion"); pr.add_argument("--id")
     e = s.add_parser("enviar"); e.add_argument("id")
     s.add_parser("distribuir")
+    s.add_parser("estado")    # estado del servicio: tareas de Windows, red, TikTok, colas, publicaciones, copias
+    s.add_parser("copia")     # copia de seguridad de la base de datos ahora
     inf = s.add_parser("informe"); inf.add_argument("tipo", choices=["diario", "semanal"], nargs="?", default="diario")
     tk = s.add_parser("tiktok"); tk.add_argument("accion", choices=["conectar", "estado", "vuelta"])
     tk.add_argument("direccion", nargs="?", help="con «vuelta»: la dirección completa de la página de vuelta de TikTok")
@@ -48,18 +52,27 @@ def main():
     s.add_parser("referentes")   # analiza ya los canales virales del nicho (normalmente va solo cada lunes)
     a = p.parse_args()
 
+    # Tareas del Programador de Windows: abren su propia conexión dentro del servicio (candado, red, reintentos, registro)
+    if a.orden == "ciclo":   # cada 2 h
+        from . import servicio
+
+        def trabajo(c):
+            servicio.mantenimiento(c)   # copia diaria de la base de datos y recorte de logs
+            print(json.dumps({"tareas_pendientes": director.ciclo(c)}, ensure_ascii=False))
+        print(servicio.ejecutar("ciclo", trabajo, director.avisar))
+        return
+    if a.orden == "distribuir":   # cada 10 min: TikTok a su hora
+        from . import distribucion, servicio
+        print(servicio.ejecutar("distribuir", lambda c: distribucion.ejecutar(c, director.avisar), director.avisar, max_horas=0.5))
+        return
+
     with db() as con:
-        if a.orden == "ciclo":
-            import os, time
-            from .nucleo import PRIVADO
-            candado = PRIVADO / "ciclo.lock"
-            if candado.exists() and time.time() - candado.stat().st_mtime < 2 * 3600:
-                print("otro ciclo está en marcha; no hago nada"); return
-            candado.write_text(str(os.getpid()))
-            try:
-                print(json.dumps({"tareas_pendientes": director.ciclo(con)}, ensure_ascii=False))
-            finally:
-                candado.unlink(missing_ok=True)
+        if a.orden in ("estado", "copia"):
+            from . import servicio
+            if a.orden == "estado":
+                print(servicio.estado(con))
+            else:
+                print(f"copia guardada en {servicio.copia_bd(forzar=True)}")
         elif a.orden == "cerebro":
             if a.accion == "siguiente":
                 t = cerebro.siguiente(con)
@@ -93,9 +106,6 @@ def main():
             print(json.dumps({"id": vid, "estado": v["estado"], "calidad": v["calidad"]}, ensure_ascii=False, indent=1))
         elif a.orden == "enviar":
             director.enviar_revision(con, config(), a.id)
-        elif a.orden == "distribuir":     # cada 10 min (Programador de tareas): TikTok a su hora
-            from . import distribucion
-            distribucion.ejecutar(con, director.avisar)
         elif a.orden == "informe":
             from . import ceo
             texto = ceo.informe(con, config(), a.tipo)

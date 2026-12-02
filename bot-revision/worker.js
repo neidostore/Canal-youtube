@@ -197,10 +197,15 @@ async function hueco(env, tipo, excluirId, ademas = []) {
 
 // ---------- mensajes al dueño ----------
 // La aprobación va ligada al vídeo Y a su versión: un botón de una versión vieja no vale.
-function botones(id, version) {
+function conTikTok(it) { return (it.plataformas || []).some((p) => String(p).startsWith("TikTok")); }
+function botones(id, version, tiktok) {
   const v = version ? ":" + version : "";
+  const aprobar = tiktok ? [
+    [{ text: "✅ APROBAR YOUTUBE + TIKTOK", callback_data: "ok:" + id + v }],
+    [{ text: "📺 SOLO YOUTUBE", callback_data: "oy:" + id + v }, { text: "🎵 SOLO TIKTOK", callback_data: "ot:" + id + v }],
+  ] : [[{ text: "✅ APROBAR Y PUBLICAR", callback_data: "ok:" + id + v }]];
   return { inline_keyboard: [
-    [{ text: "✅ APROBAR Y PUBLICAR", callback_data: "ok:" + id + v }],
+    ...aprobar,
     [{ text: "✏️ SOLICITAR CAMBIOS", callback_data: "cam:" + id + v }, { text: "❌ RECHAZAR", callback_data: "no:" + id + v }],
     [{ text: "📜 GUION", callback_data: "g:" + id }, { text: "📚 FUENTES", callback_data: "f:" + id }, { text: "📅 FECHA", callback_data: "fe:" + id + v }],
     [{ text: "🖼️ MINIATURA", callback_data: "mi:" + id + v }, { text: "🎙️ VOZ", callback_data: "vo:" + id + v }],
@@ -220,6 +225,8 @@ function fichaTexto(it) {
         it.nota_voz != null ? `🎙️ locución ${it.nota_voz}` : null].filter(Boolean).join(" · ") + "\n" : "") +
     (it.perfil_voz ? `<b>Voz:</b> perfil ${esc(it.perfil_voz)}\n` : "") +
     (it.plataformas ? `<b>Se publicará en:</b> ${esc(it.plataformas.join(" + "))}\n` : "") +
+    (it.tiktok_comprobaciones ? `<b>TikTok:</b> ${esc(it.tiktok_comprobaciones)}\n` : "") +
+    (it.tiktok_titulo ? `<b>Texto TikTok</b> (${esc(it.tiktok_texto_de || "automático")}): ${esc(it.tiktok_titulo)}\n` : "") +
     (it.recomendacion ? `🤖 <b>Recomendación:</b> ${esc(it.recomendacion)}\n` : "") +
     `<b>Se publicaría:</b> ${esc(fechaTexto(it.fecha_utc))}\n` +
     (it.coste != null ? `<b>Coste de producción:</b> ${Number(it.coste).toFixed(2)} €\n` : "") +
@@ -231,7 +238,8 @@ function fichaTexto(it) {
 const AYUDA =
   "🤖 <b>Shock Mental · Revisión</b>\n\n" +
   "Cuando los agentes terminan un vídeo y pasa el control de calidad, te llega aquí con su portada y estos botones:\n" +
-  "✅ <b>Aprobar y programar</b>: se programa en YouTube en la fecha indicada.\n" +
+  "✅ <b>Aprobar</b> (YouTube + TikTok): se programa en YouTube y va a TikTok a la misma hora.\n" +
+  "📺 <b>Solo YouTube</b> · 🎵 <b>Solo TikTok</b>: solo en esa plataforma.\n" +
   "✏️ <b>Solicitar cambios</b>: me escribes o me mandas un audio; los agentes hacen una versión nueva.\n" +
   "❌ <b>Rechazar</b>: no se publica; te pregunto el motivo para que no se repita.\n" +
   "📜 <b>Ver guion</b> · 📚 <b>Ver fuentes</b> · 📅 <b>Cambiar fecha</b>\n\n" +
@@ -280,7 +288,7 @@ async function manejar(upd, env) {
     if (accion === "g") return decir(env, `📜 <b>Guion</b> · ${esc(it.titulo)} (v${it.version})\n\n${esc(it.guion_texto || "No tengo el guion guardado para este vídeo.")}`);
     if (accion === "f") return decir(env, `📚 <b>Fuentes</b> · ${esc(it.titulo)}\n\n${esc(it.fuentes_texto || "No tengo las fuentes guardadas para este vídeo.")}`);
     // Aprobación ligada a la versión: los botones de una versión anterior ya no valen
-    const version = ["ok", "cam", "no", "fe", "mi", "vo"].includes(accion) ? extra : null;
+    const version = ["ok", "oy", "ot", "cam", "no", "fe", "mi", "vo"].includes(accion) ? extra : null;
     if (version && String(version) !== String(it.version))
       return decir(env, `⚠️ Ese botón es de la versión ${version} de «${esc(it.titulo)}», pero la actual es la ${it.version}. Usa los botones del último mensaje.`);
     if (accion === "fs") {   // fecha elegida: fs:id:minutosUTC
@@ -315,7 +323,22 @@ async function manejar(upd, env) {
       return decir(env, `«${esc(it.titulo)}» ya está ${ESTADOS[it.estado] || it.estado}.`);
     const quitarBotones = () => tg(env, "editMessageReplyMarkup", {
       chat_id: cb.message.chat.id, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } });
+    if (accion === "oy") {   // Solo YouTube: TikTok queda omitido para este vídeo
+      delete it.solo_tiktok; it.tiktok = { omitir: true }; await putItem(env, it);
+      return aprobar(env, it, quitarBotones);
+    }
+    if (accion === "ot") {   // Solo TikTok: no se sube a YouTube
+      if (!conTikTok(it)) return decir(env, "Este vídeo no va a TikTok.");
+      if (it.youtube_id) return decir(env, "Este vídeo ya está subido en YouTube (privado): usa «Aprobar YouTube + TikTok» o «Solo YouTube».");
+      it.solo_tiktok = true; await putItem(env, it);
+      if (it.tiktok_info && !it.tiktok) {   // modo directo: primero sus ajustes de TikTok
+        const b = tiktokBorrador(it);
+        return decir(env, panelTexto(it, b), { reply_markup: panelBotones(it, b) });
+      }
+      return aprobar(env, it, quitarBotones);
+    }
     if (accion === "ok") {   // si el Short va a TikTok, antes se eligen sus ajustes (normas de la Content Posting API)
+      if (it.solo_tiktok) { delete it.solo_tiktok; await putItem(env, it); }
       if (it.tiktok_info && !it.tiktok) {
         const b = tiktokBorrador(it);
         return decir(env, panelTexto(it, b), { reply_markup: panelBotones(it, b) });
@@ -362,7 +385,7 @@ async function manejar(upd, env) {
     await decir(env, `📋 <b>Pendientes (${p.length})</b>\n\n` +
       p.map((i) => `• «${esc(i.titulo)}» — ${ESTADOS[i.estado]}\n   ${esc(fechaTexto(i.fecha_utc))}`).join("\n"));
     for (const i of p.filter((i) => i.estado === "revision"))
-      await decir(env, fichaTexto(i), { reply_markup: botones(i.id, i.version) });
+      await decir(env, fichaTexto(i), { reply_markup: botones(i.id, i.version, conTikTok(i)) });
     return;
   }
   if (cmd === "/panel") {
@@ -497,7 +520,7 @@ async function accionTikTok(env, it, accion, extra, msg, quitarBotones) {
       await decir(env, "El contenido de marca no puede publicarse como «Solo yo». Elige otra visibilidad.");
     }
   }
-  if (accion === "tx") { it.tiktok = { omitir: true }; await putItem(env, it); return aprobar(env, it, quitarBotones); }
+  if (accion === "tx") { delete it.solo_tiktok; it.tiktok = { omitir: true }; await putItem(env, it); return aprobar(env, it, quitarBotones); }
   if (accion === "tok") {
     if (!b.privacidad) return decir(env, "Elige primero quién puede verlo en TikTok.");
     if (b.comercial && !b.marca_propia && !b.marca_ajena)
@@ -516,13 +539,14 @@ async function accionTikTok(env, it, accion, extra, msg, quitarBotones) {
 
 async function aprobar(env, it, quitarBotones) {
   if (!it.fecha_utc || Date.parse(it.fecha_utc) < Date.now() + 20 * 60 * 1000) it.fecha_utc = await hueco(env, it.tipo, it.id);
-  if (it.prueba || !it.youtube_id) {
+  if (it.prueba || !it.youtube_id || it.solo_tiktok) {
     // Modo prueba, o el vídeo aún no está en YouTube: queda APROBADO (esta versión). El PC lo sube en privado
     // y lo programa en su siguiente ciclo (solo en modo producción). Nunca se publica nada sin este ✅.
     it.estado = "aprobado"; it.aprobado = new Date().toISOString(); it.version_aprobada = it.version;
     await putItem(env, it); await quitarBotones();
     return decir(env, (it.prueba ? "🧪 <b>Aprobado en modo prueba</b>: no se sube a YouTube.\n" :
-      "✅ <b>Aprobado</b>. Lo subo y lo programo en el próximo ciclo del PC.\n") +
+      (it.solo_tiktok ? "✅ <b>Aprobado solo para TikTok</b>. No se sube a YouTube; el PC lo prepara para TikTok a esta hora.\n" :
+        "✅ <b>Aprobado</b>. Lo subo y lo programo en el próximo ciclo del PC.\n")) +
       `«${esc(it.titulo)}» · ${esc(fechaTexto(it.fecha_utc))}`);
   }
   try {
@@ -544,6 +568,7 @@ async function recordatorios(env) {
   for (const it of await todos(env)) {
     if (it.estado !== "programado" || it.avisado || Date.parse(it.fecha_utc) > ahora) continue;
     it.avisado = true; it.estado = "publicado"; await putItem(env, it);
+    if (!it.youtube_id) continue;   // «Solo TikTok»: el aviso lo manda el PC cuando lo envía a TikTok
     if (env.AUDITADO === "si")
       await decir(env, `🚀 Ya está publicado «${esc(it.titulo)}»\nhttps://youtu.be/${it.youtube_id}`);
     else
@@ -571,7 +596,7 @@ async function pc(url, req, env) {
     if (previo && previo.cambios && previo.cambios.length) it.cambios_anteriores = [...(previo.cambios_anteriores || []), ...previo.cambios];
     await putItem(env, it);
     if ((await leer(env, "esperando")) === it.id) await env.DATOS.delete("esperando");
-    await decir(env, fichaTexto(it), { reply_markup: botones(it.id, it.version) });
+    await decir(env, fichaTexto(it), { reply_markup: botones(it.id, it.version, conTikTok(it)) });
     return { ok: true, version: it.version, fecha_texto: fechaTexto(it.fecha_utc) };
   }
   if (ruta === "tareas") return { ok: true, tareas: (await todos(env)).filter((i) => i.estado === "cambios") };
@@ -612,7 +637,8 @@ async function pc(url, req, env) {
       throw new Error("ese vídeo/versión no está aprobado: no se programa");
     it.youtube_id = cuerpo.youtube_id; it.estado = "programado"; it.avisado = false;
     await putItem(env, it);
-    await decir(env, `📅 <b>Programado</b>: «${esc(it.titulo)}»\n🕒 ${esc(fechaTexto(it.fecha_utc))}\n▶️ https://youtu.be/${it.youtube_id}`);
+    await decir(env, `📅 <b>Programado</b>: «${esc(it.titulo)}»\n🕒 ${esc(fechaTexto(it.fecha_utc))}\n` +
+      (it.youtube_id ? `▶️ https://youtu.be/${it.youtube_id}` : "🎵 Solo TikTok (YouTube no se toca)"));
     return { ok: true };
   }
   throw new Error("ruta desconocida: " + ruta);

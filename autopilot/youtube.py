@@ -28,10 +28,28 @@ def _credenciales():
 
 
 # ---------- Publicador ----------
+def _solo_tiktok(con, items_bot: dict):
+    """Aprobados en Telegram con «Solo TikTok» (vídeo + versión): YouTube queda omitido y TikTok, pendiente para su hora.
+    No sube nada a YouTube. Una vez programado deja de estar «aprobado», así que nunca se repite."""
+    from .director import RV
+    from .distribucion import solo_tiktok
+    for v in map(fila, con.execute("SELECT * FROM videos WHERE estado='aprobado' AND prueba=0 AND youtube_id IS NULL").fetchall()):
+        it = items_bot.get(v["id"])
+        if not it or it.get("estado") != "aprobado" or not it.get("solo_tiktok") or str(it.get("version_aprobada")) != str(v["version"]):
+            continue
+        if v["formato"] != "short":
+            continue   # los largos no van a TikTok
+        solo_tiktok(con, v, it["fecha_utc"])
+        con.commit()
+        RV.bot(RV.conf(), "programado", {"id": v["id"], "version": v["version"], "youtube_id": None})
+        log(con, "aprobado «Solo TikTok»: YouTube omitido, TikTok pendiente para su hora", agente="publicador", video_id=v["id"])
+
+
 def publicar_aprobados(con, cfg, items_bot: dict, avisar):
     """Sube en PRIVADO y programa SOLO lo que tú aprobaste en Telegram (vídeo + versión). Nunca dos veces."""
     if cfg["general"]["modo"] != "produccion":
         return
+    _solo_tiktok(con, items_bot)   # «Solo TikTok»: no se toca YouTube
     if not conectado():
         log(con, "hay vídeos aprobados pero YouTube no está conectado", agente="publicador", nivel="aviso")
         return
@@ -41,6 +59,8 @@ def publicar_aprobados(con, cfg, items_bot: dict, avisar):
         it = items_bot.get(v["id"])
         if not it or it.get("estado") != "aprobado" or str(it.get("version_aprobada")) != str(v["version"]):
             continue   # sin aprobación inequívoca de ESTA versión no se sube nada
+        if it.get("solo_tiktok"):
+            continue
         carpeta = REPO / v["carpeta"]
         g = v["guion"]
         desc = g["descripcion"]

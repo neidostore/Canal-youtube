@@ -22,7 +22,10 @@ ORGANIGRAMA = {
                   "Guionista de Shorts (+ títulos y posicionamiento)", "Guionista de vídeos largos",
                   "Reciclador (2-3 Shorts de cada vídeo largo aprobado)"],
     "Producción audiovisual": ["Productor (montar.py)", "Thumbnail Director", "Voice Director", "Control de calidad / editor"],
-    "Marketing y distribución": ["Responsable de YouTube (publicador)", "Responsable de TikTok", "Community Manager (en modo borrador)"],
+    "TikTok (departamento)": ["TikTok Growth Director (tiktok_director.py, depende del CEO): estrategia, textos y hashtags de "
+                              "TikTok, métricas reales, propuestas; se coordina con el Algorithm Master",
+                              "Responsable de TikTok (tiktok.py + distribucion.py): ejecuta lo aprobado, comprobaciones del vídeo"],
+    "Marketing y distribución": ["Responsable de YouTube (publicador)", "Community Manager (en modo borrador)"],
     "Analítica": ["Analista (YouTube; TikTok cuando haya permiso de métricas) + crecimiento y monetización"],
 }
 

@@ -15,7 +15,7 @@ from . import guion as G
 from .nucleo import ahora, cerrar_tarea, config, estado_video, fila, js, lecciones, log, nueva_tarea
 
 AGENTES = Path(__file__).with_name("agentes")
-ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "algoritmo", "radar", "estratega", "community",
+ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "algoritmo", "tiktok_director", "radar", "estratega", "community",
          "investigador"]   # prioridad
 
 
@@ -53,6 +53,9 @@ def siguiente(con) -> dict | None:
             if agente == "algoritmo":   # YouTube Algorithm Master: fichas, medianas, experimentos (datos frescos)
                 from . import algoritmo as AL
                 t["datos"] = {**(t["datos"] or {}), **AL.paquete(con, config())}
+            if agente == "tiktok_director":   # TikTok Growth Director: Shorts sin texto, métricas reales de TikTok
+                from . import tiktok_director as TD
+                t["datos"] = {**(t["datos"] or {}), **TD.paquete(con, config())}
             if agente in ("guionista_largo", "reciclador") and v and v["formato"] == "largo" and v["tipo"] == "dosis":
                 serie = config()["calendario"].get("serie_dosis")
                 if serie and v["id"] >= serie.get("desde", ""):
@@ -140,6 +143,13 @@ def entregar(con, tarea_id: int, resultado: dict) -> str:
         from . import algoritmo as AL
         from .director import avisar
         res = AL.procesar(con, cfg, t, resultado, avisar)
+        cerrar_tarea(con, tarea_id, {"resumen": res})
+        return res
+
+    if a == "tiktok_director":
+        from . import tiktok_director as TD
+        from .director import avisar
+        res = TD.procesar(con, cfg, t, resultado, avisar)
         cerrar_tarea(con, tarea_id, {"resumen": res})
         return res
 

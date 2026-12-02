@@ -7,6 +7,7 @@
 """
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,6 +23,15 @@ def preparar(con, v: dict, hora_utc: str, youtube_id: str | None):
     if v["formato"] == "short" and (cfg.get("tiktok", {}).get("activo") or TT.conectado()):
         con.execute("INSERT OR IGNORE INTO publicaciones (video_id, plataforma, version, estado, hora_prevista, actualizado) "
                     "VALUES (?,?,?,?,?,?)", (v["id"], "tiktok", v["version"], "pendiente", hora_utc, ahora()))
+
+
+def solo_tiktok(con, v: dict, hora_utc: str):
+    """Aprobado «Solo TikTok»: YouTube queda omitido (el vídeo no se sube allí) y TikTok, pendiente para su hora."""
+    con.execute("INSERT OR IGNORE INTO publicaciones (video_id, plataforma, version, estado, hora_prevista, actualizado) "
+                "VALUES (?,?,?,?,?,?)", (v["id"], "youtube", v["version"], "omitido", hora_utc, ahora()))
+    con.execute("INSERT OR IGNORE INTO publicaciones (video_id, plataforma, version, estado, hora_prevista, actualizado) "
+                "VALUES (?,?,?,?,?,?)", (v["id"], "tiktok", v["version"], "pendiente", hora_utc, ahora()))
+    con.execute("UPDATE videos SET estado='programado', fecha_sugerida=?, actualizado=? WHERE id=?", (hora_utc, ahora(), v["id"]))
 
 
 def titulo_tiktok(g: dict) -> str:
@@ -51,9 +61,21 @@ def enviar_por_telegram(v: dict, archivo: Path, texto: str):
 
 
 def ejecutar(con, avisar):
-    """Publica en TikTok lo que ya ha llegado a su hora; marca YouTube como publicado cuando pasa su hora."""
+    """Publica en TikTok lo que ya ha llegado a su hora; marca YouTube como publicado cuando pasa su hora.
+    La llaman el ciclo (cada 2 h) y la tarea «distribuir» (cada 10 min): un candado evita que las dos envíen
+    el mismo vídeo a la vez, y cada cambio de estado se guarda al momento (si algo falla después, no se repite)."""
+    from .servicio import Ocupado, candado
+    try:
+        with candado("distribucion", max_horas=1):
+            _ejecutar(con, avisar)
+    except Ocupado as e:
+        print(f"distribución: {e}")
+
+
+def _ejecutar(con, avisar):
     ahora_dt = datetime.now(timezone.utc)
-    for p in map(fila, con.execute("SELECT * FROM publicaciones WHERE estado IN ('pendiente','reintentar','programado')")):
+    for p in map(fila, con.execute("SELECT * FROM publicaciones WHERE estado IN ('pendiente','reintentar','programado')").fetchall()):
+        con.commit()   # lo hecho con el vídeo anterior queda guardado aunque este falle
         hora = datetime.fromisoformat(p["hora_prevista"].replace("Z", "+00:00"))
         if hora > ahora_dt:
             continue
@@ -82,22 +104,34 @@ def ejecutar(con, avisar):
                 con.execute("UPDATE publicaciones SET estado='omitido', actualizado=? WHERE video_id=? AND plataforma='tiktok'",
                             (ahora(), p["video_id"]))
                 continue
+            from . import tiktok_preparar as TP
+            prep = TP.preparar(con, v)   # comprobaciones de última hora (formato, códecs, duración, peso, duplicado)
+            if prep and not prep["apto"]:
+                motivo = json.loads(prep["comprobaciones"] or "{}").get("resumen", "no pasa las comprobaciones")
+                con.execute("UPDATE publicaciones SET estado='bloqueado', error=?, actualizado=? WHERE video_id=? AND plataforma='tiktok'",
+                            (motivo[:500], ahora(), p["video_id"]))
+                decision(con, "distribucion", f"TikTok bloqueado: «{v['titulo']}»", motivo[:200], requiere_gerente=True)
+                avisar(f"⚠️ No envío «{v['titulo']}» a TikTok: su versión TikTok no pasa las comprobaciones.\n{motivo}\n"
+                       "YouTube no se ve afectado.")
+                continue
+            texto_tk = TP.texto(con, v)   # el del TikTok Growth Director si ya lo escribió; si no, el automático
             if TT.conf().get("modo", "inbox") == "inbox" or not opciones:
                 # Sin publicación directa (o sin los ajustes elegidos en Telegram) no se publica nada en TikTok por API:
                 # la app de TikTok sigue en «sandbox»: sus borradores nunca llegan (se quedan «procesando»).
                 # Hasta que TikTok apruebe la app, el vídeo y el texto van por Telegram y el dueño lo sube con «Crear».
-                enviar_por_telegram(v, archivo, titulo_tiktok(v["guion"]))
+                enviar_por_telegram(v, archivo, texto_tk)
                 con.execute("UPDATE publicaciones SET estado='enviado_telegram', hora_real=?, intentos=intentos+1, error=NULL, "
                             "actualizado=? WHERE video_id=? AND plataforma='tiktok'", (ahora(), ahora(), p["video_id"]))
                 log(con, "TikTok: vídeo y texto enviados por Telegram para subirlo a mano", agente="tiktok", video_id=p["video_id"])
                 continue
-            r = TT.publicar(archivo, titulo_tiktok(v["guion"]), opciones)
+            r = TT.publicar(archivo, texto_tk, opciones)
             dif = round((datetime.now(timezone.utc) - hora).total_seconds() / 60)
             estado = "en_borradores" if r["modo"] == "inbox" else "publicado"
             con.execute("UPDATE publicaciones SET estado=?, id_externo=?, hora_real=?, intentos=intentos+1, error=NULL, actualizado=? "
                         "WHERE video_id=? AND plataforma='tiktok'", (estado, r["publish_id"], ahora(), ahora(), p["video_id"]))
             yt = con.execute("SELECT url FROM publicaciones WHERE video_id=? AND plataforma='youtube'", (p["video_id"],)).fetchone()
-            avisar(f"📤 Distribución de «{v['titulo']}»\n• YouTube: ✅ {yt[0] if yt else ''}\n• TikTok: "
+            yt_txt = f"✅ {yt[0]}" if yt and yt[0] else "— (solo TikTok)"
+            avisar(f"📤 Distribución de «{v['titulo']}»\n• YouTube: {yt_txt}\n• TikTok: "
                    + ("📥 en tus borradores de TikTok: ábrelo y pulsa Publicar" if estado == "en_borradores" else "✅ publicado")
                    + f"\n⏱️ Diferencia con YouTube: {dif} min")
             log(con, f"TikTok {estado} ({dif} min tras YouTube)", agente="tiktok", video_id=p["video_id"])

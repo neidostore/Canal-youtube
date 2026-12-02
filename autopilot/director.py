@@ -164,6 +164,8 @@ def planificar(con, cfg):
             log(con, "largo aprobado → encargo al reciclador 2-3 Shorts", agente="director", video_id=v["id"])
     from . import algoritmo
     algoritmo.encargar_diario(con, cfg)   # YouTube Algorithm Master: un análisis al día (domingo: semanal)
+    from . import tiktok_director
+    tiktok_director.encargar_diario(con, cfg)   # TikTok Growth Director: textos y análisis al día (lunes: semanal)
     hs = huecos(cfg, 7)
     activos = {f: con.execute("SELECT COUNT(*) FROM videos WHERE formato=? AND estado IN (%s)" % ",".join("?" * len(ACTIVOS)),
                               (f, *ACTIVOS)).fetchone()[0] for f in ("short", "largo")}
@@ -276,6 +278,11 @@ def producir(con, cfg, v: dict, enviar: bool = True):
         return devolver(con, cfg, v, motivos)
     if g["formato"] == "short" and cfg.get("tiktok", {}).get("activo"):
         version_tiktok(con, g, carpeta, v["id"])
+        try:   # comprobaciones de la versión TikTok (formato, códecs, duración, peso, duplicados): van en la ficha
+            from . import tiktok_preparar as TP
+            TP.preparar(con, fila(con.execute("SELECT * FROM videos WHERE id=?", (v["id"],)).fetchone()))
+        except Exception as e:
+            log(con, f"no pude comprobar la versión de TikTok: {e}", agente="tiktok", nivel="aviso", video_id=v["id"])
     if enviar:
         enviar_revision(con, cfg, v["id"])
 
@@ -335,6 +342,19 @@ def devolver(con, cfg, v, motivos):
     estado_video(con, v["id"], "guion")
     nueva_tarea(con, "corrector", video_id=v["id"], datos={"instrucciones": motivos, "origen": "control de calidad"})
     log(con, f"devuelto al guionista: {motivos}", agente="calidad", video_id=v["id"])
+
+
+def _resumen_tiktok(con, v: dict) -> dict:
+    """Comprobaciones y texto previsto de TikTok para la ficha (cualquier modo). Si falla, la ficha sale igual."""
+    if v["formato"] != "short" or not config().get("tiktok", {}).get("activo"):
+        return {}
+    try:
+        from . import tiktok_preparar as TP
+        TP.preparar(con, v)
+        return TP.resumen_ficha(con, v)
+    except Exception as e:
+        log(con, f"sin resumen de TikTok para la ficha: {e}", agente="tiktok", nivel="aviso", video_id=v["id"])
+        return {}
 
 
 def _extra_tiktok(v: dict, g: dict, carpeta: Path) -> dict:
@@ -416,7 +436,7 @@ def enviar_revision(con, cfg, vid: str):
         "avisos_calidad": avisos, "nota_voz": loc.get("nota"), "nota_visual": mz.get("nota"),
         "perfil_voz": g.get("perfil_voz") or perfil_actual().get("letra"), "plataformas": plataformas, "recomendacion": recomendacion,
         "miniaturas": [{"id": x["id"], "idea": x.get("idea", ""), "nota": x.get("nota")} for x in conceptos],
-        "miniatura_elegida": mz.get("elegida"), **_extra_tiktok(v, g, carpeta),
+        "miniatura_elegida": mz.get("elegida"), **_resumen_tiktok(con, v), **_extra_tiktok(v, g, carpeta),
     })
     estado_video(con, vid, "revision", fecha_sugerida=h["fecha_utc"])
     log(con, f"enviado a Telegram (versión {v['version']}) para {h['fecha_texto']}", agente="publicador", video_id=vid)
@@ -433,9 +453,10 @@ def avisar(texto: str):
 def ciclo(con):
     cfg = config()
     items = sincronizar(con, cfg) or {}
-    from . import algoritmo, referentes, youtube
+    from . import algoritmo, referentes, tiktok_director, youtube
     for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar),
                  lambda: algoritmo.recoger(con, cfg, avisar),   # YouTube Algorithm Master: fichas diarias
+                 lambda: tiktok_director.recoger(con, avisar),   # TikTok Growth Director: métricas reales (Display API)
                  lambda: youtube.comentarios_fijados(con, avisar), lambda: referentes.semanal(con)):   # lunes: canales virales
         try:
             paso()
