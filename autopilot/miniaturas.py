@@ -68,6 +68,54 @@ def evaluar(concepto: dict, png: Path, fondo_png: Path, caja: dict) -> dict:
             "palabras": palabras, "detalle": round(detalle, 1), "movil": str(movil)}
 
 
+COLLAGE = ("fondo", "fondo2", "fondo3", "fondo4")   # arriba-izq, arriba-dcha, abajo-izq, abajo-dcha
+VECINOS = ((0, 1), (0, 2), (1, 3), (2, 3))
+
+
+def _color(foto: Path) -> dict:
+    """Color de la foto: saturación de sus zonas más vivas (p90), parte de la imagen con color vivo, brillo, tono y detalle.
+    Un sujeto de color sobre fondo negro o blanco liso es BUENO en miniatura: por eso no se usa la media."""
+    im = (foto if isinstance(foto, Image.Image) else Image.open(foto)).convert("RGB").resize((160, 90))
+    hsv = np.asarray(im.convert("HSV"), dtype=np.float32)
+    sat, val = hsv[..., 1] / 255, hsv[..., 2] / 255
+    vivos = sat > 0.35
+    tono = float(np.median(hsv[..., 0][vivos])) * 360 / 255 if vivos.mean() > 0.05 else -1.0
+    return {"sat": float(np.percentile(sat, 90)), "vivo": float((vivos & (val > 0.25)).mean()), "brillo": float(val.mean()), "tono": tono,
+            "detalle": float(np.asarray(im.convert("L"), dtype=np.float32).std())}
+
+
+def _dif_tono(a: float, b: float) -> float:
+    if a < 0 or b < 0:
+        return 60.0   # foto casi sin color: contrasta con cualquier color
+    d = abs(a - b) % 360
+    return min(d, 360 - d)
+
+
+def ordenar_collage(concepto: dict, fotos: Path) -> dict:
+    """Coloca las 4 fotos para que dos vecinas no tengan el mismo color, y puntúa el collage.
+    Comprobaciones: cada foto con color y fuerza (no apagada, no oscura) y variedad de tonos."""
+    from itertools import permutations
+    nombres = [concepto.get(k) for k in COLLAGE]
+    extras = ["pos", "pos2", "pos3", "pos4"], ["z", "z2", "z3", "z4"]
+    datos = {n: _color(fotos / f"{n}.jpg") for n in nombres if n and (fotos / f"{n}.jpg").exists()}
+    if len(datos) < 4:
+        return {**concepto, "collage": {"error": "faltan fotos para el collage"}}
+    mejor = max(permutations(range(4)), key=lambda o: min(_dif_tono(datos[nombres[o[a]]]["tono"], datos[nombres[o[b]]]["tono"]) for a, b in VECINOS))
+    c = dict(concepto)
+    for i, j in enumerate(mejor):   # cada foto se lleva su encuadre (pos/zoom) a su nuevo sitio
+        c[COLLAGE[i]] = nombres[j]
+        for lista in extras:
+            if concepto.get(lista[j]) is not None:
+                c[lista[i]] = concepto[lista[j]]
+            else:
+                c.pop(lista[i], None)
+    vec = min(_dif_tono(datos[c[COLLAGE[a]]]["tono"], datos[c[COLLAGE[b]]]["tono"]) for a, b in VECINOS)
+    checks = {f"color_{n}": d["sat"] >= 0.45 and d["vivo"] >= 0.08 and 0.06 <= d["brillo"] <= 0.9 and d["detalle"] >= 28 for n, d in datos.items()}
+    checks["vecinas_distintas"] = vec >= 35
+    c["collage"] = {"checks": checks, "diferencia_tono_vecinas": round(vec), "fotos": {n: {k: round(v, 2) for k, v in d.items()} for n, d in datos.items()}}
+    return c
+
+
 def dirigir(guion: dict, carpeta: Path) -> dict:
     """Genera los 3 conceptos, los evalúa y elige. Devuelve {elegida, conceptos: [...]}."""
     carpeta = carpeta.resolve()   # el render corre en otra carpeta: rutas absolutas
@@ -80,11 +128,27 @@ def dirigir(guion: dict, carpeta: Path) -> dict:
         if not fondo.exists():
             resultados.append({**c, "error": f"falta el fondo {fondo.name}" + (" (genera la ilustración con Gemini)" if c.get("fondo") == "gemini" else "")})
             continue
+        if c.get("layout") == "collage":
+            c = ordenar_collage(c, carpeta / "fotos")
+            if "error" in c["collage"]:
+                resultados.append({**c, "error": c["collage"]["error"]})
+                continue
         png = salida / f"miniatura_{c['id']}.png"
         caja = _render(c, fondo, fondo2, png)
         fondo_png = salida / f"miniatura_{c['id']}_fondo.png"
         _render(c, fondo, fondo2, fondo_png, sin_texto=True)
-        resultados.append({**c, "png": str(png), **evaluar(c, png, fondo_png, caja)})
+        ev = evaluar(c, png, fondo_png, caja)
+        if c.get("collage"):   # el collage no lleva texto: cuentan el color de cada cuadro tal y como se ve, y la variedad
+            img = Image.open(png).convert("RGB")
+            cuadros = {c[k]: img.crop(caja_q) for k, caja_q in zip(COLLAGE, ((0, 0, 636, 356), (644, 0, 1280, 356),
+                                                                          (0, 364, 636, 720), (644, 364, 1280, 720)))}
+            visto = {n: _color(q) for n, q in cuadros.items()}
+            c["collage"]["visto"] = {n: {k: round(v, 2) for k, v in d.items()} for n, d in visto.items()}
+            c["collage"]["checks"].update({f"color_{n}": d["sat"] >= 0.45 and d["vivo"] >= 0.10 and 0.06 <= d["brillo"] <= 0.9
+                                           and d["detalle"] >= 28 for n, d in visto.items()})
+            ch = {**ev["checks"], **c["collage"]["checks"]}
+            ev = {**ev, "checks": ch, "nota": round(100 * sum(ch.values()) / len(ch), 1)}
+        resultados.append({**c, "png": str(png), **ev})
     validas = [r for r in resultados if "png" in r]
     if not validas:
         return {"elegida": None, "conceptos": resultados}

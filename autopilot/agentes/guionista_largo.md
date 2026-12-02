@@ -53,7 +53,15 @@ Es la serie fija del canal (aprobada por el dueño el 2-dic-2026): episodios num
 - **`miniaturas`:** el concepto A es SIEMPRE el collage de la serie:
   `{"id": "A", "layout": "collage", "categoria": "ranking", "numero": "#N", "fondo": "foto1", "fondo2": "foto2", "fondo3": "foto3",
   "fondo4": "foto4", "pos": "center 40%", "curiosidad": "..."}`: 4 fotos REALES de 4 datos distintos del vídeo, las más raras y
-  coloridas, con el sujeto grande y centrado (el sello tapa el centro). Sin texto. Los conceptos B y C pueden ser otros layouts.
+  coloridas. Sin texto. Los conceptos B y C pueden ser otros layouts (o un segundo collage con otras 4 fotos).
+  La portada es lo que más pesa en las visitas de un largo. Reglas del collage (el sistema las mide y elige la mejor):
+  - **Primer plano**: el sujeto ocupa al menos media foto. Nada de paisajes con el sujeto pequeño. Si la foto es abierta,
+    acércala con `z`, `z2`, `z3`, `z4` (1.2-2.0) y apunta con `pos…` («40% 55%») a donde está el sujeto.
+  - **Color vivo y distinto en cada cuadro** (rojo, azul, verde, rosa…). Nada de sujetos pálidos sobre fondo pálido. Un sujeto
+    de color sobre fondo negro o liso destaca mucho.
+  - **Raro a primera vista**: que con ver la foto en pequeño ya surja «¿qué es eso?».
+  - El sello tapa el centro: el sujeto, hacia la esquina exterior de su cuadro.
+  - Las 4 fotos son de datos que SÍ salen en el vídeo (lo que se ve es lo que se cuenta).
 
 ## REGLA OBLIGATORIA del dueño: lo que se nombra es lo que se ve
 Cuando una frase nombra algo concreto (un modelo de moto o de coche, un cuadro, un animal, un edificio, una persona,
