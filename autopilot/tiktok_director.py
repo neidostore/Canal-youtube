@@ -63,12 +63,11 @@ def recoger(con, avisar=None) -> int:
     n = 0
     for v in vids:
         desc = (v.get("video_description") or v.get("title") or "").strip()
-        vid = _emparejar(desc, textos, titulos)
+        creado = datetime.fromtimestamp(v.get("create_time", 0), timezone.utc).isoformat() if v.get("create_time") else None
+        vid = _emparejar(desc, textos, titulos) or _por_duracion(con, v.get("duration"), creado)
         datos = {k: v.get(k) for k in ("view_count", "like_count", "comment_count", "share_count", "duration", "share_url")}
         con.execute("INSERT OR REPLACE INTO tiktok_metricas (tiktok_id, fecha, video_id, descripcion, creado, datos) VALUES (?,?,?,?,?,?)",
-                    (str(v.get("id")), hoy, vid, desc[:300],
-                     datetime.fromtimestamp(v.get("create_time", 0), timezone.utc).isoformat() if v.get("create_time") else None,
-                     js(datos)))
+                    (str(v.get("id")), hoy, vid, desc[:300], creado, js(datos)))
         n += 1
     try:
         cuenta = TT.perfil()
@@ -93,6 +92,25 @@ def _emparejar(desc: str, textos: dict, titulos: dict) -> str | None:
         if t and _norm(t)[:30] and d.startswith(_norm(t)[:30]):
             return vid
     return None
+
+
+def _por_duracion(con, duracion, creado: str | None) -> str | None:
+    """Si el vídeo se subió sin texto: TikTok da la duración en segundos enteros (truncada). Vale solo si hay UN candidato
+    con esa duración enviado a TikTok en las 48 h anteriores a su publicación (si hay dudas, no se empareja)."""
+    if not duracion or not creado:
+        return None
+    t = datetime.fromisoformat(creado)
+    cand = []
+    for vid, comp, enviado in con.execute(
+            "SELECT c.video_id, c.comprobaciones, p.hora_real FROM tiktok_contenidos c JOIN publicaciones p "
+            "ON p.video_id = c.video_id AND p.plataforma='tiktok' WHERE p.hora_real IS NOT NULL"):
+        d = (json.loads(comp or "{}").get("medidas") or {}).get("duracion")
+        if d is None or int(float(d)) != int(duracion):
+            continue
+        h = datetime.fromisoformat(enviado.replace("Z", "+00:00"))
+        if timedelta(0) <= t - h <= timedelta(hours=48):
+            cand.append(vid)
+    return cand[0] if len(cand) == 1 else None
 
 
 # ---------------------------------------------------------------- tarea del cerebro
