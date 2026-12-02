@@ -47,7 +47,8 @@ def vigilar(con, cfg, avisar):
             ajuste(con, clave, ahora.date().isoformat())
     # 3) cola: ¿hay contenido aprobado para los próximos días?
     listos = con.execute("SELECT COUNT(*) FROM videos WHERE estado IN ('revision','aprobado','programado')").fetchone()[0]
-    necesarios = cfg["calendario"]["cola_minima_dias"] * (len(cfg["calendario"]["shorts"]))
+    necesarios = -(-cfg["calendario"]["cola_minima_dias"] * sum(len(h["dias"]) for h in cfg["calendario"]["shorts"]
+                                                                  if not h.get("hasta")) // 7)   # Shorts por día de media
     if listos < necesarios and ajuste(con, "aviso_cola") != ahora.date().isoformat():
         decision(con, "planificacion", f"cola baja: {listos} vídeos listos (objetivo {necesarios})", "se prioriza producción de Shorts")
         ajuste(con, "aviso_cola", ahora.date().isoformat())

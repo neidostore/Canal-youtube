@@ -10,13 +10,14 @@ canal = "shockmental"
 
 [calendario]
 # Huecos de publicación (hora de España). dia: 0 = lunes … 6 = domingo.
-# Ritmo (28-nov-2026, objetivo monetizar cuanto antes): 3 Shorts al día + 2 vídeos largos a la semana
-# (+ los Shorts reciclados de los largos, que ocupan estos mismos huecos).
+# Ritmo (2-dic-2026, decisión del gerente tras ver Studio): con 3 Shorts al día (1-dic) 3 de 5 apenas se mostraron;
+# con 1 al día todos llegaban a ~1.000. Audiencia activa de 18:00 a 0:00, sobre todo el fin de semana.
+# → 1 Short al día entre semana (19:00) y 2 el sábado y el domingo (18:00 y 21:00). Nunca dos a la misma hora.
+# Antes: 13:00, 17:00 y 21:00 todos los días.
 shorts = [
-  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "13:00" },
-  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "17:00" },
-  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "21:00" },
-  { dias = [6], hora = "22:00", hasta = "2026-11-29" },   # excepcional: solo hoy (pedido por el usuario); caduca solo
+  { dias = [0, 1, 2, 3, 4], hora = "19:00" },
+  { dias = [5, 6], hora = "18:00" },
+  { dias = [5, 6], hora = "21:00" },
 ]
 largos = [
   { dias = [1], hora = "18:00" },   # martes
@@ -27,7 +28,9 @@ largos = [
 # Se aplica de verdad al elegir ideas (director.tipos_por_mezcla). El analista compara por tipo cada semana.
 mezcla_shorts = { ranking = 0.35, curiosidad = 0.35, quiz = 0.15, versus = 0.15 }
 # Fechas ya ocupadas por vídeos programados a mano (UTC). El sistema no publica nada a esas horas.
-reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z", "2026-12-04T18:00:00.000Z"]
+reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z", "2026-12-04T18:00:00.000Z",
+              "2026-12-03T18:00:00.000Z",   # jueves: ya sale el Short del Arca a las 18:00 → nada más ese día
+              "2026-12-05T17:00:00.000Z", "2026-12-05T20:00:00.000Z", "2026-12-06T17:00:00.000Z"]   # recolocados el 2-dic
 cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido aprobado
 separacion_temas = 3          # no repetir la misma categoría en los 3 vídeos seguidos
 
