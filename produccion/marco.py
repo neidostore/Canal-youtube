@@ -172,7 +172,9 @@ def marca_vertical(destino, logo_ruta, nombre="SHOCK MENTAL"):
     """Shorts: PNG 1080x1920 transparente con el logo y el nombre del canal arriba (fuera de los botones de YouTube)."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = ImageFont.truetype(F_BLACK, 54); tw = int(d.textlength(nombre, font=f)); L = 132
-    ancho = L + 26 + tw + 44; x0 = (1080 - ancho) // 2; y0 = 150
+    # 2-dic-2026: y0 150 → 290. A 150 quedaba debajo de las pestañas de TikTok (Siguiendo / Para ti).
+    # Zona libre en las dos apps (vídeo 1080x1920): de y≈270 a y≈1400 y de x=0 a x≈920 (a la derecha, los botones).
+    ancho = L + 26 + tw + 44; x0 = (1080 - ancho) // 2; y0 = 290
     pill = Image.new("RGBA", (ancho, 104), (0, 0, 0, 0)); g = Image.new("RGBA", (ancho, 104))
     for x in range(ancho):
         k = x / ancho; c = tuple(int(a + (b - a) * k) for a, b in zip((30, 140, 255), (255, 122, 26)))
@@ -251,11 +253,11 @@ def ranking_png(destino, titulo, puestos, revelados):
     """Shorts: lista de ranking a la izquierda (5, 4, 3, 2, 1). revelados = {n: (texto, emoji)} ya mostrados."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     ft = ImageFont.truetype(F_BLACK, 50); tw = d.textlength(titulo, font=ft)
-    d.rounded_rectangle((540 - tw / 2 - 26, 300, 540 + tw / 2 + 26, 376), 18, fill="#FFC400", outline="#FFFFFF", width=5)
-    d.text((540 - tw / 2, 309), titulo, font=ft, fill="#130F0E")
+    d.rounded_rectangle((540 - tw / 2 - 26, 436, 540 + tw / 2 + 26, 512), 18, fill="#FFC400", outline="#FFFFFF", width=5)   # bajo el logo
+    d.text((540 - tw / 2, 445), titulo, font=ft, fill="#130F0E")
     fn = ImageFont.truetype(F_BLACK, 92); fx = ImageFont.truetype(F_BLACK, 46)
     for k, n in enumerate(puestos):
-        y = 560 + k * 150; col = "#FFC400" if n == 1 else "#FFFFFF"
+        y = 535 + k * 112; col = "#FFC400" if n == 1 else "#FFFFFF"   # el nº 1 acaba en y≈1080, sobre los subtítulos y el texto de TikTok
         d.text((44 + 5, y + 5), str(n), font=fn, fill=(0, 0, 0, 170)); d.text((44, y), str(n), font=fn, fill=col, stroke_width=5, stroke_fill="#130F0E")
         if n in revelados:
             txt, emo = revelados[n]; x = 120

@@ -25,10 +25,11 @@ def preparar(con, v: dict, hora_utc: str, youtube_id: str | None):
 
 
 def titulo_tiktok(g: dict) -> str:
-    """TikTok: texto con gancho + hashtags (sin #shorts)."""
+    """TikTok: texto con gancho + 3 hashtags (tema, #curiosidades, #shockmental) (sin #shorts). Corto a propósito (2-dic-2026): con 3 líneas, el texto de
+    TikTok sube y tapa los subtítulos del vídeo."""
     t = g["titulo"].replace("#shorts", "").replace("#Shorts", "").strip()
-    tags = [x for x in (g.get("etiquetas") or [])[:4]]
-    return f"{t} " + " ".join("#" + x.replace(" ", "") for x in tags) + " #curiosidades #shockmental"
+    tags = [x.replace(" ", "") for x in (g.get("etiquetas") or [])[:1]]
+    return f"{t} " + " ".join("#" + x for x in tags + ["curiosidades", "shockmental"])
 
 
 def enviar_por_telegram(v: dict, archivo: Path, texto: str):

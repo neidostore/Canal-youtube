@@ -479,7 +479,8 @@ def main(carpeta):
     (salida / "subtitulos.srt").write_text(
         "\n".join(f"{i}\n{ts(a)} --> {ts(b)}\n{txt}\n" for i, (a, b, txt) in enumerate(srt, 1)), encoding="utf-8")
     kwb_txt, kwb_box = ("&H00FFFFFF", "&H00FF8C1E") if spec.get("tema") == "shock" else ("&H00130F0E", "&H0000C4FF")
-    sub_m, kw1, kw2 = ("70,70,560", 118, 96) if vertical else ("120,120,90", 150, 120)
+    # Shorts (2-dic-2026): subtítulos más arriba (acaban en y=1190) y con margen a la derecha para los botones de TikTok/YouTube
+    sub_m, kw1, kw2 = ("110,150,730", 118, 96) if vertical else ("120,120,90", 150, 120)
     cab = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\n\n[V4+ Styles]\n"
            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
            "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, "
@@ -488,7 +489,7 @@ def main(carpeta):
            f"{sub_m},1\n"
            f"Style: KW,Inter Display Black,{kw1},&H0000C4FF,&H0000C4FF,&H00000000,&H96000000,0,0,0,0,100,100,-2,0,1,9,5,5,"
            "100,100,0,1\n"
-           f"Style: Cred,Inter Display,30,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,{7 if MARCO else 9},40,40,{24 if MARCO else 36},1\n"
+           f"Style: Cred,Inter Display,30,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,{7 if MARCO else 9},40,{40 if MARCO or not vertical else 170},{24 if MARCO else (245 if vertical else 36)},1\n"
            f"Style: KWB,Inter Display Black,{kw2},{kwb_txt},{kwb_txt},{kwb_box},{kwb_box},0,0,0,0,100,100,-1,0,3,22,0,5,"
            "100,100,0,1\n"
            "Style: Rot,Inter Display Black,84,&H00130F0E,&H00130F0E,&H0000C4FF,&H0000C4FF,0,0,0,0,100,100,0,0,3,18,0,1,0,0,0,1\n"
@@ -509,7 +510,7 @@ def main(carpeta):
     for e in escenas:
         if e.get("rotulo") and e.get("texto"):
             r = e["rotulo"] if isinstance(e["rotulo"], dict) else {"texto": e["rotulo"]}
-            a = e["ini"] + r.get("en", 0.35); b = e["ini"] + e["dur"] - 0.1; yb = H - 190
+            a = e["ini"] + r.get("en", 0.35); b = e["ini"] + e["dur"] - 0.1; yb = 1390 if vertical else H - 190   # Short: a H-190 lo tapaban el título de YouTube y el texto de TikTok
             mv = lambda y: f"{{\\an1\\move(-900,{y},70,{y},0,260)\\fad(0,150)}}"
             rot_ev.append((a, b, "Rot", mv(yb) + r["texto"]))
             if r.get("arriba"):

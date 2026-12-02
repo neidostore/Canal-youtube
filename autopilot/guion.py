@@ -152,7 +152,7 @@ def _frase_larga(f: dict) -> dict:
         if f.get(k):
             x[k] = f[k]
     if f.get("emoji"):
-        x["marcas"] = [{"tipo": "emoji", "emoji": f["emoji"], "pos": [0.86, f.get("emoji_y", 0.5)], "tam": 200}]
+        x["marcas"] = [{"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, f.get("emoji_y", 0.5)], "tam": 200}]   # x 0.86 caía bajo los botones de TikTok/YouTube
     return x
 
 
@@ -240,10 +240,10 @@ def a_escenas(g: dict, cred: dict) -> dict:
             x["rank"] = f["rank"]
             x["sfx"] = {"nombre": "ding", "vol": 0.4 if f["rank"]["n"] == 1 else 0.25, "en": 0.1}
         if f.get("cifra"):
-            marcas.append({"tipo": "texto", "texto": f["cifra"], "pos": [0.5, 0.78], "tam": 60,
+            marcas.append({"tipo": "texto", "texto": f["cifra"], "pos": [0.5, 0.68], "tam": 60,   # 0.78 lo tapaba el título de YouTube / texto de TikTok
                            "en": f.get("cifra_en", 2.0), "fondo": f.get("cifra_color", "#E53935")})
         if f.get("emoji"):
-            marcas.append({"tipo": "emoji", "emoji": f["emoji"], "pos": [0.8, 0.4], "tam": 170, "en": f.get("emoji_en", 1.0)})
+            marcas.append({"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, 0.37], "tam": 170, "en": f.get("emoji_en", 1.0)})
         if marcas:
             x["marcas"] = marcas
         if f.get("kw") and g["tipo"] != "ranking":
