@@ -70,6 +70,12 @@ def recoger(con, avisar=None) -> int:
                      datetime.fromtimestamp(v.get("create_time", 0), timezone.utc).isoformat() if v.get("create_time") else None,
                      js(datos)))
         n += 1
+    try:
+        cuenta = TT.perfil()
+        if cuenta is not None:
+            ajuste(con, "tiktok_perfil", {"fecha": hoy, **cuenta})
+    except Exception as e:
+        log(con, f"seguidores de TikTok: {e}", agente=AGENTE, nivel="aviso")
     ajuste(con, "tiktok_metricas_estado", f"ok: {n} vídeos ({hoy})")
     return n
 
@@ -127,12 +133,13 @@ def paquete(con, cfg) -> dict:
         "shorts_sin_texto": _shorts_sin_texto(con),
         "metricas_tiktok": metr,
         "estado_metricas_tiktok": ajuste(con, "tiktok_metricas_estado") or "aún no se han recogido",
+        "cuenta_tiktok": ajuste(con, "tiktok_perfil") or "sin datos (falta el permiso user.info.stats)",
         "publicaciones_tiktok": pubs,
         "fichas_youtube_recientes": yt,
         "modo_tiktok": tk.get("modo", "inbox") + (" (app sin auditar: el gerente sube el vídeo a mano con el texto que le llega por Telegram)"
                                                   if tk.get("modo", "inbox") == "inbox" else ""),
         "limitaciones_de_datos": "La Display API solo da visualizaciones, me gusta, comentarios y compartidos de los vídeos públicos. "
-                                 "NO da retención, tráfico, «Para ti» ni seguidores ganados por vídeo: para eso, captura de TikTok Studio.",
+                                 "Los seguidores totales están en cuenta_tiktok. NO da retención, tráfico, «Para ti» ni seguidores ganados por vídeo: para eso, captura de TikTok Studio.",
     }
 
 

@@ -49,8 +49,8 @@ def url_autorizacion(redirect_uri: str) -> str:
     c["state"] = secrets.token_urlsafe(16)
     c["redirect_uri"] = redirect_uri
     _guardar(c)
-    # video.list (Display API): leer las métricas públicas de NUESTROS vídeos (visualizaciones, me gusta, comentarios, compartidos)
-    alcance = "user.info.basic,video.upload,video.list" + (",video.publish" if c.get("modo") == "directo" else "")
+    # video.list y user.info.stats (Display API, solo lectura): métricas públicas de NUESTROS vídeos y seguidores de la cuenta
+    alcance = "user.info.basic,user.info.stats,video.upload,video.list" + (",video.publish" if c.get("modo") == "directo" else "")
     return "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
         "client_key": c["client_key"], "scope": alcance, "response_type": "code",
         "redirect_uri": redirect_uri, "state": c["state"]})
@@ -183,3 +183,14 @@ def videos(maximo: int = 20) -> list[dict]:
             break
         cursor = d.get("cursor")
     return out
+
+
+def perfil() -> dict | None:
+    """Seguidores, me gusta y nº de vídeos de la cuenta (permiso user.info.stats). None si no hay permiso."""
+    if not (conectado() and "user.info.stats" in (conf().get("scope") or "")):
+        return None
+    r = requests.get(f"{API}/user/info/?fields=follower_count,following_count,likes_count,video_count",
+                     headers={"Authorization": f"Bearer {_acceso()}"}, timeout=60).json()
+    if (r.get("error") or {}).get("code") not in (None, "ok"):
+        raise RuntimeError(f"TikTok /user/info/: {r['error'].get('code')} · {r['error'].get('message')}")
+    return (r.get("data") or {}).get("user") or {}
