@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const { pathToFileURL } = require('url');
 (async () => {
   const [out, json] = process.argv.slice(2); const q = JSON.parse(json);
-  for (const k of ['fondo', 'fondo2']) if (q[k] && !/^(https?|file):/.test(q[k])) q[k] = pathToFileURL(path.resolve(__dirname, q[k])).href;
+  for (const k of ['fondo', 'fondo2', 'fondo3', 'fondo4']) if (q[k] && !/^(https?|file):/.test(q[k])) q[k] = pathToFileURL(path.resolve(__dirname, q[k])).href;
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
   await p.goto(pathToFileURL(path.join(__dirname, 'plantilla-v2.html')).href + '#' + encodeURIComponent(JSON.stringify(q)));
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);

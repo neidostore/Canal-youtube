@@ -20,6 +20,14 @@ html,body{margin:0;background:#000}
     border:8px solid var(--ac);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:64px;color:#fff}
 .sep{position:absolute;left:calc(50% - 4px);top:0;bottom:0;width:8px;background:linear-gradient(#22D3EE,#FFB020);z-index:2}
 .foco{position:absolute;inset:0;background:radial-gradient(circle at var(--fx,70%) var(--fy,45%),rgba(0,0,0,0) 0,rgba(0,0,0,0) 18%,rgba(4,5,10,.92) 55%)}
+/* layout «collage» (serie Dosis de Shock): 4 fotos reales + sello de la serie en el centro */
+.c4{position:absolute;width:calc(50% - 5px);height:calc(50% - 5px);background-size:cover;background-repeat:no-repeat;filter:contrast(1.12) saturate(1.22) brightness(1.04)}
+.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:270px;height:270px;border-radius:50%;
+       background:radial-gradient(circle,#11131c 0,#07080D 70%);box-shadow:0 0 0 10px #07080D,0 0 0 18px var(--ac),0 0 50px rgba(34,211,238,.6);
+       display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;text-transform:uppercase}
+.sello .s1{font-size:34px;letter-spacing:2px;line-height:1}
+.sello .s2{font-size:118px;line-height:.95;letter-spacing:-4px;color:var(--ac)}
+.sello .s3{font-size:26px;letter-spacing:3px;line-height:1;background:linear-gradient(90deg,#22D3EE,#FFB020);-webkit-background-clip:text;color:transparent}
 .cred{position:absolute;right:14px;bottom:10px;font-size:15px;color:#fff;opacity:.55;z-index:4}
 </style></head><body><div class="t" id="t"></div>
 <script>
@@ -29,7 +37,12 @@ const t=document.getElementById('t'); t.style.setProperty('--ac',q.acento||ACENT
 const pal=(s)=>s.replace(/\*(.+?)\*/g,'<span class="a">$1</span>');      // *palabra* = color de acento
 const lay=q.layout||'heroe', fs=q.fs||170;
 let h='';
-if(lay==='comparacion'){
+if(lay==='collage'){
+  const P=[['fondo','pos','left:0;top:0'],['fondo2','pos2','right:0;top:0'],['fondo3','pos3','left:0;bottom:0'],['fondo4','pos4','right:0;bottom:0']];
+  h+='<div style="position:absolute;inset:0;background:linear-gradient(135deg,#22D3EE,#FFB020)"></div>';
+  h+=P.map(([f,pp,st])=>`<div class="c4" style="${st};background-image:url('${g(f)}');background-position:${g(pp)||'center'}"></div>`).join('');
+  h+=`<div class="sello"><div class="s1">${g('sello1')||'DOSIS'}</div><div class="s2">${g('numero')||'#1'}</div><div class="s3">${g('sello3')||'DE SHOCK'}</div></div>`;
+}else if(lay==='comparacion'){
   h+=`<div class="b2" style="left:0;background-image:url('${g('fondo')}');background-position:${g('pos')||'center'}"></div>
       <div class="b2" style="right:0;left:auto;background-image:url('${g('fondo2')}');background-position:${g('pos2')||'center'}"></div>
       <div class="sep"></div><div class="vig" style="background:linear-gradient(0deg,rgba(4,5,10,.9),rgba(4,5,10,0) 45%)"></div>
@@ -43,10 +56,11 @@ if(lay==='comparacion'){
 }
 const pos = lay==='centro'?'left:0;right:0;top:44px;text-align:center':
             lay==='comparacion'?'left:0;right:0;bottom:40px;text-align:center':
+            lay==='collage'?'left:0;right:0;bottom:30px;text-align:center':
             lay==='numero'?`left:${q.tx||430}px;bottom:70px`:'left:58px;top:50%;transform:translateY(-50%)';
 const lineas=(q.texto||'').split('|').filter(Boolean);
 h+=`<div class="txt" id="txt" style="${pos}">${lineas.map(l=>`<div class="w" style="font-size:${fs}px">${pal(l)}</div>`).join('')}`+
-   `${lay==='comparacion'||lay==='centro'?'':'<div class="filo" style="width:'+(q.filo||320)+'px"></div>'}`+
+   `${lay==='comparacion'||lay==='centro'||lay==='collage'?'':'<div class="filo" style="width:'+(q.filo||320)+'px"></div>'}`+
    `${q.chip?`<div class="chip">${q.chip}</div>`:''}</div>`;
 if(q.credito) h+=`<div class="cred">${q.credito}</div>`;
 t.innerHTML=h;

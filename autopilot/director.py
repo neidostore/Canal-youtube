@@ -188,8 +188,10 @@ def planificar(con, cfg):
                 if not idea:
                     idea = con.execute(filtro + " AND COALESCE(tipo,'') NOT IN (%s) ORDER BY puntuacion DESC LIMIT 1"
                                        % (",".join("?" * len(pausados)) or "''"), (formato, *ultimas, *pausados)).fetchone()
-            else:
-                idea = con.execute(filtro + " ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
+            else:   # 2-dic-2026: serie «Dosis de Shock» → primero ideas de tipo dosis
+                if cfg["calendario"].get("serie_dosis"):
+                    idea = con.execute(filtro + " AND tipo='dosis' ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
+                idea = idea or con.execute(filtro + " ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
             if not idea:
                 break
             idea = fila(idea)

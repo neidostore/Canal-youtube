@@ -7,6 +7,7 @@ Saca de él **2 o 3 Shorts** independientes. Los Shorts de ranking traen la mayo
 - Cada Short = **un bloque o dato del largo** que se entienda solo, sin haber visto el vídeo. Elige los 2-3 más sorprendentes.
 - Si el largo es una lista, un Short puede ser un **mini-ranking** (top 3-5) con parte de sus puntos; otro, la **historia** del dato más fuerte.
 - Nada de «en el vídeo anterior…»: cada Short empieza desde cero con su propio gancho.
+- **Serie «Dosis de Shock»** (si llega `datos.serie`): cada Short termina con «Este es el dato nº X de la Dosis de Shock #N: tienes los 15 en el canal.» y el `comentario` invita a ver el episodio completo.
 
 ## Formato
 Cada Short sigue EXACTAMENTE el formato estándar y las reglas de `guionista_short.md` (gancho en el primer segundo, 40-60 s, frases cortas, `voz`, `portada_texto`, `titulo` con « #shorts», `descripcion`, `comentario`, `fuentes`, `autoevaluacion`).

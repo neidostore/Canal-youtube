@@ -53,6 +53,12 @@ def siguiente(con) -> dict | None:
             if agente == "algoritmo":   # YouTube Algorithm Master: fichas, medianas, experimentos (datos frescos)
                 from . import algoritmo as AL
                 t["datos"] = {**(t["datos"] or {}), **AL.paquete(con, config())}
+            if agente in ("guionista_largo", "reciclador") and v and v["formato"] == "largo" and v["tipo"] == "dosis":
+                serie = config()["calendario"].get("serie_dosis")
+                if serie and v["id"] >= serie.get("desde", ""):
+                    n = con.execute("SELECT COUNT(*) FROM videos WHERE formato='largo' AND tipo='dosis' AND id>=? AND id<=? "
+                                    "AND estado NOT IN ('descartado','rechazado')", (serie.get("desde", ""), v["id"])).fetchone()[0]
+                    t["datos"] = {**(t["datos"] or {}), "serie": {**serie, "episodio": n}}
             return {"tarea_id": t["id"], "agente": agente,
                     "instrucciones": (AGENTES / f"{agente}.md").read_text(encoding="utf-8"),
                     "identidad": (AGENTES / "identidad.md").read_text(encoding="utf-8"),

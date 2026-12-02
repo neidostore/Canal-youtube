@@ -25,6 +25,9 @@ def _render(concepto: dict, fondo: Path, fondo2: Path | None, destino: Path, sin
     q["fondo"] = str(fondo)
     if fondo2:
         q["fondo2"] = str(fondo2)
+    for k in ("fondo3", "fondo4"):   # layout «collage» (serie Dosis de Shock): 4 fotos
+        if concepto.get(k):
+            q[k] = str(fondo.parent / f"{concepto[k]}.jpg")
     if sin_texto:
         q["sin_texto"] = True
     r = subprocess.run(["node", "generar-v2.js", str(destino), json.dumps(q, ensure_ascii=False)], cwd=REPO / "miniaturas",
