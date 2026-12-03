@@ -24,3 +24,17 @@ Personajes con cuerpo de persona (ropa, manos, postura) y cabeza de fruta con bo
 10. **Primer plano** de Paco sudando y de Fresi con su sonrisa falsa. Corte a negro: «CONTINUARÁ… ¿Quién crees que se va? 👇»
 
 Final: la pregunta lleva a los espectadores a comentar (comentarios = alcance) y deja abierto el episodio 2.
+
+## Ajustes tras analizar Frutinovelas (03/12, aprobados por el dueño)
+Los diálogos no cambian: son los aprobados. Cambia cómo se monta.
+- **Planos de 2–3 s.** Las frases largas se cubren con varios planos:
+  - Plano 1 (8,9 s): Piña en plano general, luego primer plano de su cara y luego la batidora gigante.
+  - Plano 5 (5,8 s): Don Limón en plano medio, luego primer plano en «…acaba en zumo».
+  - Plano 3 (5,2 s): Fresi en primer plano, luego un plano corto de su sonrisa.
+- **Más primeros planos de cara** en los planos con diálogo, para que se lean los labios.
+- **Subtítulos palabra a palabra** en amarillo (`pipeline/montaje/subtitulos.py`).
+- **Rótulos:**
+  - «EPISODIO 1» al empezar;
+  - «Esa noche…» antes del plano 7;
+  - «GALA DE ELIMINACIÓN» en el plano 9.
+- **Ideas para el episodio 2:** un romance secreto, un chiste de fruta por personaje (Limón «amargado», Piña que «pincha»), y que el expulsado sea una sorpresa.
