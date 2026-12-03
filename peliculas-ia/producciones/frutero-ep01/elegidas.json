@@ -1,0 +1,4 @@
+{"referencias": {"paco": "paco_2", "fresi": "fresi_3", "limon": "limon_2"},
+ "ip_adapter_escala": 0.32,
+ "plano_version": {"1": 1, "2": 1, "3": 0, "4": 1, "5": 0, "6": 0, "7": 1, "8": 0, "9": 1},
+ "nota": "Generado por API de Colab (T4 gratis) el 03/12/2026. Escala 0.6 se comía la escena; 0.3 conserva cocina y acción."}
