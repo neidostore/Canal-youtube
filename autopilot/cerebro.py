@@ -56,6 +56,12 @@ def siguiente(con) -> dict | None:
             if agente == "tiktok_director":   # TikTok Growth Director: Shorts sin texto, métricas reales de TikTok
                 from . import tiktok_director as TD
                 t["datos"] = {**(t["datos"] or {}), **TD.paquete(con, config())}
+            if agente in ("guionista_short", "corrector") and v and v["formato"] == "short" and v["tipo"] == "cosas":
+                serie = config()["calendario"].get("serie_cosas")
+                if serie:   # episodio = orden entre los Shorts de la serie (sin contar los descartados)
+                    n = con.execute("SELECT COUNT(*) FROM videos WHERE formato='short' AND tipo='cosas' AND id<=? "
+                                    "AND estado NOT IN ('descartado','rechazado')", (v["id"],)).fetchone()[0]
+                    t["datos"] = {**(t["datos"] or {}), "serie": {**serie, "episodio": n}}
             if agente in ("guionista_largo", "reciclador") and v and v["formato"] == "largo" and v["tipo"] == "dosis":
                 serie = config()["calendario"].get("serie_dosis")
                 if serie and v["id"] >= serie.get("desde", ""):

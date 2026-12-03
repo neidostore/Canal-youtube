@@ -134,7 +134,7 @@ def que_funciona(con) -> list[str]:
 
 
 # ---------- autoridad del CEO sobre el YouTube Algorithm Master ----------
-TIPOS_SHORT = {"ranking", "curiosidad", "quiz", "versus", "historia"}
+TIPOS_SHORT = {"ranking", "cosas", "curiosidad", "quiz", "versus", "historia"}
 SIEMPRE_GERENTE = {"presupuesto", "objetivos", "arquitectura", "horario", "frecuencia", "identidad", "otro"}
 PROHIBIDAS = {"jerarquia", "nuevo_agente", "publicacion", "trafico_pagado"}
 
@@ -183,8 +183,8 @@ def evaluar_propuesta(con, cfg, p: dict) -> tuple[str, str]:
         t, dias, activas = cambio.get("tipo"), int(cambio.get("dias") or 7), AL.pausas_activas(con)
         if t not in TIPOS_SHORT:
             estado, resp = "rechazada", "tipo desconocido"
-        elif t == "ranking":
-            estado, resp = "gerente", "pausar los rankings cambia la estrategia general"
+        elif t in ("ranking", "cosas"):
+            estado, resp = "gerente", "pausar los rankings o la serie «5 cosas» cambia la estrategia general (las aprobó el gerente)"
         elif dias > 7 or (activas and t not in activas):
             estado, resp = "gerente", "máximo una línea en pausa y 7 días"
         else:

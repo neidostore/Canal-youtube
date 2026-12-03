@@ -71,3 +71,15 @@
 
 Si `datos.instrucciones` o `datos.errores_formato` existen, corrige exactamente eso.
 **Responde SOLO con el JSON del guion.**
+
+
+## Serie «5 cosas que no sabías hace 1 minuto» (`tipo`: «cosas», cuando llega `datos.serie`)
+Serie fija de Shorts (aprobada por el dueño el 3-dic-2026), hermana corta de la Dosis de Shock del sábado.
+- **Título** (plantilla fija, solo cambia el número): `5 cosas que no sabías hace 1 minuto #{datos.serie.episodio}` + 1 emoji del dato
+  más fuerte + « #shorts».
+- **`titulo_ranking`**: `5 COSAS QUE NO SABÍAS` (es la lista que se ve en pantalla).
+- **Estructura:** igual que un ranking: gancho (frase 1, con la foto más potente) y después del 5 al 1, cada dato con `rank`
+  (`n`, `texto` corto, `emoji`), su foto REAL y UNA frase rápida (dos en el número 1, el más fuerte). 5 datos **variados**
+  (animales, cuerpo humano, comida, objetos, lugares, historia…) y muy visuales; `idea.tema` es solo el hilo. Sin cifras inventadas.
+- **Cierre** (frase completa, nunca cortada): «Y si te has quedado con ganas, el sábado hay 25 más en la Dosis de Shock.»
+- En `comentario`: pregunta cuál de los 5 no sabían.

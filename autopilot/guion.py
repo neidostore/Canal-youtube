@@ -42,7 +42,9 @@ MUSICAS = {   # 1-dic-2026: el dueño decide quedarse SOLO con Wallpaper (la de 
     "epica": [("wallpaper", "Wallpaper", 0.09)],
     "curiosa": [("wallpaper", "Wallpaper", 0.09)],
 }
-AMBIENTE_TIPO = {"ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa", "quiz": "curiosa", "versus": "epica"}
+# Tipos de Short con lista numerada del 5 al 1 en pantalla (3-dic-2026: «cosas» = serie «5 cosas que no sabías hace 1 minuto»)
+LISTA = ("ranking", "cosas")
+AMBIENTE_TIPO = {"cosas": "curiosa", "ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa", "quiz": "curiosa", "versus": "epica"}
 
 
 def poner_musica(g: dict, video_id: str, evitar=()) -> dict:
@@ -135,14 +137,14 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
         mn = minimo_largo(g, cfg)
         if duracion_estimada(g) < mn:
             e.append(f"duración estimada {duracion_estimada(g):.0f} s < {mn} s para un vídeo largo")
-    if g["formato"] == "short" and g["tipo"] == "ranking":
+    if g["formato"] == "short" and g["tipo"] in LISTA:
         if not g.get("titulo_ranking"):
             e.append("falta titulo_ranking")
         elif len(g["titulo_ranking"]) > 32:
             e.append("titulo_ranking demasiado largo (no cabe en pantalla, máximo 32)")
         puestos = sorted(f["rank"]["n"] for f in frases if f.get("rank"))
         if puestos != [1, 2, 3, 4, 5]:
-            e.append(f"el ranking debe tener los puestos 1-5 exactamente una vez (tiene {puestos})")
+            e.append(f"la lista debe tener los números 1-5 exactamente una vez (tiene {puestos})")
     if not all(f.get("url", "").startswith("http") for f in g["fuentes"]):
         e.append("todas las fuentes necesitan URL")
     max_s = (cfg or {}).get("calidad", {}).get("short_max_segundos", 75)
@@ -232,7 +234,7 @@ def a_escenas(g: dict, cred: dict) -> dict:
         d["musica"] = {k: g["musica"][k] for k in ("archivo", "volumen", "credito")}
     d["voz"] = _voz_oficial(g)
     d["titulo"] = g["titulo"]
-    if g["tipo"] == "ranking":
+    if g["tipo"] in LISTA:
         d["ranking"] = {"titulo": g["titulo_ranking"].upper(), "puestos": [5, 4, 3, 2, 1], "desde_frase": 1}
     d["videos"] = dict(g.get("clips", {}))
     d["fotos"] = {n: 0 for n in g.get("fotos", {})}
@@ -255,15 +257,15 @@ def a_escenas(g: dict, cred: dict) -> dict:
             marcas.append({"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, 0.37], "tam": 170, "en": f.get("emoji_en", 1.0)})
         if marcas:
             x["marcas"] = marcas
-        if f.get("kw") and g["tipo"] != "ranking":
+        if f.get("kw") and g["tipo"] not in LISTA:
             x["kw"] = f["kw"]
         frases.append(x)
     _texto_voz(g["frases"], frases)
     if g.get("portada_texto"):   # titular grande sobre la imagen del gancho: sirve de portada del Short
         frases[0].setdefault("marcas", []).insert(0, {"tipo": "texto", "texto": g["portada_texto"], "pos": [0.5, 0.30],
                                                       "tam": 96, "en": 0.0, "fondo": "#FFD21F", "tinta": "#0B0B10"})
-    bloque = {"nombre": "Ranking" if g["tipo"] == "ranking" else g["tema"], "frases": frases}
-    if g["tipo"] != "ranking":
+    bloque = {"nombre": "Ranking" if g["tipo"] in LISTA else g["tema"], "frases": frases}
+    if g["tipo"] not in LISTA:
         bloque["final"] = 0.4
     d["bloques"] = [bloque]
     return d

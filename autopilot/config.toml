@@ -31,7 +31,8 @@ largos = [
 # 1-dic-2026: experimento de formatos (el dueño pide probar formatos virales y derivar hacia lo que funcione).
 # Se aplica de verdad al elegir ideas (director.tipos_por_mezcla). El analista compara por tipo cada semana.
 # 3-dic-2026 (gerente, con los datos de Studio y TikTok): lo que funciona son los RANKINGS. Fin del experimento quiz/versus.
-mezcla_shorts = { ranking = 0.8, curiosidad = 0.2 }
+# 3-dic-2026 (gerente: «sí»): 2 de cada 7 Shorts son la serie «5 cosas que no sabías hace 1 minuto #N» (tipo «cosas»).
+mezcla_shorts = { ranking = 0.71, cosas = 0.29 }
 # Fechas ya ocupadas por vídeos programados a mano (UTC). El sistema no publica nada a esas horas.
 reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z",
               "2026-12-03T18:00:00.000Z",   # jueves: ya sale el Short del Arca a las 18:00 → nada más ese día
@@ -40,6 +41,8 @@ reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z",
 # episodios numerados, 15 datos visuales, miniatura collage de 4 fotos + sello «DOSIS #N DE SHOCK». Los largos se eligen
 # de tipo «dosis» mientras haya ideas de ese tipo. El primer episodio es el vídeo indicado en «desde».
 # 3-dic-2026 (gerente): formato «25 cosas que no sabías hace 5 minutos» → 25 datos rápidos, ~5-6 min (mínimo propio 4,5 min).
+# Serie corta (3-dic-2026): 5 datos rápidos con lista numerada, episodios numerados; anuncia la Dosis del sábado.
+serie_cosas = { nombre = "5 cosas que no sabías hace 1 minuto", datos = 5 }
 serie_dosis = { nombre = "Dosis de Shock", datos = 25, desde = "l26112902", min_segundos = 270 }
 cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido aprobado
 separacion_temas = 3          # no repetir la misma categoría en los 3 vídeos seguidos
