@@ -28,6 +28,7 @@ const P=JSON.parse(decodeURIComponent(location.hash.slice(1)));
 const LOGO='../marca/shockmental/logo.png';
 let h='<div class="stars"></div>'; const t=P.tipo;
 if(t==='numero') h+=`<div class="center"><div class="num metal">#${P.n}</div><div class="tema">${P.tema}</div></div>`;
+if(t==='serie') h+=`<div class="center"><div class="tema" style="margin:0 0 34px">${P.datos} cosas que no sabías hace 5 minutos</div><div class="num metal" style="font-size:190px;letter-spacing:-6px">DOSIS DE SHOCK</div><div class="cifra y" style="font-size:230px;margin-top:10px">#${P.n}</div></div>`;
 if(t==='cifra') h+=`<div class="center"><div class="cifra y">${P.cifra}</div><div class="ctexto">${P.texto}</div></div><div class="fuente">${P.fuente||''}</div>`;
 if(t==='cita') h+=`<div class="center"><div class="cita">${P.texto}</div><div class="autor">${P.autor||''}</div></div><div class="fuente">${P.fuente||''}</div>`;
 if(t==='dos') h+=`<div class="center"><div class="titulo">${P.titulo||''}</div><div class="dos"><div class="caja az">${P.a}<small>${P.a2||''}</small></div><div class="caja na">${P.b}<small>${P.b2||''}</small></div></div></div><div class="fuente">${P.fuente||''}</div>`;

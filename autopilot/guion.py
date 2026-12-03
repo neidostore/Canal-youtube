@@ -208,6 +208,13 @@ def a_escenas_largo(g: dict, cred: dict, cvid: dict | None = None) -> dict:
         bloques.append({"nombre": b["nombre"], "frases": frases})
         if i == 0:
             bloques.append({"nombre": "Intro", "intro": True})   # la intro va justo después del gancho
+            if g.get("tipo") == "dosis":   # 3-dic-2026 (dueño): intro propia de la serie tras el logo del canal
+                ep = re.search(r"Dosis #(\d+)", g.get("titulo", ""))
+                datos = sum(1 for x in g["bloques"] if x.get("numero")) or 25
+                if ep:
+                    bloques.append({"nombre": "Serie", "frases": [{
+                        "t": f"{datos} cosas que no sabías hace 5 minutos. Esto es… la Dosis de Shock número {ep.group(1)}.",
+                        "card": {"tipo": "serie", "n": int(ep.group(1)), "datos": datos}}]})
     bloques.append({"nombre": "Cierre", "final": 1.0, "frases": [
         {"t": g.get("cierre_pregunta", "¿Qué te ha sorprendido más? Te leo en los comentarios."), "card": {"tipo": "final"}},
         {"t": g.get("cierre_suscribete", "Y si quieres tu próxima dosis de asombro, suscríbete a Shock Mental."), "card": {"tipo": "final"}}]})
