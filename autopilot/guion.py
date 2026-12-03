@@ -86,6 +86,15 @@ def duracion_estimada(g: dict) -> float:
     return sum(len(f["t"].split()) for f in fr) / PALABRAS_POR_SEGUNDO + 0.4 * len(fr)
 
 
+def minimo_largo(g: dict, cfg: dict | None) -> float:
+    """Duración mínima de un largo; la serie «Dosis» (formato «25 cosas que no sabías hace 5 minutos») tiene la suya."""
+    cfg = cfg or {}
+    serie = cfg.get("calendario", {}).get("serie_dosis") or {}
+    if g.get("tipo") == "dosis" and serie.get("min_segundos"):
+        return serie["min_segundos"]
+    return cfg.get("calidad", {}).get("largo_min_segundos", 240)
+
+
 def validar(g: dict, cfg: dict | None = None) -> list[str]:
     """Errores que impiden producir. Lista vacía = válido."""
     e = []
@@ -123,7 +132,7 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
     if len(gancho.split()) > 30:
         e.append(f"gancho demasiado largo ({len(gancho.split())} palabras; máximo 30)")
     if g["formato"] == "largo":
-        mn = (cfg or {}).get("calidad", {}).get("largo_min_segundos", 240)
+        mn = minimo_largo(g, cfg)
         if duracion_estimada(g) < mn:
             e.append(f"duración estimada {duracion_estimada(g):.0f} s < {mn} s para un vídeo largo")
     if g["formato"] == "short" and g["tipo"] == "ranking":

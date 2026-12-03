@@ -41,15 +41,18 @@
 
 ## Serie «Dosis de Shock» (cuando llega `datos.serie`)
 Es la serie fija del canal (aprobada por el dueño el 2-dic-2026): episodios numerados que la gente quiere seguir viendo.
-- **Título** (plantilla fija, solo cambia el número): `{datos.serie.datos} datos que te van a dejar en SHOCK ⚡ Dosis #{episodio}`.
+- **Título** (plantilla fija, solo cambia el número; 3-dic-2026, es el formato que más funciona en el nicho):
+  `{datos.serie.datos} cosas que no sabías hace 5 minutos ⚡ Dosis #{episodio}`.
   Puedes añadir al final 1-2 emojis del dato más fuerte. No cambies la plantilla: la repetición es lo que crea la serie.
-- **Contenido:** exactamente `datos.serie.datos` datos (15), **variados** (animales, plantas, objetos e inventos raros, lugares,
+- **Contenido:** exactamente `datos.serie.datos` datos (25), **variados** (animales, plantas, objetos e inventos raros, lugares,
   cuerpo humano, historia, comida…) y **muy visuales**: cada dato se entiende viendo su foto. `idea.tema` es solo una orientación:
   puede ser el hilo de 3-4 datos, no de todos. Ve de menos a más y guarda el mejor para el final (el bucle del gancho).
-- **Ritmo:** 25-40 s por dato, sin relleno. Un bloque por dato (`numero` 1-15, `etiqueta` = categoría corta).
-- **Gancho:** enseña en 10 s tres de los datos más fuertes («una rana con el cuerpo transparente, un árbol que sangra… y el nº 15»).
+- **Ritmo:** RÁPIDO, 11-14 s por dato (2-3 frases: qué es + el detalle que sorprende), unos **5-6 minutos** en total. Esta serie
+  es la excepción a los 8-10 minutos: el sistema le pide como mínimo 4,5 min. Un bloque por dato (`numero` 1-25,
+  `etiqueta` = categoría corta). Sin introducciones largas: del gancho, directo al nº 1.
+- **Gancho:** enseña en 10 s tres de los datos más fuertes («una rana con el cuerpo transparente, un árbol que sangra… y el nº 25»).
 - **Cierre:** «Esta fue la Dosis #N. Cada semana hay una nueva: suscríbete para no perderte la siguiente.» En `comentario`, pregunta
-  cuál de los 15 no conocían.
+  cuál de los 25 no conocían.
 - **`miniaturas`:** el concepto A es SIEMPRE el collage de la serie:
   `{"id": "A", "layout": "collage", "categoria": "ranking", "numero": "#N", "fondo": "foto1", "fondo2": "foto2", "fondo3": "foto3",
   "fondo4": "foto4", "pos": "center 40%", "curiosidad": "..."}`: 4 fotos REALES de 4 datos distintos del vídeo, las más raras y

@@ -121,8 +121,9 @@ def revisar(video_id: str, carpeta: Path, guion: dict, anteriores: list[dict], c
     dur = medidas["duracion"] = round(duracion(video), 1)
     if guion["formato"] == "short" and dur > q["short_max_segundos"]:
         vetos.append(f"dura {dur:.0f} s; máximo {q['short_max_segundos']} s para un Short")
-    if guion["formato"] == "largo" and dur < q["largo_min_segundos"]:
-        vetos.append(f"dura {dur:.0f} s; mínimo {q['largo_min_segundos']} s para un vídeo largo")
+    from .guion import minimo_largo
+    if guion["formato"] == "largo" and dur < minimo_largo(guion, cfg):
+        vetos.append(f"dura {dur:.0f} s; mínimo {minimo_largo(guion, cfg):.0f} s para un vídeo largo")
 
     narr = carpeta / "trabajo" / "narracion.wav"
     if narr.exists():

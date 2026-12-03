@@ -7,6 +7,8 @@ from autopilot.nucleo import js
 
 tmp = Path(tempfile.mkdtemp()) / "t.db"
 cfg = nucleo.config()
+# Mezcla fija de la prueba (independiente de la del canal, que cambia con las decisiones del gerente)
+cfg["calendario"]["mezcla_shorts"] = {"ranking": 0.35, "curiosidad": 0.35, "quiz": 0.15, "versus": 0.15}
 mensajes = []
 director.avisar = lambda texto: mensajes.append(texto)   # nada sale a Telegram en la prueba
 ok = 0
