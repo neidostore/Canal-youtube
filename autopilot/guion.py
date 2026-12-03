@@ -6,10 +6,12 @@ Un guion es un JSON con esta forma (Short):
   "tema": "...", "titulo_ranking": "LO MÁS LOCO VENDIDO",          # solo rankings (≤ 30 caracteres)
   "titulo": "...", "descripcion": "...", "comentario": "...", "etiquetas": ["..."],
   "fotos": {"nombre": "Archivo de Commons.jpg"},                   # solo Commons con licencia libre
-  "clips": {"nombre": 1234567},                                    # ids del catálogo de Pexels
+  "clips": {"nombre": 1234567},                                    # ids del catálogo de Pexels (planos genéricos)
+  "clips_commons": {"nombre": {"archivo": "Vídeo de Commons.webm", "desde": 12, "segundos": 8}},  # vídeo REAL de lo nombrado
   "frases": [
     {"t": "texto narrado", "img": ["nombre"] | "vid": ["nombre"],
      "rank": {"n": 5, "texto": "Algo · 2,9 M$", "emoji": "📱"},       # solo al presentar un puesto
+     "sonido_real": 0.8,                                           # solo con vid: se oye el sonido original del clip (0-1)
      "cifra": "2,9 M$", "cifra_en": 3.0, "emoji": "😂", "emoji_en": 1.0, "kw": "palabra clave"}
   ],
   "fuentes": [{"dato": "...", "fuente": "Medio", "url": "https://..."}],
@@ -105,7 +107,14 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
             e.append(f"falta «{k}»")
     if e:
         return e
-    nombres_img, nombres_vid = set(g.get("fotos", {})), set(g.get("clips", {}))
+    nombres_img, nombres_vid = set(g.get("fotos", {})), set(g.get("clips", {})) | set(g.get("clips_commons", {}))
+    for n, c in (g.get("clips_commons") or {}).items():
+        if not isinstance(c, dict) or not str(c.get("archivo", "")).strip():
+            e.append(f"clips_commons «{n}»: falta «archivo» (título del vídeo en Commons)")
+        elif not 1 <= float(c.get("segundos", 12)) <= 30 or float(c.get("desde", 0)) < 0:
+            e.append(f"clips_commons «{n}»: «segundos» entre 1 y 30 y «desde» ≥ 0")
+        if n in (g.get("clips") or {}):
+            e.append(f"clip «{n}» repetido en clips y clips_commons")
     frases = todas_frases(g)
     for i, f in enumerate(frases):
         if not f.get("t", "").strip():
@@ -115,6 +124,8 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
             e.append(f"frase {i + 1} sin imagen ni clip")
         if img and vid:
             e.append(f"frase {i + 1}: usa img o vid, no las dos")
+        if f.get("sonido_real") is not None and (not vid or not 0 < float(f["sonido_real"]) <= 1):
+            e.append(f"frase {i + 1}: «sonido_real» va solo con vid y entre 0 y 1")
         for n in img or []:
             if n not in nombres_img:
                 e.append(f"frase {i + 1}: foto «{n}» no declarada en fotos")
@@ -162,18 +173,29 @@ def _frase_larga(f: dict) -> dict:
     for k in ("kw", "rotulo"):
         if f.get(k):
             x[k] = f[k]
+    if f.get("vid") and f.get("sonido_real"):
+        x["sonido"] = float(f["sonido_real"])
     if f.get("emoji"):
         x["marcas"] = [{"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, f.get("emoji_y", 0.5)], "tam": 200}]   # x 0.86 caía bajo los botones de TikTok/YouTube
     return x
 
 
-def a_escenas_largo(g: dict, cred: dict) -> dict:
+def _videos_commons(d: dict, cvid: dict | None):
+    """Clips reales de Commons ya recortados: su id en produccion/clips, su crédito y empiezan en el momento elegido."""
+    for n, (cid, c) in (cvid or {}).items():
+        d["videos"][n] = cid
+        d.setdefault("credito_videos", {})[n] = medios.credito_video(c)
+        d.setdefault("videos_inicio", {})[n] = 0
+
+
+def a_escenas_largo(g: dict, cred: dict, cvid: dict | None = None) -> dict:
     """Vídeo largo horizontal con el estilo de las Dosis: gancho, intro, bloques numerados y cierre."""
     d = copy.deepcopy(BASE_LARGO)
     if (g.get("musica") or {}).get("archivo"):
         d["musica"] = {k: g["musica"][k] for k in ("archivo", "volumen", "credito")}
     d["titulo"] = g["titulo"]
     d["videos"] = dict(g.get("clips", {}))
+    _videos_commons(d, cvid)
     d["fotos"] = {n: 0 for n in g.get("fotos", {})}
     d["credito_fotos"] = {n: medios.credito_texto(cred[n]) for n in g.get("fotos", {})}
     bloques = []
@@ -219,10 +241,10 @@ def _texto_voz(frases_src: list[dict], frases_out: list[dict]):
             o["voz"] = s["voz"]
 
 
-def a_escenas(g: dict, cred: dict) -> dict:
+def a_escenas(g: dict, cred: dict, cvid: dict | None = None) -> dict:
     """Convierte un guion validado en escenas.json para montar.py."""
     if g["formato"] == "largo":
-        d = a_escenas_largo(g, cred)
+        d = a_escenas_largo(g, cred, cvid)
         d["voz"] = _voz_oficial(g)
         for b_src in g["bloques"]:
             for b in d["bloques"]:
@@ -237,6 +259,7 @@ def a_escenas(g: dict, cred: dict) -> dict:
     if g["tipo"] in LISTA:
         d["ranking"] = {"titulo": g["titulo_ranking"].upper(), "puestos": [5, 4, 3, 2, 1], "desde_frase": 1}
     d["videos"] = dict(g.get("clips", {}))
+    _videos_commons(d, cvid)
     d["fotos"] = {n: 0 for n in g.get("fotos", {})}
     d["credito_fotos"] = {n: medios.credito_texto(cred[n]) for n in g.get("fotos", {})}
     frases = []
@@ -246,6 +269,8 @@ def a_escenas(g: dict, cred: dict) -> dict:
             x["img"] = f["img"]
         else:
             x["vid"] = f["vid"]
+            if f.get("sonido_real"):
+                x["sonido"] = float(f["sonido_real"])   # sonido original del clip, bajo la voz y más alto en las pausas
         marcas = []
         if f.get("rank"):
             x["rank"] = f["rank"]
@@ -281,7 +306,9 @@ def preparar(g: dict, video_id: str) -> Path:
     faltan = [n for n, i in g.get("clips", {}).items() if not ok.get(i)]
     if faltan:
         raise ValueError(f"clips de Pexels no disponibles: {faltan} (elige otros ids)")
-    (carpeta / "escenas.json").write_text(json.dumps(a_escenas(g, cred), ensure_ascii=False, indent=1), encoding="utf-8")
+    cvid = {n: medios.bajar_commons_video(c["archivo"], float(c.get("desde", 0)), float(c.get("segundos", 12)))
+            for n, c in (g.get("clips_commons") or {}).items()}
+    (carpeta / "escenas.json").write_text(json.dumps(a_escenas(g, cred, cvid), ensure_ascii=False, indent=1), encoding="utf-8")
     return carpeta
 
 

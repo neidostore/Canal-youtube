@@ -42,6 +42,21 @@
   - Si no existe foto libre de algún puesto, NO entregues ese guion: cambia el enfoque o el tema y explícalo en `autoevaluacion`.
   - Los clips de Pexels solo valen para frases sin un elemento concreto (ambiente, transiciones, la frase final).
 
+### Vídeo REAL con su sonido real (pedido por el dueño, 3-dic-2026)
+Si lo que se nombra se MUEVE o SUENA (un animal, un volcán, un cohete, una máquina, un fenómeno), mejor que la foto es
+un clip REAL de eso mismo, y si su sonido es parte del dato (el rugido, la explosión, el canto), que se oiga.
+- Búscalo en Wikimedia Commons (en inglés suele haber más):
+  `python -c "from autopilot import medios; print(medios.buscar_commons_video('consulta'))"`.
+  Solo valen los que salen con `"libre": true`, y el título debe nombrar ESE elemento exacto (Commons mezcla resultados).
+- Decláralo en `clips_commons`: `{"nombre": {"archivo": "Título exacto.webm", "desde": 12, "segundos": 8}}`
+  (`desde` = segundo donde empieza lo bueno; `segundos` 1-30). En la frase, `"vid": ["nombre"]` como cualquier clip.
+- `"sonido_real": 0.6-1.0` en la frase hace que se oiga el sonido original (baja solo mientras habla la voz y sube en las
+  pausas). Úsalo solo si el sonido aporta (no el ruido de viento de una grabación); sin él, el clip va mudo.
+- El crédito del vídeo sale en pantalla solo; añádelo también en la descripción («Vídeos (Wikimedia Commons): autor (licencia)»).
+- NUNCA vídeos de otros canales, de YouTube/TikTok, de la tele, películas ni series (derechos de autor): solo Commons libre
+  (incluye mucho material de la NASA y de organismos públicos, que es de dominio público) y Pexels.
+- Si no hay vídeo libre de ese elemento exacto, foto REAL de Commons como siempre (nunca un clip parecido).
+
 ## Escrito para hablarse (Voice Director)
 - `t` es el subtítulo. En `voz` puedes poner la versión hablada de esa misma frase, con las mismas palabras y mejor dirigida:
   - `[pause short]` antes de una revelación (como mucho 1 por frase y 4-5 en todo el Short);
@@ -83,3 +98,13 @@ Serie fija de Shorts (aprobada por el dueño el 3-dic-2026), hermana corta de la
   (animales, cuerpo humano, comida, objetos, lugares, historia…) y muy visuales; `idea.tema` es solo el hilo. Sin cifras inventadas.
 - **Cierre** (frase completa, nunca cortada): «Y si te has quedado con ganas, el sábado hay 25 más en la Dosis de Shock.»
 - En `comentario`: pregunta cuál de los 5 no sabían.
+
+## Lo que hacen los canales que lo petan (estudio del 3-dic-2026, para IMITAR EL FORMATO, nunca copiar)
+XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 M de visitas cada uno; sus recopilaciones de
+1 hora, ~30 M), Robleis, SORPRENDENTE y kenroVlogs (Shorts de 5 cosas, ~10 M):
+- **Serie fija y numerada**: misma fórmula de título, solo cambia el número. La gente busca «el siguiente».
+- **Dato = imagen**: cada dato se ENSEÑA (foto o vídeo real del objeto exacto); el texto de pantalla es corto.
+- **Ritmo**: un dato cada 10-14 s, sin relleno ni presentaciones; el detalle que sorprende va en la misma frase.
+- **Variedad**: animales, cuerpo, comida, objetos cotidianos, lugares, historia… mezclados, nunca 5 del mismo tipo.
+- **Objetos cotidianos** («lo que hace el agujero de tu bolígrafo») funcionan tanto como lo exótico: el espectador lo tiene a mano.
+- No copiamos sus datos, frases, títulos exactos ni imágenes: los datos se investigan y verifican desde cero.

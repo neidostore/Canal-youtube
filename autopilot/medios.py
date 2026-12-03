@@ -114,3 +114,74 @@ def bajar_pexels(ids: list[int]) -> dict[int, bool]:
     if faltan:
         subprocess.run([_bash(), "descargar.sh", *map(str, faltan)], cwd=clips, capture_output=True, text=True, timeout=900)
     return {i: (clips / f"{i}.mp4").exists() for i in ids}
+
+
+# ── Vídeos reales de Commons (3-dic-2026): el clip exacto de lo que se nombra, con su sonido original si lo tiene ──
+def buscar_commons_video(consulta: str, n: int = 7) -> list[dict]:
+    """Busca vídeos en Commons (licencias libres). Devuelve título, segundos, tamaño, licencia y si tiene sonido."""
+    u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search", "gsrsearch": f"{consulta} filetype:video",
+        "gsrnamespace": 6, "gsrlimit": n, "prop": "videoinfo", "viprop": "size|extmetadata|metadata",
+        "viextmetadatafilter": "LicenseShortName"})
+    d = json.loads(_get(u))
+    time.sleep(5)
+    out = []
+    for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
+        vi = (p.get("videoinfo") or [{}])[0]
+        lic = vi.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "?")
+        out.append({"titulo": p["title"][5:], "segundos": round(float(vi.get("duration") or 0), 1),
+                    "ancho": vi.get("width"), "alto": vi.get("height"), "licencia": lic, "libre": licencia_valida(lic),
+                    "sonido": any(m.get("name") == "audio" for m in vi.get("metadata") or [])})
+    return out
+
+
+def id_clip_commons(titulo: str, desde: float, segundos: float) -> str:
+    import hashlib
+    return "cv_" + hashlib.md5(f"{titulo}|{desde}|{segundos}".encode()).hexdigest()[:10]
+
+
+def bajar_commons_video(titulo: str, desde: float = 0, segundos: float = 12) -> tuple[str, dict]:
+    """Recorta [desde, desde+segundos] del vídeo de Commons a produccion/clips/<id>.mp4 (con su audio, si tiene).
+    Devuelve (id, crédito). Rechaza licencias no libres (NC/ND o sin licencia)."""
+    clips = PROD / "clips"
+    cid = id_clip_commons(titulo, desde, segundos)
+    destino = clips / f"{cid}.mp4"
+    meta_f = clips / f"{cid}.json"
+    if destino.exists() and meta_f.exists():
+        return cid, json.loads(meta_f.read_text(encoding="utf-8"))
+    u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({
+        "action": "query", "format": "json", "titles": "File:" + titulo,
+        "prop": "videoinfo", "viprop": "url|extmetadata|derivatives|metadata"})
+    p = next(iter(json.loads(_get(u))["query"]["pages"].values()))
+    if "videoinfo" not in p:
+        raise ValueError(f"no existe en Commons: {titulo}")
+    vi = p["videoinfo"][0]
+    m = vi["extmetadata"]
+    lic = m.get("LicenseShortName", {}).get("value", "")
+    if not licencia_valida(lic):
+        raise ValueError(f"licencia no válida para {titulo}: {lic}")
+    # La versión más ligera que siga viéndose bien (720p o 1080p); si no hay, el original
+    ders = {re.search(r"\.(\d+)p\.", x["src"]).group(1): x["src"] for x in vi.get("derivatives", [])
+            if re.search(r"\.(\d+)p\.vp9\.webm$", x["src"])}
+    src = next((ders[k] for k in ("720", "1080", "480") if k in ders), vi["url"])
+    tmp = clips / f"{cid}.descarga"
+    tmp.write_bytes(_get(src))
+    try:
+        sonido = any(x.get("name") == "audio" for x in vi.get("metadata") or [])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{desde:.2f}", "-i", str(tmp), "-t", f"{segundos:.2f}",
+                        "-vf", "scale=-2:'min(1080,ih)'", "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                        *(["-c:a", "aac", "-b:a", "160k", "-ar", "48000"] if sonido else ["-an"]),
+                        "-movflags", "+faststart", str(destino)], check=True, timeout=600)
+    finally:
+        tmp.unlink(missing_ok=True)
+    autor = re.sub(r"<[^>]+>", "", m.get("Artist", {}).get("value", "")).strip()
+    autor = re.split(r"\(talk\)|\n| from |Wikimedia Commons|\.\(", autor)[0].strip(" ,.-") or "Wikimedia Commons"
+    cred = {"titulo": titulo, "autor": autor[:60], "licencia": lic, "url": vi["descriptionurl"], "sonido": sonido}
+    meta_f.write_text(json.dumps(cred, ensure_ascii=False, indent=1), encoding="utf-8")
+    time.sleep(5)
+    return cid, cred
+
+
+def credito_video(c: dict) -> str:
+    lic = c["licencia"]
+    return f"Vídeo: {c['autor']} / {'dominio público' if 'Public domain' in lic or lic == 'PD' else lic}"
