@@ -14,10 +14,10 @@ canal = "shockmental"
 # con 1 al día todos llegaban a ~1.000. Audiencia activa de 18:00 a 0:00, sobre todo el fin de semana.
 # → 1 Short al día entre semana (19:00) y 2 el sábado y el domingo (18:00 y 21:00). Nunca dos a la misma hora.
 # Antes: 13:00, 17:00 y 21:00 todos los días.
+# 3-dic-2026 (gerente): 1 Short al día TODOS los días. Con 2 el mismo día (30-nov y 1-dic) YouTube enseñó uno y enterró
+# el otro (71-228 visitas frente a ~1.000).
 shorts = [
-  { dias = [0, 1, 2, 3, 4], hora = "19:00" },
-  { dias = [5, 6], hora = "18:00" },
-  { dias = [5, 6], hora = "21:00" },
+  { dias = [0, 1, 2, 3, 4, 5, 6], hora = "19:00" },
 ]
 largos = [
   { dias = [1], hora = "18:00" },   # martes
@@ -31,7 +31,7 @@ mezcla_shorts = { ranking = 0.8, curiosidad = 0.2 }
 # Fechas ya ocupadas por vídeos programados a mano (UTC). El sistema no publica nada a esas horas.
 reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z",
               "2026-12-03T18:00:00.000Z",   # jueves: ya sale el Short del Arca a las 18:00 → nada más ese día
-              "2026-12-05T17:00:00.000Z", "2026-12-05T20:00:00.000Z", "2026-12-06T17:00:00.000Z"]   # recolocados el 2-dic
+              "2026-12-04T18:00:00.000Z", "2026-12-05T17:00:00.000Z", "2026-12-06T17:00:00.000Z"]   # 3-dic: Esfinge vie 19:00, cocina sáb 18:00, perros dom 18:00
 # Serie de vídeos largos (2-dic-2026, el gerente aprueba la idea a partir de referentes tipo «25 cosas que no sabías»):
 # episodios numerados, 15 datos visuales, miniatura collage de 4 fotos + sello «DOSIS #N DE SHOCK». Los largos se eligen
 # de tipo «dosis» mientras haya ideas de ese tipo. El primer episodio es el vídeo indicado en «desde».
