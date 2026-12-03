@@ -19,8 +19,12 @@ canal = "shockmental"
 shorts = [
   { dias = [0, 1, 2, 3, 4, 5, 6], hora = "19:00" },
 ]
+# 3-dic-2026 (el gerente delega el día en los agentes): con 60 días de Analytics, el canal tiene de media 1.848 vistas y
+# 554 min vistos el domingo, 993/345 el sábado, y solo 415/40 el martes y 364/131 el jueves (los peores días).
+# → el largo sale el SÁBADO a las 17:00 (hora de España): aprovecha sábado y domingo, los dos días más fuertes.
+# El Short del día sigue a las 19:00 (un largo y un Short no compiten: van a estanterías distintas).
 largos = [
-  { dias = [1], hora = "18:00" },   # martes
+  { dias = [5], hora = "17:00" },   # sábado
   # { dias = [4], hora = "18:00" },   # viernes: pausado el 30-nov-2026 (los largos apenas tienen visitas; el esfuerzo va a los Shorts)
 ]
 # Mezcla de tipos de Short (proporción aproximada por semana)

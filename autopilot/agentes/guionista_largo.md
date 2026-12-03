@@ -51,7 +51,7 @@ Es la serie fija del canal (aprobada por el dueño el 2-dic-2026): episodios num
   es la excepción a los 8-10 minutos: el sistema le pide como mínimo 4,5 min. Un bloque por dato (`numero` 1-25,
   `etiqueta` = categoría corta). Sin introducciones largas: del gancho, directo al nº 1.
 - **Gancho:** enseña en 10 s tres de los datos más fuertes («una rana con el cuerpo transparente, un árbol que sangra… y el nº 25»).
-- **Cierre:** «Esta fue la Dosis #N. Cada semana hay una nueva: suscríbete para no perderte la siguiente.» En `comentario`, pregunta
+- **Cierre:** «Esta fue la Dosis #N. Cada sábado hay una nueva: suscríbete para no perderte la siguiente.» En `comentario`, pregunta
   cuál de los 25 no conocían.
 - **`miniaturas`:** el concepto A es SIEMPRE el collage de la serie:
   `{"id": "A", "layout": "collage", "categoria": "ranking", "numero": "#N", "fondo": "foto1", "fondo2": "foto2", "fondo3": "foto3",
