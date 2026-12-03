@@ -14,6 +14,7 @@ director.avisar = lambda texto: mensajes.append(texto)   # nada sale a Telegram 
 ok = 0
 with nucleo.db(tmp) as con:
     AL.tablas(con)
+    nucleo.ajuste(con, "mezcla_shorts", cfg["calendario"]["mezcla_shorts"])   # la mezcla fija de la prueba
     # 1) una tarea al día
     director.planificar(con, cfg); director.planificar(con, cfg)
     assert con.execute("SELECT COUNT(*) FROM tareas WHERE agente='algoritmo'").fetchone()[0] == 1; ok += 1
