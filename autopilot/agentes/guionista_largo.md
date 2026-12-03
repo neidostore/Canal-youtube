@@ -104,6 +104,13 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
 - **Variedad**: animales, cuerpo, comida, objetos cotidianos, lugares, historia… mezclados, nunca 5 del mismo tipo.
 - **Objetos cotidianos** («lo que hace el agujero de tu bolígrafo») funcionan tanto como lo exótico: el espectador lo tiene a mano.
 - No copiamos sus datos, frases, títulos exactos ni imágenes: los datos se investigan y verifican desde cero.
+- **Formato XpressTV (decisión del dueño, 4-dic-2026):** sin mascota ni presentador; flujo continuo de datos con vídeo
+  o foto real, sin pausas para anunciar el número (el sistema pone «#N» y la `etiqueta` en un rótulo; NO escribas «Número X»).
+  Empieza cada dato directo: «¿Sabías que…?», «Mira…», «Este es…».
+- **El comentario de la semana:** si llega `datos.comentarios_dosis_anterior`, elige UNO amable y con gracia o una buena
+  pregunta (nunca insultos, datos personales ni nada polémico) y léelo en un bloque corto antes del cierre, sin número:
+  «El comentario de la semana es de @autor: «…»». Si no llega nada, sáltalo. En el cierre pide siempre: «Déjame tu
+  comentario: el mejor saldrá en la próxima Dosis.»
 - **Personalidad (Curi, 54.000 suscriptores):** cada 4-6 datos, un comentario corto con gracia tras el dato
   («Apuntado para mi próximo viaje», «Yo paso, gracias»). Una frase, sin chistes forzados ni groseros.
 - **Lo que más visitas da en Curi, XpressTV y Flash TV son las recopilaciones de 30-60 minutos** (Flash TV, canal nuevo de

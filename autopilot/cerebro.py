@@ -68,6 +68,12 @@ def siguiente(con) -> dict | None:
                     n = con.execute("SELECT COUNT(*) FROM videos WHERE formato='largo' AND tipo='dosis' AND id>=? AND id<=? "
                                     "AND estado NOT IN ('descartado','rechazado')", (serie.get("desde", ""), v["id"])).fetchone()[0]
                     t["datos"] = {**(t["datos"] or {}), "serie": {**serie, "episodio": n}}
+                    # «El comentario de la semana»: comentarios reales de la Dosis anterior ya publicada
+                    prev = con.execute("SELECT youtube_id FROM videos WHERE formato='largo' AND tipo='dosis' AND id<? AND youtube_id IS NOT NULL "
+                                       "AND estado='publicado' ORDER BY id DESC LIMIT 1", (v["id"],)).fetchone()
+                    if prev:
+                        t["datos"]["comentarios_dosis_anterior"] = [fila(r) for r in con.execute(
+                            "SELECT autor, texto FROM comentarios WHERE youtube_id=? ORDER BY fecha LIMIT 15", (prev[0],))]
             return {"tarea_id": t["id"], "agente": agente,
                     "instrucciones": (AGENTES / f"{agente}.md").read_text(encoding="utf-8"),
                     "identidad": (AGENTES / "identidad.md").read_text(encoding="utf-8"),

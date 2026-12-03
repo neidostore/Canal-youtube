@@ -206,7 +206,10 @@ def a_escenas_largo(g: dict, cred: dict, cvid: dict | None = None) -> dict:
     bloques = []
     for i, b in enumerate(g["bloques"]):
         frases = [_frase_larga(f) for f in b["frases"]]
-        if b.get("numero"):
+        if b.get("numero") and g.get("tipo") == "dosis" and frases:
+            # Formato XpressTV (4-dic-2026, dueño): sin tarjeta ni «Número X» hablado; el número va en un rótulo y el ritmo no para
+            frases[0]["rotulo"] = {"texto": f"#{b['numero']}", **({"arriba": b["etiqueta"]} if b.get("etiqueta") else {})}
+        elif b.get("numero"):
             n = b["numero"]
             frases.insert(0, {"t": f"Número {NUMEROS[n] if n < len(NUMEROS) else n}.",
                               "card": {"tipo": "numero", "n": n, "tema": b.get("etiqueta", "")}})
