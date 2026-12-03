@@ -10,7 +10,7 @@ Uso:
   python colab_api.py bajar <runtime> <ruta_remota> <destino_local>
   python colab_api.py borrar <runtime>
 """
-import json, sys, time, uuid, urllib.error, urllib.request
+import http.client, json, sys, time, uuid, urllib.error, urllib.request
 
 MCP = "https://colaboratory.googleapis.com/mcp"
 BOT = "https://neido-bot.neidostore.workers.dev/api/youtube-token"
@@ -76,7 +76,8 @@ def ejecutar(runtime, codigo, sesion=None):
         try:
             return herramienta("execute_code", args)
         except Exception as e:
-            if ("DEADLINE" in str(e) or "timed out" in str(e) or "UNAVAILABLE" in str(e)) and "session" in args:
+            corte = (isinstance(e, (OSError, TimeoutError)) and not isinstance(e, urllib.error.HTTPError)) or type(e).__name__ == "IncompleteRead"
+            if (corte or "DEADLINE" in str(e) or "timed out" in str(e) or "UNAVAILABLE" in str(e)) and "session" in args:
                 continue
             raise
     raise RuntimeError("La ejecución no terminó")
@@ -116,3 +117,23 @@ if __name__ == "__main__":
         print(json.dumps(ejecutar(a[0], cod, a[3] if len(a) > 3 else None), indent=1, ensure_ascii=False))
     elif c == "bajar": bajar(*a)
     elif c == "borrar": print(herramienta("delete_runtime", {"name": f"runtimes/{a[0]}"}))
+
+
+# ---- trabajos largos: se lanzan en segundo plano dentro del entorno y se consultan después
+def lanzar(runtime, nombre, codigo, sesion=None):
+    cod = (f"import os, subprocess; os.makedirs('/content/tareas', exist_ok=True)\n"
+           f"open('/content/tareas/{nombre}.py','w').write({codigo!r})\n"
+           f"for f in ('/content/tareas/{nombre}.fin',):\n    os.path.exists(f) and os.remove(f)\n"
+           f"subprocess.Popen('cd /content && (python /content/tareas/{nombre}.py > /content/tareas/{nombre}.log 2>&1; "
+           f"echo $? > /content/tareas/{nombre}.fin) &', shell=True); print('lanzado')")
+    return ejecutar(runtime, cod, sesion)
+
+
+def estado(runtime, nombre, sesion=None, cola=1500):
+    """Devuelve (terminado, codigo_salida, final_del_log)."""
+    cod = (f"import os; l='/content/tareas/{nombre}.log'; f='/content/tareas/{nombre}.fin'\n"
+           f"print(open(f).read().strip() if os.path.exists(f) else 'NO')\n"
+           f"print(open(l).read()[-{cola}:] if os.path.exists(l) else '')")
+    out = ejecutar(runtime, cod, sesion).get("stdout", "")
+    primera, _, resto = out.partition("\n")
+    return primera != "NO", (None if primera == "NO" else primera), resto
