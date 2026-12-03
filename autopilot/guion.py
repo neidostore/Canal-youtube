@@ -44,7 +44,7 @@ MUSICAS = {   # 1-dic-2026: el dueño decide quedarse SOLO con Wallpaper (la de 
     "epica": [("wallpaper", "Wallpaper", 0.09)],
     "curiosa": [("wallpaper", "Wallpaper", 0.09)],
 }
-# Tipos de Short con lista numerada del 5 al 1 en pantalla (3-dic-2026: «cosas» = serie «5 cosas que no sabías hace 1 minuto»)
+# Tipos de Short con lista numerada del 5 al 1 en pantalla (3-dic-2026: «cosas» = serie «Mini Dosis de Shock #N: 5 cosas que no sabías»)
 LISTA = ("ranking", "cosas")
 AMBIENTE_TIPO = {"cosas": "curiosa", "ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa", "quiz": "curiosa", "versus": "epica"}
 

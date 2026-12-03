@@ -88,11 +88,11 @@ Si `datos.instrucciones` o `datos.errores_formato` existen, corrige exactamente 
 **Responde SOLO con el JSON del guion.**
 
 
-## Serie «5 cosas que no sabías hace 1 minuto» (`tipo`: «cosas», cuando llega `datos.serie`)
+## Serie «Mini Dosis de Shock» (`tipo`: «cosas», cuando llega `datos.serie`)
 Serie fija de Shorts (aprobada por el dueño el 3-dic-2026), hermana corta de la Dosis de Shock del sábado.
-- **Título** (plantilla fija, solo cambia el número): `5 cosas que no sabías hace 1 minuto #{datos.serie.episodio}` + 1 emoji del dato
+- **Título** (plantilla fija, solo cambia el número): `Mini Dosis de Shock #{datos.serie.episodio}: 5 cosas que no sabías` + 1 emoji del dato
   más fuerte + « #shorts».
-- **`titulo_ranking`**: `5 COSAS QUE NO SABÍAS` (es la lista que se ve en pantalla).
+- **`titulo_ranking`**: `MINI DOSIS DE SHOCK #N` (con el número del episodio; es la lista que se ve en pantalla). Nunca uses el título «5 cosas que no sabías hace 1 minuto»: es el de otro canal (kenroVlogs).
 - **Estructura:** igual que un ranking: gancho (frase 1, con la foto más potente) y después del 5 al 1, cada dato con `rank`
   (`n`, `texto` corto, `emoji`), su foto REAL y UNA frase rápida (dos en el número 1, el más fuerte). 5 datos **variados**
   (animales, cuerpo humano, comida, objetos, lugares, historia…) y muy visuales; `idea.tema` es solo el hilo. Sin cifras inventadas.

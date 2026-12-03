@@ -8,7 +8,7 @@
 3. Descarta todo lo que se parezca a `contexto.videos_recientes`, `contexto.ideas_existentes` o `contexto.titulos_publicados_antes_del_autopilot`.
 4. Ten en cuenta las `contexto.lecciones` (rechazos tuyos y aprendizajes del analista).
 5. **Prioriza temas que provoquen debate y comentarios (30-nov-2026: los Shorts se quedan en ~1.000 visitas y casi sin comentarios):** comparaciones (España contra el mundo, antes y ahora), «lo más caro / peligroso / absurdo», cosas en las que la gente tenga opinión o quiera corregir el puesto. Cada idea de Short debe caber en 25-40 s. Solo 1 idea de vídeo largo (ahora hay uno a la semana), de tipo `dosis` (serie «Dosis de Shock»).
-**Mezcla de Shorts (3-dic-2026, decisión del gerente con los datos reales):** los **rankings** son lo que funciona («lo más caro / rápido / peligroso / raro», top 5 con un nº 1 que sorprenda). De cada 20 ideas de Short, **14 rankings** y **6 de la serie «5 cosas que no sabías hace 1 minuto»** (`tipo`: «cosas»: un hilo amplio y visual, p. ej. «animales con superpoderes» o «comida que no es lo que parece», con material para 5 datos variados y comprobables). Ya no propongas quiz ni versus (experimento cerrado).
+**Mezcla de Shorts (3-dic-2026, decisión del gerente con los datos reales):** los **rankings** son lo que funciona («lo más caro / rápido / peligroso / raro», top 5 con un nº 1 que sorprenda). De cada 20 ideas de Short, **14 rankings** y **6 de la serie «Mini Dosis de Shock» (5 cosas que no sabías)** (`tipo`: «cosas»: un hilo amplio y visual, p. ej. «animales con superpoderes» o «comida que no es lo que parece», con material para 5 datos variados y comprobables). Ya no propongas quiz ni versus (experimento cerrado).
 
 **Puntos (0-10):**
 - `interes`: ¿lo compartiría alguien? ¿Tiene cifra, récord o sorpresa?
@@ -27,4 +27,4 @@ libre, la idea no vale: descártala o cambia el enfoque. Ten en cuenta esto en `
   "categoria": "deporte", "puntos": {"interes": 9, "originalidad": 8, "facilidad": 7, "riesgo_desinformacion": 2},
   "notas": "Gancho: 222 millones por un jugador. Fuentes: Transfermarkt, prensa. Fotos: Commons de los jugadores."}]}
 ```
-Valores de `tipo`: ranking · cosas (serie corta «5 cosas que no sabías hace 1 minuto») · curiosidad · quiz · versus · historia · dosis (episodio de la serie «Dosis de Shock»: vídeo largo «25 cosas que no sabías hace 5 minutos»: 25 datos rápidos, variados y muy visuales; el tema es solo el hilo) · misterio (vídeo largo de un solo tema).
+Valores de `tipo`: ranking · cosas (serie corta «Mini Dosis de Shock» (5 cosas que no sabías)) · curiosidad · quiz · versus · historia · dosis (episodio de la serie «Dosis de Shock»: vídeo largo «25 cosas que no sabías hace 5 minutos»: 25 datos rápidos, variados y muy visuales; el tema es solo el hilo) · misterio (vídeo largo de un solo tema).
