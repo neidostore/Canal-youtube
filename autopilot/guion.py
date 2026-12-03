@@ -12,6 +12,7 @@ Un guion es un JSON con esta forma (Short):
     {"t": "texto narrado", "img": ["nombre"] | "vid": ["nombre"],
      "rank": {"n": 5, "texto": "Algo · 2,9 M$", "emoji": "📱"},       # solo al presentar un puesto
      "sonido_real": 0.8,                                           # solo con vid: se oye el sonido original del clip (0-1)
+     "respiro": 2.5,                                               # con sonido_real: segundos de silencio de la voz tras la frase
      "cifra": "2,9 M$", "cifra_en": 3.0, "emoji": "😂", "emoji_en": 1.0, "kw": "palabra clave"}
   ],
   "fuentes": [{"dato": "...", "fuente": "Medio", "url": "https://..."}],
@@ -126,6 +127,8 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
             e.append(f"frase {i + 1}: usa img o vid, no las dos")
         if f.get("sonido_real") is not None and (not vid or not 0 < float(f["sonido_real"]) <= 1):
             e.append(f"frase {i + 1}: «sonido_real» va solo con vid y entre 0 y 1")
+        if f.get("respiro") is not None and (f.get("sonido_real") is None or not 0.5 <= float(f["respiro"]) <= 5):
+            e.append(f"frase {i + 1}: «respiro» (0,5-5 s) va solo en frases con «sonido_real»")
         for n in img or []:
             if n not in nombres_img:
                 e.append(f"frase {i + 1}: foto «{n}» no declarada en fotos")
@@ -175,6 +178,8 @@ def _frase_larga(f: dict) -> dict:
             x[k] = f[k]
     if f.get("vid") and f.get("sonido_real"):
         x["sonido"] = float(f["sonido_real"])
+        if f.get("respiro"):
+            x["respiro"] = float(f["respiro"])   # la voz calla y se oye el sonido real del clip
     if f.get("emoji"):
         x["marcas"] = [{"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, f.get("emoji_y", 0.5)], "tam": 200}]   # x 0.86 caía bajo los botones de TikTok/YouTube
     return x
@@ -278,6 +283,8 @@ def a_escenas(g: dict, cred: dict, cvid: dict | None = None) -> dict:
             x["vid"] = f["vid"]
             if f.get("sonido_real"):
                 x["sonido"] = float(f["sonido_real"])   # sonido original del clip, bajo la voz y más alto en las pausas
+                if f.get("respiro"):
+                    x["respiro"] = float(f["respiro"])   # la voz calla y se oye el sonido real del clip
         marcas = []
         if f.get("rank"):
             x["rank"] = f["rank"]

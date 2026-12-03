@@ -56,6 +56,12 @@ un clip REAL de eso mismo, y si su sonido es parte del dato (el rugido, la explo
 - NUNCA vídeos de otros canales, de YouTube/TikTok, de la tele, películas ni series (derechos de autor): solo Commons libre
   (incluye mucho material de la NASA y de organismos públicos, que es de dominio público) y Pexels.
 - Si no hay vídeo libre de ese elemento exacto, foto REAL de Commons como siempre (nunca un clip parecido).
+- **Deja hablar al clip (como hacen los canales grandes):** en sus vídeos la voz CALLA 2-5 s y se oye el sonido real
+  (los aplausos, el rugido, el golazo) con la música de fondo. Para eso, en la frase del clip pon `"respiro": 2.5` (0,5-5 s)
+  además de `"sonido_real"`. Antes, invita a mirar o escuchar: «Mira…», «Fíjate en…», «Escucha esto:». Úsalo en 3-6
+  momentos por vídeo largo y en 1 por Short, solo cuando el sonido valga la pena; nunca en mitad de una explicación.
+- **Datos que se VEN pasar:** prioriza datos que son una demostración en vídeo (algo que se infla, se rompe, se mueve,
+  suena) frente a datos que solo se cuentan. Si existe el clip libre en Commons, ese dato gana.
 
 ## Escrito para hablarse (Voice Director)
 - `t` es el subtítulo. En `voz` puedes poner la versión hablada de esa misma frase, con las mismas palabras y mejor dirigida:
