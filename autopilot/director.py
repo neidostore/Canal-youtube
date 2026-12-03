@@ -457,7 +457,8 @@ def ciclo(con):
     for paso in (lambda: youtube.publicar_aprobados(con, cfg, items, avisar), lambda: youtube.analizar(con, cfg, avisar),
                  lambda: algoritmo.recoger(con, cfg, avisar),   # YouTube Algorithm Master: fichas diarias
                  lambda: tiktok_director.recoger(con, avisar),   # TikTok Growth Director: métricas reales (Display API)
-                 lambda: youtube.comentarios_fijados(con, avisar), lambda: referentes.semanal(con)):   # lunes: canales virales
+                 lambda: youtube.comentarios_fijados(con, avisar), lambda: referentes.semanal(con),
+                 lambda: youtube.leer_comentarios(con, youtube.SY.servicio('shockmental')) if youtube.conectado() else None):   # comentarios nuevos cada 2 h   # lunes: canales virales
         try:
             paso()
         except Exception as e:

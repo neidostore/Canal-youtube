@@ -15,7 +15,7 @@ from . import guion as G
 from .nucleo import ahora, cerrar_tarea, config, estado_video, fila, js, lecciones, log, nueva_tarea
 
 AGENTES = Path(__file__).with_name("agentes")
-ORDEN = ["corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "algoritmo", "tiktok_director", "radar", "estratega", "community",
+ORDEN = ["community", "corrector", "verificador", "guionista_short", "guionista_largo", "reciclador", "algoritmo", "tiktok_director", "radar", "estratega",
          "investigador"]   # prioridad
 
 

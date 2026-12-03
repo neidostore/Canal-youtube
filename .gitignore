@@ -13,3 +13,5 @@ node_modules/
 package.json
 package-lock.json
 produccion/musica/candidatas/
+# respuestas temporales del cerebro (tarea programada)
+.cerebro/
