@@ -366,7 +366,9 @@ async function api(url, req, env) {
 // ---------------------------------------------------------------- conexión con YouTube (OAuth)
 // Claude deja en KV una clave de un solo uso ("config_token"). El usuario abre /configurar?t=<clave>, pega el
 // ID y el secreto de cliente de Google, autoriza su canal y el bot guarda la autorización en KV. Nada pasa por el chat.
-const ALCANCES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly";
+// YouTube (subir, leer, comentarios), estadísticas de YouTube Analytics y Colab (GPU gratis manejada por Claude).
+const ALCANCES = ["youtube.upload", "youtube.readonly", "youtube.force-ssl", "yt-analytics.readonly", "colaboratory"]
+  .map((a) => "https://www.googleapis.com/auth/" + a).join(" ");
 const pagina = (cuerpo) => new Response(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neido Studio · Conectar YouTube</title><style>body{font-family:system-ui,sans-serif;background:#07080B;color:#EFEAE0;max-width:560px;margin:0 auto;padding:24px 16px;line-height:1.5}
 h1{font-size:22px}label{display:block;margin:18px 0 6px}input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #444;background:#15171c;color:#fff;font-size:16px}
@@ -389,8 +391,8 @@ async function configurarYouTube(url, req, env) {
     return Response.redirect(auth.toString(), 302);
   }
   const previo = (await env.KV.get("youtube", "json")) || {};
-  if (previo.client_id) return pagina(`<h1>🎬 Reconectar Neido Studio con YouTube</h1>
-<p>Los datos de Google ya están guardados. Pulsa el botón y, cuando Google te pregunte, elige la cuenta <b>neidostore@gmail.com</b> (la del canal Neido Studio).</p>
+  if (previo.client_id) return pagina(`<h1>🎬 Reconectar Neido Studio con Google</h1>
+<p>Permisos: YouTube (subir, leer y comentarios), estadísticas y Colab. Los datos de Google ya están guardados. Pulsa el botón y, cuando Google te pregunte, elige la cuenta <b>neidostore@gmail.com</b> (la del canal Neido Studio).</p>
 <form method="post"><button type="submit">Conectar con YouTube →</button></form>
 <p><small>Conectado ahora: ${esc(previo.canal || "ningún canal")}</small></p>`);
   return pagina(`<h1>🎬 Conectar Neido Studio con YouTube</h1>
