@@ -1,12 +1,12 @@
 # FLUX.1-schnell ejecutado en la propia T4 de Colab (sin Space, sin límite de usos).
 # T5 en CPU (bf16) para que no desborde; transformer cuantizado GGUF (city96) en fp16; VAE en fp32.
 import os, subprocess, sys, json, gc
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "gguf", "sentencepiece", "protobuf"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "gguf", "sentencepiece"], check=True)
 import torch
 from huggingface_hub import list_repo_files
 from diffusers import FluxPipeline, FluxTransformer2DModel, GGUFQuantizationConfig, AutoencoderKL
 from PIL import Image
-R = "black-forest-labs/FLUX.1-schnell"
+R = "unsloth/FLUX.1-schnell"   # copia sin acceso restringido de los pesos oficiales (Apache-2.0)
 O = "/content/flux"; os.makedirs(O, exist_ok=True)
 P = json.load(open("/content/flux_prompts.json")); N = int(os.environ.get("N", "3"))
 fal = {k: p for k, p in P.items() if not all(os.path.exists(f"{O}/{k}_{s}.png") for s in range(N))}
