@@ -39,7 +39,7 @@ py = f"{W}/venv/bin/python"
 sh(f"uv pip install --python {py} -q pip")
 sh(f"{py} -m pip install -q torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121")
 sh(f"{py} -m pip install -q xformers==0.0.28 --index-url https://download.pytorch.org/whl/cu121")
-FIJAS = {"diffusers": "diffusers==0.31.0", "transformers": "transformers==4.49.0", "xfuser": "xfuser==0.4.1",
+FIJAS = {"diffusers": "diffusers==0.34.0", "transformers": "transformers==4.49.0", "xfuser": "xfuser==0.4.1",
          "accelerate": "accelerate==1.1.1", "tokenizers": "tokenizers==0.21.0"}   # versiones de la época de torch 2.4.1
 reqs = []
 for l in open("requirements.txt"):
