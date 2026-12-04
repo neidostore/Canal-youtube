@@ -81,6 +81,15 @@ m = open("wan/multitalk.py").read()   # el texto sale del T5 en bf16: pasarlo a 
 # (además, con --t5_cpu el original deja una lista donde el modelo espera un tensor: se toma el [0])
 m = m.replace("context = [t.to(self.device) for t in context]", "context = context[0].to(self.device, self.param_dtype)")
 m = m.replace("context_null = [t.to(self.device) for t in context_null]", "context_null = context_null[0].to(self.device, self.param_dtype)")
+if "__PERFIL__" == "1":   # modo diagnóstico: mide una sola pasada del modelo y para
+    m = m.replace("""                    noise_pred_cond = self.model(
+                    latent_model_input, t=timestep, **arg_c)[0] """, """                    import torch.profiler as _tp, time as _t
+                    with _tp.profile(activities=[_tp.ProfilerActivity.CPU, _tp.ProfilerActivity.CUDA]) as _p:
+                        _t0 = _t.time(); noise_pred_cond = self.model(latent_model_input, t=timestep, **arg_c)[0]; torch.cuda.synchronize()
+                    print("PERFIL segundos", _t.time() - _t0, "tokens", latent_model_input[0].shape, flush=True)
+                    print(_p.key_averages().table(sort_by="cuda_time_total", row_limit=25))
+                    print(_p.key_averages().table(sort_by="cpu_time_total", row_limit=15)); raise SystemExit(0)""")
+    assert "PERFIL segundos" in m
 open("wan/multitalk.py", "w").write(m)
 log("parches aplicados")
 sh(f"{py} -c \"import wan, generate_infinitetalk\"")   # falla pronto si falta algo, antes de bajar 30 GB
@@ -111,5 +120,5 @@ cmd = (f"{py} generate_infinitetalk.py --ckpt_dir weights/Wan2.1-I2V-14B-480P --
        f"--mode streaming --motion_frame 9 --num_persistent_param_in_dit 0 --t5_cpu --save_file {OUT}/hablando")
 log("generando…")
 r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
-REG.write(r.stdout[-8000:] + "\n" + r.stderr[-12000:] + "\n"); REG.flush()
+REG.write(r.stdout[-30000:] + "\n" + r.stderr[-12000:] + "\n"); REG.flush()
 log("fin generación", r.returncode, "·", os.listdir(OUT))
