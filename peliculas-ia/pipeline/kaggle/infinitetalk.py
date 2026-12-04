@@ -32,12 +32,16 @@ log(sh("free -g; df -h /tmp"))
 # --- código y dependencias
 sh(f"git clone -q --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git {W}/code")
 os.chdir(f"{W}/code")
-py = sys.executable
+# Kaggle trae Python 3.13 y InfiniteTalk pide 3.10 (torch 2.4.1): entorno aparte con uv
+sh(f"{sys.executable} -m pip install -q uv")
+sh(f"uv venv --python 3.10 {W}/venv")
+py = f"{W}/venv/bin/python"
+sh(f"uv pip install --python {py} -q pip")
 sh(f"{py} -m pip install -q torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121")
 sh(f"{py} -m pip install -q xformers==0.0.28 --index-url https://download.pytorch.org/whl/cu121")
 reqs = [l.strip() for l in open("requirements.txt") if l.strip() and not l.startswith(("gradio", "dashscope"))]
 open("req2.txt", "w").write("\n".join(reqs))
-sh(f"{py} -m pip install -q -r req2.txt librosa soundfile misaki[en] psutil ninja 'huggingface_hub[cli]'")
+sh(f"{py} -m pip install -q -r req2.txt librosa soundfile misaki[en] psutil ninja 'huggingface_hub<1.0'")
 
 # --- parches para la T4
 a = open("wan/modules/attention.py").read()
@@ -69,13 +73,13 @@ log("parches aplicados")
 
 # --- pesos (sin el modelo grande sin cuantizar: no hace falta)
 os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
-hf = f"{py} -m huggingface_hub.commands.huggingface_cli download"
-sh(f"huggingface-cli download Wan-AI/Wan2.1-I2V-14B-480P --local-dir weights/Wan2.1-I2V-14B-480P "
-   f"--include 'config.json' 'Wan2.1_VAE.pth' 'models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth' 'google/*' 'xlm-roberta-large/*'")
-sh("huggingface-cli download TencentGameMate/chinese-wav2vec2-base --local-dir weights/chinese-wav2vec2-base")
-sh("huggingface-cli download TencentGameMate/chinese-wav2vec2-base model.safetensors --revision refs/pr/1 --local-dir weights/chinese-wav2vec2-base")
-sh("huggingface-cli download MeiGen-AI/InfiniteTalk --local-dir weights/InfiniteTalk --include "
-   "'quant_models/infinitetalk_single_int8_lora.*' 'quant_models/t5_fp8.safetensors' 'quant_models/t5_map_fp8.json' 'quant_models/quant.json'")
+baja = f"""{py} -c "from huggingface_hub import snapshot_download as d, hf_hub_download as f
+d('Wan-AI/Wan2.1-I2V-14B-480P', local_dir='weights/Wan2.1-I2V-14B-480P', allow_patterns=['config.json','Wan2.1_VAE.pth','models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth','google/*','xlm-roberta-large/*'])
+d('TencentGameMate/chinese-wav2vec2-base', local_dir='weights/chinese-wav2vec2-base')
+f('TencentGameMate/chinese-wav2vec2-base', 'model.safetensors', revision='refs/pr/1', local_dir='weights/chinese-wav2vec2-base')
+d('MeiGen-AI/InfiniteTalk', local_dir='weights/InfiniteTalk', allow_patterns=['quant_models/infinitetalk_single_int8_lora.*','quant_models/t5_fp8.safetensors','quant_models/t5_map_fp8.json','quant_models/quant.json'])
+" """
+sh(baja)
 log(sh("du -sh weights/*; free -g; df -h /tmp"))
 
 # --- entradas
