@@ -44,12 +44,12 @@ FIJAS = {"diffusers": "diffusers==0.31.0", "transformers": "transformers==4.49.0
 reqs = []
 for l in open("requirements.txt"):
     l = l.strip()
-    if not l or l.startswith(("gradio", "dashscope")):
+    if not l or l.startswith("gradio"):
         continue
     nombre = l.split(">")[0].split("=")[0].split("<")[0].strip()
     reqs.append(FIJAS.get(nombre, l))
 open("req2.txt", "w").write("\n".join(reqs))
-sh(f"{py} -m pip install -q -r req2.txt librosa soundfile misaki[en] psutil ninja 'huggingface_hub<1.0'")
+sh(f"{py} -m pip install -q -r req2.txt librosa soundfile 'misaki[en]' kokoro einops regex psutil ninja 'huggingface_hub<1.0'")
 
 # --- parches para la T4
 a = open("wan/modules/attention.py").read()
