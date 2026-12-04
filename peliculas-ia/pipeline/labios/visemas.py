@@ -57,20 +57,42 @@ def visemas(ruta, fps=24):
             f1[i], f2[i] = fs[0], fs[1]
     db = 20 * np.log10(rms + 1e-6); tope = np.percentile(db, 95)
     nivel = np.clip((db - (tope - 30)) / 30, 0, 1)          # 0 = silencio, 1 = máximo
+    # ritmo de sílabas: en los valles de volumen la boca se cierra un poco (A), en los picos se abre
+    suave = np.convolve(db, np.ones(3) / 3, "same")
     letras = []
     for i in range(n):
+        v = suave[max(0, i - 3): i + 4]
+        valle = suave[i] <= v.min() + 2.5 and suave[i] < v.max() - 6
         if nivel[i] < 0.25:
             letras.append("X")
-        elif zcr[i] > 0.25 and nivel[i] < 0.75:                # eses y efes: dientes
+        elif zcr[i] > 0.3 and nivel[i] < 0.6:                 # eses y efes: dientes
             letras.append("E")
+        elif valle:
+            letras.append("A")
         elif f1[i] > 650:
             letras.append("C" if nivel[i] > 0.6 else "B")
-        elif 0 < f2[i] < 1150 and f1[i] < 600:
+        elif 0 < f2[i] < 1150 and f1[i] < 550:
             letras.append("O")
-        elif f2[i] > 1800:
+        elif f2[i] > 2300 and 0 < f1[i] < 400 and nivel[i] < 0.85:
             letras.append("E")
         else:
-            letras.append("B" if nivel[i] > 0.55 else "A")
+            letras.append("B" if nivel[i] > 0.5 else "A")
+    # tramos largos con la misma boca: variar con el volumen para que se note cada sílaba
+    i = 0
+    while i < n:
+        j = i
+        while j < n and letras[j] == letras[i]:
+            j += 1
+        if j - i >= 5 and letras[i] in "BA":
+            med = np.median(suave[i:j])
+            for k in range(i, j):
+                if suave[k] < med - 1.5:
+                    letras[k] = "A"
+                elif suave[k] > med + 1.5 and nivel[k] > 0.6:
+                    letras[k] = "C"
+                else:
+                    letras[k] = "B"
+        i = j
     # suavizado: quita cambios de un solo fotograma
     for i in range(1, n - 1):
         if letras[i - 1] == letras[i + 1] != letras[i]:

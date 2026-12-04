@@ -46,8 +46,8 @@ for letra in "XABCOE":
     parches[letra] = im[Y0:Y1, X0:X1].astype(np.float32)
 # máscara elíptica difuminada
 m = np.zeros((ph, pw), np.float32)
-cv2.ellipse(m, (pw // 2, ph // 2), (int(pw * 0.42), int(ph * 0.40)), 0, 0, 360, 1.0, -1)
-m = cv2.GaussianBlur(m, (0, 0), max(2, pw * 0.08))[..., None]
+cv2.ellipse(m, (pw // 2, ph // 2), (int(pw * 0.36), int(ph * 0.32)), 0, 0, 360, 1.0, -1)
+m = cv2.GaussianBlur(m, (0, 0), max(1.5, min(pw, ph) * 0.05))[..., None]   # llega a 0 antes del borde del parche
 
 # seguimiento: plantilla de la cara (zona más grande alrededor de la boca) en el primer fotograma
 fx0, fy0 = max(0, X0 - pw // 2), max(0, Y0 - ph)
