@@ -39,7 +39,15 @@ py = f"{W}/venv/bin/python"
 sh(f"uv pip install --python {py} -q pip")
 sh(f"{py} -m pip install -q torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121")
 sh(f"{py} -m pip install -q xformers==0.0.28 --index-url https://download.pytorch.org/whl/cu121")
-reqs = [l.strip() for l in open("requirements.txt") if l.strip() and not l.startswith(("gradio", "dashscope"))]
+FIJAS = {"diffusers": "diffusers==0.31.0", "transformers": "transformers==4.49.0", "xfuser": "xfuser==0.4.1",
+         "accelerate": "accelerate==1.1.1", "tokenizers": "tokenizers==0.21.0"}   # versiones de la época de torch 2.4.1
+reqs = []
+for l in open("requirements.txt"):
+    l = l.strip()
+    if not l or l.startswith(("gradio", "dashscope")):
+        continue
+    nombre = l.split(">")[0].split("=")[0].split("<")[0].strip()
+    reqs.append(FIJAS.get(nombre, l))
 open("req2.txt", "w").write("\n".join(reqs))
 sh(f"{py} -m pip install -q -r req2.txt librosa soundfile misaki[en] psutil ninja 'huggingface_hub<1.0'")
 
@@ -70,6 +78,7 @@ open("wan/modules/t5.py", "w").write(t)
 for f in ("wan/multitalk.py", "wan/modules/multitalk_model.py", "generate_infinitetalk.py"):   # bf16 fijo en el código
     s = open(f).read().replace("torch.bfloat16", "torch.float16"); open(f, "w").write(s)
 log("parches aplicados")
+sh(f"{py} -c \"import wan, generate_infinitetalk\"")   # falla pronto si falta algo, antes de bajar 30 GB
 
 # --- pesos (sin el modelo grande sin cuantizar: no hace falta)
 os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
