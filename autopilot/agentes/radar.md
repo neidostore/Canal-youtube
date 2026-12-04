@@ -36,3 +36,8 @@ que poder enseñarse con una foto libre de ESE elemento exacto (Wikimedia Common
 libre, la idea no vale: descártala o cambia el enfoque. Ten en cuenta esto en `facilidad`.
 
 **Responde SOLO con el JSON.**
+
+**Filtro de temas (4-dic-2026, datos reales):** solo noticias de MASAS que encajen en un ranking físico y visual (animales,
+vehículos, récords, dinero absurdo, tecnología que se ve). Las de arqueología, arte o historia (el edificio egipcio, el Van Gogh)
+se quedaron en 70-80 visitas, frente a 1.000-1.300 de los rankings del dueño. Mira la sección «Lo que funciona en este
+canal» de investigador.md: aplica la misma prueba.
