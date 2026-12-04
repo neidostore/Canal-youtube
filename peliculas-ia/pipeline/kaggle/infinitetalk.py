@@ -78,8 +78,9 @@ open("wan/modules/t5.py", "w").write(t)
 for f in ("wan/multitalk.py", "wan/modules/multitalk_model.py", "generate_infinitetalk.py"):   # bf16 fijo en el código
     s = open(f).read().replace("torch.bfloat16", "torch.float16"); open(f, "w").write(s)
 m = open("wan/multitalk.py").read()   # el texto sale del T5 en bf16: pasarlo a fp16 al llevarlo a la GPU
-m = m.replace("context = [t.to(self.device) for t in context]", "context = [t.to(self.device, self.param_dtype) for t in context]")
-m = m.replace("context_null = [t.to(self.device) for t in context_null]", "context_null = [t.to(self.device, self.param_dtype) for t in context_null]")
+# (además, con --t5_cpu el original deja una lista donde el modelo espera un tensor: se toma el [0])
+m = m.replace("context = [t.to(self.device) for t in context]", "context = context[0].to(self.device, self.param_dtype)")
+m = m.replace("context_null = [t.to(self.device) for t in context_null]", "context_null = context_null[0].to(self.device, self.param_dtype)")
 open("wan/multitalk.py", "w").write(m)
 log("parches aplicados")
 sh(f"{py} -c \"import wan, generate_infinitetalk\"")   # falla pronto si falta algo, antes de bajar 30 GB
