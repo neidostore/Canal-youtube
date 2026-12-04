@@ -79,6 +79,8 @@ def ejecutar(runtime, codigo, sesion=None):
             corte = (isinstance(e, (OSError, TimeoutError)) and not isinstance(e, urllib.error.HTTPError)) or type(e).__name__ == "IncompleteRead"
             if (corte or "DEADLINE" in str(e) or "timed out" in str(e) or "UNAVAILABLE" in str(e)) and "session" in args:
                 continue
+            if "currently unavailable" in str(e) and _ < 6:      # fallo pasajero del servicio: reintentar
+                time.sleep(10 * (_ + 1)); continue
             raise
     raise RuntimeError("La ejecución no terminó")
 
@@ -137,3 +139,15 @@ def estado(runtime, nombre, sesion=None, cola=1500):
     out = ejecutar(runtime, cod, sesion).get("stdout", "")
     primera, _, resto = out.partition("\n")
     return primera != "NO", (None if primera == "NO" else primera), resto
+
+
+def subir(runtime, local, remota, sesion=None, trozo=400_000):
+    """Sube un archivo local al entorno en trozos base64 dentro del código (sin servicios externos)."""
+    import base64
+    datos = open(local, "rb").read()
+    for i in range(0, len(datos), trozo):
+        b = base64.b64encode(datos[i:i + trozo]).decode()
+        modo = "wb" if i == 0 else "ab"
+        ejecutar(runtime, f"import base64, os; os.makedirs(os.path.dirname({remota!r}) or '.', exist_ok=True)\n"
+                          f"open({remota!r}, {modo!r}).write(base64.b64decode({b!r}))", sesion)
+    return len(datos)
