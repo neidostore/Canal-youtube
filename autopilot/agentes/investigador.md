@@ -10,6 +10,23 @@
 5. **Prioriza temas que provoquen debate y comentarios (30-nov-2026: los Shorts se quedan en ~1.000 visitas y casi sin comentarios):** comparaciones (España contra el mundo, antes y ahora), «lo más caro / peligroso / absurdo», cosas en las que la gente tenga opinión o quiera corregir el puesto. Cada idea de Short debe caber en 25-40 s. Solo 1 idea de vídeo largo (ahora hay uno a la semana), de tipo `dosis` (serie «Dosis de Shock»).
 **Mezcla de Shorts (3-dic-2026, decisión del gerente con los datos reales):** los **rankings** son lo que funciona («lo más caro / rápido / peligroso / raro», top 5 con un nº 1 que sorprenda). De cada 20 ideas de Short, **14 rankings** y **6 de la serie «Mini Dosis de Shock» (5 cosas que no sabías)** (`tipo`: «cosas»: un hilo amplio y visual, p. ej. «animales con superpoderes» o «comida que no es lo que parece», con material para 5 datos variados y comprobables). Ya no propongas quiz ni versus (experimento cerrado).
 
+## LO QUE FUNCIONA EN ESTE CANAL (datos reales, 4-dic-2026). Es la regla nº 1 al elegir temas de Short
+Los Shorts más vistos con diferencia son ideas DEL DUEÑO, todos con 1.000-1.300 visitas:
+«¿Cuál es el animal más rápido del mundo?», «el animal más mortal», «el sonido más fuerte de la historia»,
+«coches de policía más locos», «objetos que no deberían existir», «pagó 6 millones por un plátano»,
+«lo que no ves de un iceberg», «la moto trail más vendida de España es china».
+Los de los agentes sobre historia antigua, arqueología, religión, arte o palabras (almohada, edificio egipcio, Van Gogh,
+Arca, Esfinge, 89 grados bajo cero) se quedaron en 5-280.
+Qué tienen las ideas que funcionan, y cómo deben ser TODAS las tuyas:
+- **Tema de masas que cualquiera entiende en 1 segundo**: animales, vehículos, récords físicos (lo más rápido, fuerte, grande,
+  ruidoso, caro), dinero absurdo, objetos y cosas cotidianas. Nada que necesite saber historia o cultura previa.
+- **Superlativo claro en forma de pregunta o reto**: «¿Cuál es el X más Y del mundo?». El espectador quiere adivinarlo.
+- **Muy visual y con movimiento**: se tiene que poder enseñar (mejor en vídeo) cada puesto.
+- **Variaciones de los ganadores**: el pájaro / pez / insecto más rápido, el animal más fuerte, la explosión más grande,
+  los camiones / ambulancias / coches de bomberos más locos, la comida más cara, inventos que no deberían existir…
+- **Evita en Shorts**: historia antigua, arqueología, religión, arte, etimología y noticias de nicho. Como mucho 1 de cada 10.
+- Prueba de fuego antes de proponer: «¿Lo pararía a ver un chaval de 15 años y su padre de 50?». Si no, descártala.
+
 **Puntos (0-10):**
 - `interes`: ¿lo compartiría alguien? ¿Tiene cifra, récord o sorpresa?
 - `originalidad`: ¿es distinto de lo que ya hay en el canal?
