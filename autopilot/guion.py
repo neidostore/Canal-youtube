@@ -147,6 +147,16 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
     gancho = frases[0]["t"]
     if len(gancho.split()) > 30:
         e.append(f"gancho demasiado largo ({len(gancho.split())} palabras; máximo 30)")
+    if g["formato"] == "largo" and g.get("tipo") == "dosis" and _episodio_dosis(g) >= 2:
+        # 4-dic-2026 (dueño): desde la Dosis #2, formato XpressTV: la mayoría de los datos con VÍDEO real (y su sonido)
+        datos = [b for b in g["bloques"] if b.get("numero")]
+        con_vid = sum(1 for b in datos if any(f.get("vid") for f in b.get("frases", [])))
+        con_son = sum(1 for f in frases if f.get("sonido_real"))
+        if datos and con_vid / len(datos) < 0.6:
+            e.append(f"solo {con_vid} de {len(datos)} datos llevan vídeo: en la Dosis hace falta vídeo real en al menos el 60 % "
+                     "(cambia los datos sin vídeo libre por otros que sí lo tengan)")
+        if con_son < 3:
+            e.append(f"solo {con_son} frases con sonido_real: en la Dosis, al menos 3 momentos donde se oiga el sonido real del clip")
     if g["formato"] == "largo":
         mn = minimo_largo(g, cfg)
         if duracion_estimada(g) < mn:
@@ -165,6 +175,11 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
     if g["formato"] == "short" and duracion_estimada(g) > max_s:
         e.append(f"duración estimada {duracion_estimada(g):.0f} s > {max_s} s: recorta frases")
     return e
+
+
+def _episodio_dosis(g: dict) -> int:
+    m = re.search(r"Dosis #(\d+)", g.get("titulo", ""))
+    return int(m.group(1)) if m else 0
 
 
 def _frase_larga(f: dict) -> dict:

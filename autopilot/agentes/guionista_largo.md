@@ -104,6 +104,15 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
 - **Variedad**: animales, cuerpo, comida, objetos cotidianos, lugares, historia… mezclados, nunca 5 del mismo tipo.
 - **Objetos cotidianos** («lo que hace el agujero de tu bolígrafo») funcionan tanto como lo exótico: el espectador lo tiene a mano.
 - No copiamos sus datos, frases, títulos exactos ni imágenes: los datos se investigan y verifican desde cero.
+- **VÍDEO antes que foto (desde la Dosis #2, decisión del dueño):** la Dosis se hace con cachitos de vídeo real con su
+  propio sonido, como XpressTV, no con fotos fijas. Objetivo: 70-80 % de los datos con vídeo; el sistema RECHAZA el guion si
+  baja del 60 % o si hay menos de 3 momentos con `sonido_real`.
+  - Trabaja al revés que con fotos: busca PRIMERO los vídeos y elige los datos que tienen vídeo libre.
+    `medios.buscar_commons_video('…')` (en inglés; NASA y organismos públicos tienen mucho) para lo concreto, y
+    `medios.buscar_pexels(r'…')` para animales, naturaleza, comida u objetos genéricos (un pulpo es un pulpo).
+  - Lo que se nombra sigue siendo lo que se ve: si el dato es de un modelo, lugar o persona concretos, el clip tiene que ser
+    de ESO; un clip genérico solo vale cuando el dato habla de la especie u objeto en general.
+  - Foto solo para lo que no tiene vídeo libre y merece la pena igual (máximo 1 de cada 3 datos).
 - **Formato XpressTV (decisión del dueño, 4-dic-2026):** sin mascota ni presentador; flujo continuo de datos con vídeo
   o foto real, sin pausas para anunciar el número (el sistema pone «#N» y la `etiqueta` en un rótulo; NO escribas «Número X»).
   Empieza cada dato directo: «¿Sabías que…?», «Mira…», «Este es…».
