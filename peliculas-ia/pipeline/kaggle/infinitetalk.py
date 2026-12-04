@@ -70,13 +70,17 @@ a = a.replace('''    half_dtypes = (torch.float16, torch.bfloat16)
     assert q.device.type == 'cuda' and q.size(-1) <= 256
 ''', 1)
 open("wan/modules/attention.py", "w").write(a)
-c = open("wan/configs/shared_config.py").read().replace("torch.bfloat16", "torch.float16")
+c = open("wan/configs/shared_config.py").read().replace("param_dtype = torch.bfloat16", "param_dtype = torch.float16")   # T5 sigue en bf16 (va en CPU y sus pesos fp8 son bf16)
 open("wan/configs/shared_config.py", "w").write(c)
 t = open("wan/modules/t5.py").read()
 t = t.replace('f"t5_{quant}.safetensors"', '"t5_fp8.safetensors"').replace('f"t5_map_{quant}.json"', '"t5_map_fp8.json"')
 open("wan/modules/t5.py", "w").write(t)
 for f in ("wan/multitalk.py", "wan/modules/multitalk_model.py", "generate_infinitetalk.py"):   # bf16 fijo en el código
     s = open(f).read().replace("torch.bfloat16", "torch.float16"); open(f, "w").write(s)
+m = open("wan/multitalk.py").read()   # el texto sale del T5 en bf16: pasarlo a fp16 al llevarlo a la GPU
+m = m.replace("context = [t.to(self.device) for t in context]", "context = [t.to(self.device, self.param_dtype) for t in context]")
+m = m.replace("context_null = [t.to(self.device) for t in context_null]", "context_null = [t.to(self.device, self.param_dtype) for t in context_null]")
+open("wan/multitalk.py", "w").write(m)
 log("parches aplicados")
 sh(f"{py} -c \"import wan, generate_infinitetalk\"")   # falla pronto si falta algo, antes de bajar 30 GB
 
