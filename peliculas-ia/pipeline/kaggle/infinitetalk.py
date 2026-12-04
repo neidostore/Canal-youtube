@@ -1,0 +1,97 @@
+# Neido Studio · Labios naturales con InfiniteTalk (MeiGen-AI, Apache-2.0) en Kaggle (GPU T4 gratis).
+# Una imagen + una voz -> vídeo en el que el personaje habla con la cara entera (estilo frutinovela).
+# Modelo Wan 2.1 I2V 14B cuantizado a int8 (con LoRA de pocos pasos ya fundida) para caber en una T4.
+# Adaptaciones para la T4 (no soporta flash-attn 2 ni bf16): atención con SDPA de PyTorch y todo en float16.
+#
+# Entradas incrustadas al lanzar: __IMAGEN_B64__ (jpg), __VOZ_B64__ (wav), __PROMPT__.
+# Salida: /kaggle/working/entrega/hablando.mp4 (+ registro.txt)
+import base64, os, subprocess, sys, time, json
+T0 = time.time()
+OUT = "/kaggle/working/entrega"; os.makedirs(OUT, exist_ok=True)
+W = "/tmp/it"; os.makedirs(W, exist_ok=True)
+REG = open(f"{OUT}/registro.txt", "a")
+
+
+def log(*a):
+    m = f"[{(time.time() - T0) / 60:5.1f} min] " + " ".join(str(x) for x in a)
+    print(m, flush=True); REG.write(m + "\n"); REG.flush()
+
+
+def sh(c):
+    log("$", c[:160])
+    r = subprocess.run(c, shell=True, capture_output=True, text=True)
+    REG.write(r.stdout[-3000:] + r.stderr[-3000:] + "\n"); REG.flush()
+    if r.returncode:
+        log("FALLO", r.returncode, r.stderr[-1500:]); raise SystemExit(1)
+    return r.stdout
+
+
+sh("nvidia-smi --query-gpu=name,memory.total --format=csv; free -g; df -h /tmp /kaggle/working")
+log(sh("free -g; df -h /tmp"))
+
+# --- código y dependencias
+sh(f"git clone -q --depth 1 https://github.com/MeiGen-AI/InfiniteTalk.git {W}/code")
+os.chdir(f"{W}/code")
+py = sys.executable
+sh(f"{py} -m pip install -q torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121")
+sh(f"{py} -m pip install -q xformers==0.0.28 --index-url https://download.pytorch.org/whl/cu121")
+reqs = [l.strip() for l in open("requirements.txt") if l.strip() and not l.startswith(("gradio", "dashscope"))]
+open("req2.txt", "w").write("\n".join(reqs))
+sh(f"{py} -m pip install -q -r req2.txt librosa soundfile misaki[en] psutil ninja 'huggingface_hub[cli]'")
+
+# --- parches para la T4
+a = open("wan/modules/attention.py").read()
+a = a.replace('''    half_dtypes = (torch.float16, torch.bfloat16)
+    assert dtype in half_dtypes
+    assert q.device.type == 'cuda' and q.size(-1) <= 256
+''', '''    half_dtypes = (torch.float16, torch.bfloat16)
+    if not (FLASH_ATTN_2_AVAILABLE or FLASH_ATTN_3_AVAILABLE):   # T4: SDPA de PyTorch
+        od = q.dtype
+        if k_lens is not None:
+            m = int(k_lens.max()); k, v = k[:, :m], v[:, :m]
+        if q_scale is not None:
+            q = q * q_scale
+        o = torch.nn.functional.scaled_dot_product_attention(
+            q.transpose(1, 2).half(), k.transpose(1, 2).half(), v.transpose(1, 2).half(), scale=softmax_scale, is_causal=causal)
+        return o.transpose(1, 2).contiguous().type(od)
+    assert dtype in half_dtypes
+    assert q.device.type == 'cuda' and q.size(-1) <= 256
+''', 1)
+open("wan/modules/attention.py", "w").write(a)
+c = open("wan/configs/shared_config.py").read().replace("torch.bfloat16", "torch.float16")
+open("wan/configs/shared_config.py", "w").write(c)
+t = open("wan/modules/t5.py").read()
+t = t.replace('f"t5_{quant}.safetensors"', '"t5_fp8.safetensors"').replace('f"t5_map_{quant}.json"', '"t5_map_fp8.json"')
+open("wan/modules/t5.py", "w").write(t)
+for f in ("wan/multitalk.py", "wan/modules/multitalk_model.py", "generate_infinitetalk.py"):   # bf16 fijo en el código
+    s = open(f).read().replace("torch.bfloat16", "torch.float16"); open(f, "w").write(s)
+log("parches aplicados")
+
+# --- pesos (sin el modelo grande sin cuantizar: no hace falta)
+os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "0"
+hf = f"{py} -m huggingface_hub.commands.huggingface_cli download"
+sh(f"huggingface-cli download Wan-AI/Wan2.1-I2V-14B-480P --local-dir weights/Wan2.1-I2V-14B-480P "
+   f"--include 'config.json' 'Wan2.1_VAE.pth' 'models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth' 'google/*' 'xlm-roberta-large/*'")
+sh("huggingface-cli download TencentGameMate/chinese-wav2vec2-base --local-dir weights/chinese-wav2vec2-base")
+sh("huggingface-cli download TencentGameMate/chinese-wav2vec2-base model.safetensors --revision refs/pr/1 --local-dir weights/chinese-wav2vec2-base")
+sh("huggingface-cli download MeiGen-AI/InfiniteTalk --local-dir weights/InfiniteTalk --include "
+   "'quant_models/infinitetalk_single_int8_lora.*' 'quant_models/t5_fp8.safetensors' 'quant_models/t5_map_fp8.json' 'quant_models/quant.json'")
+log(sh("du -sh weights/*; free -g; df -h /tmp"))
+
+# --- entradas
+os.makedirs("entrada", exist_ok=True)
+open("entrada/imagen.jpg", "wb").write(base64.b64decode("__IMAGEN_B64__"))
+open("entrada/voz.wav", "wb").write(base64.b64decode("__VOZ_B64__"))
+json.dump({"prompt": "__PROMPT__", "cond_video": "entrada/imagen.jpg", "cond_audio": {"person1": "entrada/voz.wav"}},
+          open("entrada/entrada.json", "w"))
+
+# --- generar
+q = "weights/InfiniteTalk/quant_models/infinitetalk_single_int8_lora.safetensors"
+cmd = (f"{py} generate_infinitetalk.py --ckpt_dir weights/Wan2.1-I2V-14B-480P --wav2vec_dir weights/chinese-wav2vec2-base "
+       f"--infinitetalk_dir {q} --quant int8 --quant_dir {q} --input_json entrada/entrada.json --size infinitetalk-480 "
+       f"--sample_steps 6 --sample_text_guide_scale 1.0 --sample_audio_guide_scale 2.0 --sample_shift 2 "
+       f"--mode streaming --motion_frame 9 --num_persistent_param_in_dit 0 --t5_cpu --save_file {OUT}/hablando")
+log("generando…")
+r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+REG.write(r.stdout[-8000:] + "\n" + r.stderr[-12000:] + "\n"); REG.flush()
+log("fin generación", r.returncode, "·", os.listdir(OUT))
