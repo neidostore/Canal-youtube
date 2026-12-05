@@ -18,6 +18,8 @@ canal = "shockmental"
 # el otro (71-228 visitas frente a ~1.000).
 shorts = [
   { dias = [0, 1, 2, 3, 4, 5, 6], hora = "19:00" },
+  # 5-dic-2026 (gerente): hueco EXTRA solo este domingo para el Short avance de la Dosis #1 (fin de semana = más actividad).
+  { dias = [6], hora = "13:00", hasta = "2026-12-06" },
 ]
 # 3-dic-2026 (el gerente delega el día en los agentes): con 60 días de Analytics, el canal tiene de media 1.848 vistas y
 # 554 min vistos el domingo, 993/345 el sábado, y solo 415/40 el martes y 364/131 el jueves (los peores días).
