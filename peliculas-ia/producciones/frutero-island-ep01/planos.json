@@ -2,22 +2,161 @@
  "titulo": "Frutero Island · Ep. 1: Bienvenidos a la batidora",
  "formato": "vertical",
  "personajes": {
-  "pina":  {"voz": {"nombre": "es-ES-Marta:MAI-Voice-2.1", "idioma": "es-ES", "estilo": "excited"}},
-  "fresi": {"voz": {"nombre": "es-MX-Valeria:MAI-Voice-2.1", "idioma": "es-MX", "estilo": "determined"}},
-  "paco":  {"voz": {"nombre": "es-MX-Alejo:MAI-Voice-2.1", "idioma": "es-MX", "estilo": "happy"}},
-  "limon": {"voz": {"nombre": "es-ES-Tristan:DragonHDLatestNeural", "idioma": "es-ES", "velocidad": "-3%"}},
-  "coco":  {"voz": {"nombre": "es-MX-Jorge:DragonHDV3Neural", "idioma": "es-MX"}}
+  "pina": {
+   "voz": {
+    "nombre": "es-ES-Marta:MAI-Voice-2.1",
+    "idioma": "es-ES",
+    "estilo": "excited",
+    "velocidad": "+15%"
+   }
+  },
+  "fresi": {
+   "voz": {
+    "nombre": "es-MX-Valeria:MAI-Voice-2.1",
+    "idioma": "es-MX",
+    "estilo": "determined"
+   }
+  },
+  "paco": {
+   "voz": {
+    "nombre": "es-MX-Alejo:MAI-Voice-2.1",
+    "idioma": "es-MX",
+    "estilo": "happy"
+   }
+  },
+  "limon": {
+   "voz": {
+    "nombre": "es-ES-Tristan:DragonHDLatestNeural",
+    "idioma": "es-ES",
+    "velocidad": "-3%"
+   }
+  },
+  "coco": {
+   "voz": {
+    "nombre": "es-MX-Jorge:DragonHDV3Neural",
+    "idioma": "es-MX"
+   }
+  }
  },
  "planos": [
-  {"n": 1, "personajes": ["pina"], "audio": [{"quien": "pina", "texto": "¡Bienvenidos a Frutero Island! Cinco frutas, una isla… y una batidora."}]},
-  {"n": 2, "personajes": ["pina", "fresi", "paco", "limon", "coco"], "audio": []},
-  {"n": 3, "personajes": ["fresi"], "audio": [{"quien": "fresi", "texto": "Yo vine a ganar. Y si tengo que pisar a alguien… que sea blandito."}]},
-  {"n": 4, "personajes": ["paco"], "audio": [{"quien": "paco", "texto": "Fresi y yo somos un equipo. Ella nunca me traicionaría."}]},
-  {"n": 5, "personajes": ["limon"], "audio": [{"quien": "limon", "texto": "Llevo tres temporadas. Aquí, el que se encariña… acaba en zumo."}]},
-  {"n": 6, "personajes": ["coco"], "audio": [{"quien": "coco", "texto": "Yo no hago alianzas. Yo hago abdominales."}]},
-  {"n": 7, "personajes": ["fresi", "coco"], "audio": [{"quien": "fresi", "texto": "Mañana votamos al plátano. Ya está maduro.", "estilo": "determined"}]},
-  {"n": 8, "personajes": ["paco"], "audio": [{"quien": "paco", "texto": "¿Fresi?", "estilo": "fearful"}]},
-  {"n": 9, "personajes": ["pina"], "audio": [{"quien": "pina", "texto": "La fruta que se va a la batidora esta semana es…"}]},
-  {"n": 10, "personajes": ["paco", "fresi"], "audio": [], "final": "negro"}
+  {
+   "n": 1,
+   "personajes": [
+    "pina"
+   ],
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "¡Bienvenidos a Frutero Island! Cinco frutas, una isla… ¡y una batidora!"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "personajes": [
+    "pina",
+    "fresi",
+    "paco",
+    "limon",
+    "coco"
+   ],
+   "audio": []
+  },
+  {
+   "n": 3,
+   "personajes": [
+    "fresi"
+   ],
+   "audio": [
+    {
+     "quien": "fresi",
+     "texto": "Yo vine a ganar. Y si tengo que pisar a alguien… que sea blandito."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "personajes": [
+    "paco"
+   ],
+   "audio": [
+    {
+     "quien": "paco",
+     "texto": "Fresi y yo somos un equipo. Ella nunca me traicionaría."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "personajes": [
+    "limon"
+   ],
+   "audio": [
+    {
+     "quien": "limon",
+     "texto": "Llevo tres temporadas. Aquí, el que se encariña… acaba en zumo."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "personajes": [
+    "coco"
+   ],
+   "audio": [
+    {
+     "quien": "coco",
+     "texto": "Yo no hago alianzas. Yo hago abdominales."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "personajes": [
+    "fresi",
+    "coco"
+   ],
+   "audio": [
+    {
+     "quien": "fresi",
+     "texto": "Mañana votamos al plátano. Ya está maduro.",
+     "estilo": "determined"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "personajes": [
+    "paco"
+   ],
+   "audio": [
+    {
+     "quien": "paco",
+     "texto": "¿Fresi?",
+     "estilo": "fearful"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "personajes": [
+    "pina"
+   ],
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "La fruta que se va a la batidora esta semana es…"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "personajes": [
+    "paco",
+    "fresi"
+   ],
+   "audio": [],
+   "final": "negro"
+  }
  ]
 }

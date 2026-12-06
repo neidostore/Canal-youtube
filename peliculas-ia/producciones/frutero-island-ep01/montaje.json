@@ -3,7 +3,7 @@
   {
    "plano": 1,
    "img": "imagenes/p01_pina.png",
-   "dura": 3.3,
+   "dura": 2.4,
    "encuadre": [
     0.5,
     0.45,
@@ -13,12 +13,12 @@
    "rotulo": "EPISODIO 1",
    "voz_en": 0.3,
    "voz": "audio/plano_01_1.wav",
-   "texto": "¡Bienvenidos a Frutero Island! Cinco frutas, una isla… y una batidora."
+   "texto": "¡Bienvenidos a Frutero Island! Cinco frutas, una isla… ¡y una batidora!"
   },
   {
    "plano": 1,
    "img": "imagenes/p01_pina.png",
-   "dura": 3.1,
+   "dura": 2.3,
    "encuadre": [
     0.5,
     0.33,
@@ -29,7 +29,7 @@
   {
    "plano": 1,
    "img": "imagenes/p09_pina_gala.png",
-   "dura": 3.1,
+   "dura": 2.4,
    "encuadre": [
     0.17,
     0.55,
@@ -281,7 +281,7 @@
   "sub": "¿Quién crees que se va? ↓"
  },
  "musica": {
-  "tension": 41.3,
-  "final": 48.9
+  "tension": 38.9,
+  "final": 46.5
  }
 }
