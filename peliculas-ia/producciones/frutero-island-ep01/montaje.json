@@ -1,0 +1,287 @@
+{
+ "tramos": [
+  {
+   "plano": 1,
+   "img": "imagenes/p01_pina.png",
+   "dura": 3.3,
+   "encuadre": [
+    0.5,
+    0.45,
+    1.0,
+    1.08
+   ],
+   "rotulo": "EPISODIO 1",
+   "voz_en": 0.3,
+   "voz": "audio/plano_01_1.wav",
+   "texto": "¡Bienvenidos a Frutero Island! Cinco frutas, una isla… y una batidora."
+  },
+  {
+   "plano": 1,
+   "img": "imagenes/p01_pina.png",
+   "dura": 3.1,
+   "encuadre": [
+    0.5,
+    0.33,
+    1.9,
+    2.1
+   ]
+  },
+  {
+   "plano": 1,
+   "img": "imagenes/p09_pina_gala.png",
+   "dura": 3.1,
+   "encuadre": [
+    0.17,
+    0.55,
+    2.4,
+    2.0
+   ]
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/p03_fresi.png",
+   "dura": 1.1,
+   "encuadre": [
+    0.47,
+    0.32,
+    1.3,
+    1.45
+   ],
+   "nombre": "FRESI"
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/p04_paco.png",
+   "dura": 1.1,
+   "encuadre": [
+    0.45,
+    0.33,
+    1.3,
+    1.45
+   ],
+   "nombre": "PACO"
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/p05_limon.png",
+   "dura": 1.1,
+   "encuadre": [
+    0.5,
+    0.37,
+    1.3,
+    1.45
+   ],
+   "nombre": "DON LIMÓN"
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/p06_coco.png",
+   "dura": 1.1,
+   "encuadre": [
+    0.48,
+    0.33,
+    1.3,
+    1.45
+   ],
+   "nombre": "COCO"
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/p01_pina.png",
+   "dura": 1.1,
+   "encuadre": [
+    0.5,
+    0.36,
+    1.3,
+    1.45
+   ],
+   "nombre": "LA PIÑA"
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/p02_grupo.png",
+   "dura": 1.3,
+   "encuadre": [
+    0.5,
+    0.55,
+    1.15,
+    1.0
+   ]
+  },
+  {
+   "plano": 3,
+   "img": "imagenes/p03_fresi.png",
+   "dura": 2.8,
+   "encuadre": [
+    0.48,
+    0.4,
+    1.15,
+    1.25
+   ],
+   "voz_en": 0.3,
+   "voz": "audio/plano_03_1.wav",
+   "texto": "Yo vine a ganar. Y si tengo que pisar a alguien… que sea blandito."
+  },
+  {
+   "plano": 3,
+   "img": "imagenes/p03_fresi.png",
+   "dura": 2.8,
+   "encuadre": [
+    0.47,
+    0.3,
+    2.0,
+    2.2
+   ]
+  },
+  {
+   "plano": 4,
+   "img": "imagenes/p04_paco.png",
+   "dura": 2.3,
+   "encuadre": [
+    0.5,
+    0.45,
+    1.05,
+    1.15
+   ],
+   "voz_en": 0.3,
+   "voz": "audio/plano_04_1.wav",
+   "texto": "Fresi y yo somos un equipo. Ella nunca me traicionaría."
+  },
+  {
+   "plano": 4,
+   "img": "imagenes/p04_paco.png",
+   "dura": 2.5,
+   "encuadre": [
+    0.45,
+    0.3,
+    1.9,
+    2.1
+   ]
+  },
+  {
+   "plano": 5,
+   "img": "imagenes/p05_limon.png",
+   "dura": 3.2,
+   "encuadre": [
+    0.5,
+    0.45,
+    1.05,
+    1.15
+   ],
+   "voz_en": 0.3,
+   "voz": "audio/plano_05_1.wav",
+   "texto": "Llevo tres temporadas. Aquí, el que se encariña… acaba en zumo."
+  },
+  {
+   "plano": 5,
+   "img": "imagenes/p05_limon.png",
+   "dura": 3.0,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.9,
+    2.2
+   ]
+  },
+  {
+   "plano": 6,
+   "img": "imagenes/p06_coco.png",
+   "dura": 3.1,
+   "encuadre": [
+    0.48,
+    0.4,
+    1.1,
+    1.35
+   ],
+   "voz_en": 0.3,
+   "voz": "audio/plano_06_1.wav",
+   "texto": "Yo no hago alianzas. Yo hago abdominales."
+  },
+  {
+   "plano": 7,
+   "img": "imagenes/p07_fresi_noche.png",
+   "dura": 2.6,
+   "encuadre": [
+    0.55,
+    0.45,
+    1.0,
+    1.1
+   ],
+   "rotulo": "Esa noche…",
+   "voz_en": 0.9,
+   "voz": "audio/plano_07_1.wav",
+   "texto": "Mañana votamos al plátano. Ya está maduro."
+  },
+  {
+   "plano": 7,
+   "img": "imagenes/p07_fresi_noche.png",
+   "dura": 2.7,
+   "encuadre": [
+    0.4,
+    0.38,
+    1.8,
+    2.1
+   ]
+  },
+  {
+   "plano": 8,
+   "img": "imagenes/p08_paco_noche.png",
+   "dura": 2.4,
+   "encuadre": [
+    0.45,
+    0.37,
+    1.4,
+    2.0
+   ],
+   "voz_en": 0.4,
+   "voz": "audio/plano_08_1.wav",
+   "texto": "¿Fresi?"
+  },
+  {
+   "plano": 9,
+   "img": "imagenes/p09_pina_gala.png",
+   "dura": 3.4,
+   "encuadre": [
+    0.45,
+    0.4,
+    1.1,
+    1.5
+   ],
+   "rotulo": "GALA DE ELIMINACIÓN",
+   "voz_en": 0.6,
+   "voz": "audio/plano_09_1.wav",
+   "texto": "La fruta que se va a la batidora esta semana es…"
+  },
+  {
+   "plano": 10,
+   "img": "imagenes/p08_paco_noche.png",
+   "dura": 0.9,
+   "encuadre": [
+    0.45,
+    0.37,
+    2.3,
+    2.5
+   ]
+  },
+  {
+   "plano": 10,
+   "img": "imagenes/p07_fresi_noche.png",
+   "dura": 0.9,
+   "encuadre": [
+    0.4,
+    0.38,
+    2.3,
+    2.5
+   ]
+  }
+ ],
+ "final": {
+  "dura": 3.2,
+  "titulo": "CONTINUARÁ…",
+  "sub": "¿Quién crees que se va? ↓"
+ },
+ "musica": {
+  "tension": 41.3,
+  "final": 48.9
+ }
+}
