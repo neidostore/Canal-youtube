@@ -45,3 +45,17 @@ Ni personajes (Cocardo, Naranjito, Perita, Duraznita…), ni sus tramas, ni sus 
 5. **Rótulo "EPISODIO N"** y "Mientras tanto…".
 6. **Recopilatorio largo** cada 5–8 episodios. Es el formato que más visitas da.
 7. **Español latino coloquial** para algún personaje (ya tenemos voces es-MX).
+
+## Comparación con nuestro Ep. 1 provisional (06/12/2026)
+Vídeo de referencia: el Short de 46 s con 531k visitas.
+- **Historia completa en 46 s:**
+  - planteamiento: el jefe paga a ella;
+  - salto: «8 meses después…»;
+  - parto;
+  - giro con chiste de fruta: el bebé es un plátano porque el amante es plátano;
+  - confesión y perdón.
+  Pasan cosas en cada plano.
+- **Los personajes hablan entre ellos**, a menudo dos o más en el mismo plano. Hay emociones exageradas: lloran, se enfadan, se tapan la cara.
+- **Objetos que cuentan la historia:** dinero, barriga de embarazada, incubadora con el bebé plátano, camilla. Escenarios cotidianos (oficina, salón, hospital) y gente de fondo.
+- **Las caras son más simples y redondas**, más de dibujo que de modelo «guapa». Son muy legibles en el móvil.
+- **Nuestro Ep. 1:** monólogos sueltos a cámara, personajes solos posando, nada ocurre hasta el final y no hay giro con chiste de fruta.
