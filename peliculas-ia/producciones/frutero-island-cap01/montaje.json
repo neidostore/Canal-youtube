@@ -1,0 +1,230 @@
+{
+ "tramos": [
+  {
+   "img": "imagenes/s01_paco_tablet.png",
+   "dura": 3.35,
+   "encuadre": [
+    0.45,
+    0.4,
+    1.1,
+    1.45
+   ],
+   "plano": 11,
+   "voz": "audio/plano_01_1.wav",
+   "texto": "¿Esa es… mi Fresi?",
+   "voz_en": 0.25
+  },
+  {
+   "img": "imagenes/s02_pina_muelle.png",
+   "dura": 3.57,
+   "encuadre": [
+    0.5,
+    0.5,
+    1.0,
+    1.08
+   ],
+   "rotulo": "CAPÍTULO 1",
+   "plano": 21,
+   "voz": "audio/plano_02_1.wav",
+   "texto": "Tres parejas, dos villas… y muchas tentaciones. ¡Bienvenidos a Frutero Island!",
+   "voz_en": 0.25
+  },
+  {
+   "plano": 21,
+   "img": "imagenes/s02_pina_muelle.png",
+   "dura": 3.57,
+   "encuadre": [
+    0.5,
+    0.3,
+    1.8,
+    2.0
+   ]
+  },
+  {
+   "plano": 30,
+   "img": "imagenes/s03_pareja_muelle.png",
+   "dura": 1.3,
+   "encuadre": [
+    0.5,
+    0.5,
+    1.05,
+    1.15
+   ]
+  },
+  {
+   "img": "imagenes/s03b_fresi_muelle.png",
+   "dura": 3.96,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.3,
+    1.5
+   ],
+   "plano": 31,
+   "voz": "audio/plano_03_1.wav",
+   "texto": "Tranquilo, Paquito. Solo tengo ojos para ti.",
+   "voz_en": 0.15
+  },
+  {
+   "img": "imagenes/s03c_paco_muelle.png",
+   "dura": 3.0,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.3,
+    1.5
+   ],
+   "plano": 32,
+   "voz": "audio/plano_03_2.wav",
+   "texto": "Y yo para ti, mi fresita.",
+   "voz_en": 0.15
+  },
+  {
+   "plano": 40,
+   "img": "imagenes/s04a_mango_llega.png",
+   "dura": 1.8,
+   "encuadre": [
+    0.5,
+    0.45,
+    1.0,
+    1.2
+   ]
+  },
+  {
+   "img": "imagenes/s04b_fresi_roja.png",
+   "dura": 2.99,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.2,
+    1.4
+   ],
+   "plano": 41,
+   "voz": "audio/plano_04_1.wav",
+   "texto": "¿Y este mango… de dónde ha salido?",
+   "voz_en": 0.1
+  },
+  {
+   "img": "imagenes/p10_sandi.png",
+   "dura": 2.12,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.4,
+    1.6
+   ],
+   "plano": 42,
+   "voz": "audio/plano_04_2.wav",
+   "texto": "¡Fresi, que te pones roja!",
+   "voz_en": 0.1
+  },
+  {
+   "img": "imagenes/s04b_fresi_roja.png",
+   "dura": 2.77,
+   "encuadre": [
+    0.5,
+    0.28,
+    1.9,
+    2.2
+   ],
+   "plano": 43,
+   "voz": "audio/plano_04_3.wav",
+   "texto": "¡Yo siempre soy roja!",
+   "voz_en": 0.1
+  },
+  {
+   "img": "imagenes/s05_coco_limon.png",
+   "dura": 2.57,
+   "encuadre": [
+    0.32,
+    0.4,
+    1.6,
+    1.75
+   ],
+   "plano": 51,
+   "voz": "audio/plano_05_1.wav",
+   "texto": "Tranqui, Paco. Tu fresa es de fiar.",
+   "voz_en": 0.1
+  },
+  {
+   "img": "imagenes/s05_coco_limon.png",
+   "dura": 3.76,
+   "encuadre": [
+    0.68,
+    0.4,
+    1.6,
+    1.8
+   ],
+   "plano": 52,
+   "voz": "audio/plano_05_2.wav",
+   "texto": "Eso decía yo… y mírame: amargado.",
+   "voz_en": 0.1
+  },
+  {
+   "img": "imagenes/s06_mango_fresi.png",
+   "dura": 4.28,
+   "encuadre": [
+    0.45,
+    0.5,
+    1.0,
+    1.25
+   ],
+   "rotulo": "Esa noche…",
+   "plano": 61,
+   "voz": "audio/plano_06_1.wav",
+   "texto": "Tú y yo… haríamos un batido perfecto.",
+   "voz_en": 0.7
+  },
+  {
+   "img": "imagenes/s06b_fresi_shh.png",
+   "dura": 2.32,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.3,
+    1.6
+   ],
+   "plano": 62,
+   "voz": "audio/plano_06_2.wav",
+   "texto": "Shh… que Paco no se entere.",
+   "voz_en": 0.15
+  },
+  {
+   "img": "imagenes/s07a_pina_fogata.png",
+   "dura": 2.93,
+   "encuadre": [
+    0.5,
+    0.4,
+    1.1,
+    1.4
+   ],
+   "plano": 71,
+   "voz": "audio/plano_07_1.wav",
+   "texto": "Paco… tengo un vídeo para ti.",
+   "voz_en": 0.15
+  },
+  {
+   "img": "imagenes/s07b_paco_manchas.png",
+   "dura": 3.19,
+   "encuadre": [
+    0.5,
+    0.35,
+    1.1,
+    1.8
+   ],
+   "plano": 72,
+   "voz": "audio/plano_07_2.wav",
+   "texto": "¿Fresi?…",
+   "voz_en": 0.3
+  }
+ ],
+ "final": {
+  "dura": 3.4,
+  "titulo": "CONTINUARÁ…",
+  "sub": "¿Fresi ha sido infiel? ↓"
+ },
+ "musica": {
+  "tension": 34.76,
+  "final": 47.48
+ }
+}
