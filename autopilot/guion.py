@@ -157,6 +157,10 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
                      "(cambia los datos sin vídeo libre por otros que sí lo tengan)")
         if con_son < 3:
             e.append(f"solo {con_son} frases con sonido_real: en la Dosis, al menos 3 momentos donde se oiga el sonido real del clip")
+        # 7-dic-2026 (dueño): la Dosis es VARIADA, sin tema único, y con el título fijo de la serie
+        n_ser = (cfg.get("calendario", {}).get("serie_dosis") or {}).get("datos", 25) if isinstance(cfg, dict) else 25
+        if not g.get("titulo", "").startswith(f"{n_ser} cosas que no sabías hace 5 minutos"):
+            e.append(f"título de la Dosis fuera de plantilla: debe empezar por «{n_ser} cosas que no sabías hace 5 minutos ⚡ Dosis #N»")
     if g["formato"] == "largo":
         mn = minimo_largo(g, cfg)
         if duracion_estimada(g) < mn:
@@ -178,7 +182,7 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
 
 
 def _episodio_dosis(g: dict) -> int:
-    m = re.search(r"Dosis #(\d+)", g.get("titulo", ""))
+    m = re.search(r"Dosis (?:de Shock )?#(\d+)", g.get("titulo", ""))   # 7-dic: el guionista escribió «Dosis de Shock #2»
     return int(m.group(1)) if m else 0
 
 

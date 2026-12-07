@@ -47,6 +47,7 @@ Es la serie fija del canal (aprobada por el dueño el 2-dic-2026): episodios num
 - **Contenido:** exactamente `datos.serie.datos` datos (25), **variados** (animales, plantas, objetos e inventos raros, lugares,
   cuerpo humano, historia, comida…) y **muy visuales**: cada dato se entiende viendo su foto. `idea.tema` es solo una orientación:
   puede ser el hilo de 3-4 datos, no de todos. Ve de menos a más y guarda el mejor para el final (el bucle del gancho).
+  **SIN TEMA ÚNICO (7-dic-2026, dueño):** la Dosis entretiene porque cada dato es de un mundo distinto, como XpressTV. Nada de Dosis «temáticas» (todo velocidad, todo animales…): ningún hilo común en más de 3-4 datos, y nunca 2 datos seguidos de la misma `etiqueta`. El título NO menciona un tema: usa la plantilla fija.
 - **Ritmo:** RÁPIDO, 11-14 s por dato (2-3 frases: qué es + el detalle que sorprende), unos **5-6 minutos** en total. Esta serie
   es la excepción a los 8-10 minutos: el sistema le pide como mínimo 4,5 min. Un bloque por dato (`numero` 1-25,
   `etiqueta` = categoría corta). Sin introducciones largas: del gancho, directo al nº 1.
