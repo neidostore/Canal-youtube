@@ -1,0 +1,31 @@
+{
+ "titulo": "Frutero Island · Cap. 1: Solo tengo ojos para ti",
+ "formato": "vertical",
+ "personajes": {
+  "pina":  {"voz": {"nombre": "es-ES-Marta:MAI-Voice-2.1", "idioma": "es-ES", "estilo": "excited", "velocidad": "+15%"}},
+  "fresi": {"voz": {"nombre": "es-MX-Valeria:MAI-Voice-2.1", "idioma": "es-MX", "estilo": "happy"}},
+  "paco":  {"voz": {"nombre": "es-MX-Alejo:MAI-Voice-2.1", "idioma": "es-MX", "estilo": "happy"}},
+  "limon": {"voz": {"nombre": "es-ES-Tristan:DragonHDLatestNeural", "idioma": "es-ES", "velocidad": "-3%"}},
+  "coco":  {"voz": {"nombre": "es-MX-Jorge:DragonHDV3Neural", "idioma": "es-MX"}},
+  "sandi": {"voz": {"nombre": "es-MX-Dalia:DragonHDV3Neural", "idioma": "es-MX", "velocidad": "+8%"}},
+  "mango": {"voz": {"nombre": "es-MX-Grant:MAI-Voice-2.1", "idioma": "es-MX", "velocidad": "-5%"}},
+  "lima":  {"voz": {"nombre": "es-ES-Ximena:DragonHDLatestNeural", "idioma": "es-ES", "velocidad": "-5%"}},
+  "papaya":{"voz": {"nombre": "es-MX-Harper:MAI-Voice-2.1", "idioma": "es-MX"}}
+ },
+ "planos": [
+  {"n": 1, "audio": [{"quien": "paco", "texto": "¿Esa es… mi Fresi?", "estilo": "fearful"}]},
+  {"n": 2, "audio": [{"quien": "pina", "texto": "Tres parejas, dos villas… y muchas tentaciones. ¡Bienvenidos a Frutero Island!"}]},
+  {"n": 3, "audio": [{"quien": "fresi", "texto": "Tranquilo, Paquito. Solo tengo ojos para ti."},
+                     {"quien": "paco", "texto": "Y yo para ti, mi fresita."}]},
+  {"n": 4, "audio": [{"quien": "fresi", "texto": "¿Y este mango… de dónde ha salido?", "estilo": "excited"},
+                     {"quien": "sandi", "texto": "¡Fresi, que te pones roja!"},
+                     {"quien": "fresi", "texto": "¡Yo siempre soy roja!", "estilo": "embarrassed"}]},
+  {"n": 5, "audio": [{"quien": "coco", "texto": "Tranqui, Paco. Tu fresa es de fiar."},
+                     {"quien": "limon", "texto": "Eso decía yo… y mírame: amargado."}]},
+  {"n": 6, "audio": [{"quien": "mango", "texto": "Tú y yo… haríamos un batido perfecto."},
+                     {"quien": "fresi", "texto": "Shh… que Paco no se entere.", "estilo": "whispering"}]},
+  {"n": 7, "audio": [{"quien": "pina", "texto": "Paco… tengo un vídeo para ti.", "estilo": "caringempathy"},
+                     {"quien": "paco", "texto": "¿Fresi?…", "estilo": "sad"}]},
+  {"n": 8, "audio": [], "final": "negro"}
+ ]
+}
