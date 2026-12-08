@@ -9,7 +9,7 @@ Lee <prod>/montaje.json:
    "final": {"titulo": "CONTINUARÁ…", "sub": "¿Quién crees que se va?"}}
 Si existe <prod>/clips/plano_NN.mp4 (vídeo con labios), sustituye a la imagen de ese plano:
 cada tramo del plano usa el trozo del vídeo que le corresponde (mismo encuadre, sin movimiento).
-Música original: pipeline/musica/comedia_frutas.py (sin derechos de terceros), renderizada con fluidsynth.
+Música original: pipeline/musica/reality_tropical.py (sin derechos de terceros), renderizada con fluidsynth.
 Uso: python3 montar_vertical.py <carpeta_produccion>   →  <prod>/salida/episodio.mp4
 """
 import json, subprocess, sys, shutil, tempfile
@@ -84,21 +84,28 @@ def main(prod):
     a = subtitulos.ass(frases, W, H)
     a = a.replace("[Events]", "Style: Nombre,Inter Display,150,&H0000E5FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,9,4,2,60,60,330,1\n"
                   "Style: Fin,Inter Display,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,7,3,5,60,60,0,1\n"
-                  "Style: FinSub,Inter Display,64,&H0000E5FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,5,2,5,60,60,0,1\n\n[Events]")
+                  "Style: FinSub,Inter Display,64,&H0000E5FF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,5,2,5,60,60,0,1\n"
+                  "Style: Logo,Inter Display,170,&H0000D7FF,&H00FFFFFF,&H00005AFF,&H80000000,-1,0,0,0,100,100,4,0,1,12,8,5,40,40,0,1\n"
+                  "Style: Caja,Inter Display,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&HC0101010,-1,0,0,0,100,100,1,0,3,14,0,5,40,40,0,1\n"
+                  "Style: Nota,DejaVu Serif,70,&H00202020,&H00FFFFFF,&H00C8F0FA,&H00000000,-1,-1,0,0,100,100,0,0,3,26,0,5,60,60,0,1\n\n[Events]")
     extra = []
     for t in tramos:
         if t.get("nombre"):
             extra.append(f"Dialogue: 2,{subtitulos.ts(t['t0'])},{subtitulos.ts(t['t0'] + t['dura'])},Nombre,,0,0,0,,{{\\fad(80,0)}}{t['nombre']}")
+        # gráficos libres: {"estilo": "Logo|Caja|Nota|...", "texto": "...", "pos": [x, y], "desde": s, "hasta": s, "fx": "..."}
+        for g in t.get("graficos", []):
+            a0 = t["t0"] + g.get("desde", 0.1); a1 = t["t0"] + min(g.get("hasta", t["dura"]), t["dura"])
+            x, y = g.get("pos", [540, 960])
+            extra.append(f"Dialogue: 3,{subtitulos.ts(a0)},{subtitulos.ts(a1)},{g.get('estilo', 'Caja')},,0,0,0,,"
+                         f"{{\\pos({x},{y}){g.get('fx', '\\fad(150,100)')}}}{g['texto']}")
     f0 = total - M["final"]["dura"]
     extra.append(f"Dialogue: 2,{subtitulos.ts(f0 + 0.2)},{subtitulos.ts(total)},Fin,,0,0,0,,{{\\fad(300,0)\\pos(540,880)}}{M['final']['titulo']}")
     extra.append(f"Dialogue: 2,{subtitulos.ts(f0 + 1.0)},{subtitulos.ts(total)},FinSub,,0,0,0,,{{\\fad(300,0)\\pos(540,1060)}}{M['final']['sub']}")
     (tmp / "subs.ass").write_text(a + "\n".join(extra) + "\n")
-    # música (MIDI original → wav); el compositor sube la tensión en "n=7" y cierra con trombón en "n=9"
+    # música original de reality tropical: normal → tensión → golpe final
     marcas = M["musica"]   # {"tension": s, "final": s}
-    falso = {"planos": [{"n": 1, "duracion": marcas["tension"]}, {"n": 7, "duracion": marcas["final"] - marcas["tension"]},
-                        {"n": 9, "duracion": total - marcas["final"]}]}
-    (tmp / "pm.json").write_text(json.dumps(falso))
-    subprocess.run([sys.executable, str(AQUI.parent / "musica" / "comedia_frutas.py"), str(tmp / "m.mid"), str(tmp / "pm.json")], check=True)
+    subprocess.run([sys.executable, str(AQUI.parent / "musica" / "reality_tropical.py"), str(tmp / "m.mid"),
+                    str(total), str(marcas["tension"]), str(marcas["final"])], check=True)
     subprocess.run(["fluidsynth", "-ni", "-g", "0.8", "-F", str(tmp / "m.wav"), "-r", "48000", SF2, str(tmp / "m.mid")],
                    check=True, capture_output=True)
     # mezcla: voces en su sitio + música bajita (más baja mientras hablan)

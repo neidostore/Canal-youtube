@@ -1,0 +1,598 @@
+{
+ "tramos": [
+  {
+   "plano": 1,
+   "img": "imagenes/t01_hamaca.png",
+   "encuadre": [
+    0.5,
+    0.45,
+    1.0,
+    1.15
+   ],
+   "dura": 2.6,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "ESTA TEMPORADA…",
+     "pos": [
+      540,
+      300
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 2,
+   "img": "imagenes/t02_paco_grito.png",
+   "encuadre": [
+    0.5,
+    0.45,
+    1.3,
+    1.05
+   ],
+   "voz": "audio/plano_02_1.wav",
+   "voz_en": 0.15,
+   "texto": "¡¿Fresi?!",
+   "dura": 2.47
+  },
+  {
+   "plano": 3,
+   "img": "imagenes/t03_pina_muelle.png",
+   "encuadre": [
+    0.5,
+    0.6,
+    1.0,
+    1.08
+   ],
+   "dura": 0.3
+  },
+  {
+   "plano": 3,
+   "img": "imagenes/t03_pina_muelle.png",
+   "encuadre": [
+    0.5,
+    0.6,
+    1.08,
+    1.15
+   ],
+   "voz": "audio/plano_03_1.wav",
+   "voz_en": 0.15,
+   "texto": "¡Frutero Island!",
+   "dura": 2.99,
+   "graficos": [
+    {
+     "estilo": "Logo",
+     "texto": "FRUTERO\\NISLAND",
+     "pos": [
+      540,
+      520
+     ],
+     "desde": 0,
+     "fx": "\\fad(100,200)\\t(0,250,\\fscx115\\fscy115)\\t(250,450,\\fscx100\\fscy100)"
+    }
+   ]
+  },
+  {
+   "plano": 4,
+   "img": "imagenes/t04_pina_dedos.png",
+   "encuadre": [
+    0.5,
+    0.35,
+    1.05,
+    1.2
+   ],
+   "voz": "audio/plano_04_1.wav",
+   "voz_en": 0.15,
+   "texto": "¡Hola, frutitas! Soy la Piña, vuestra presentadora.",
+   "dura": 3.36,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "LA PIÑA · presentadora",
+     "pos": [
+      540,
+      1450
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 4,
+   "img": "imagenes/p01_pina.png",
+   "encuadre": [
+    0.5,
+    0.3,
+    1.2,
+    1.35
+   ],
+   "voz": "audio/plano_04_2.wav",
+   "voz_en": 0.15,
+   "texto": "Dura por fuera, dulce por dentro… y sí, pincho.",
+   "dura": 4.83
+  },
+  {
+   "plano": 5,
+   "img": "imagenes/p09_pina_gala.png",
+   "encuadre": [
+    0.5,
+    0.35,
+    1.1,
+    1.25
+   ],
+   "voz": "audio/plano_05_1.wav",
+   "voz_en": 0.15,
+   "texto": "Tres parejas. Veintiún días. Dos tentadores muy jugosos.",
+   "dura": 5.9,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "3 PAREJAS · 21 DÍAS · 2 TENTADORES",
+     "pos": [
+      540,
+      1450
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 5,
+   "img": "imagenes/p09_pina_gala.png",
+   "encuadre": [
+    0.5,
+    0.25,
+    1.4,
+    1.55
+   ],
+   "voz": "audio/plano_05_2.wav",
+   "voz_en": 0.15,
+   "texto": "¿Resistís? Os lleváis la Cesta de Oro.",
+   "dura": 3.46,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "CESTA DE ORO",
+     "pos": [
+      540,
+      1450
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 5,
+   "img": "imagenes/s02_pina_muelle.png",
+   "encuadre": [
+    0.5,
+    0.3,
+    1.25,
+    1.1
+   ],
+   "voz": "audio/plano_05_3.wav",
+   "voz_en": 0.15,
+   "texto": "¿Caéis? Salís de aquí… hechos zumo.",
+   "dura": 3.67
+  },
+  {
+   "plano": 6,
+   "img": "imagenes/t05_paco_fresi.png",
+   "encuadre": [
+    0.38,
+    0.4,
+    1.25,
+    1.35
+   ],
+   "voz": "audio/plano_06_1.wav",
+   "voz_en": 0.15,
+   "texto": "Soy Paco. Fresi es mi media naranja… bueno, mi media fresa.",
+   "dura": 6.11,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "PAREJA 1 · PACO Y FRESI",
+     "pos": [
+      540,
+      300
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 6,
+   "img": "imagenes/t05_paco_fresi.png",
+   "encuadre": [
+    0.65,
+    0.4,
+    1.35,
+    1.45
+   ],
+   "voz": "audio/plano_06_2.wav",
+   "voz_en": 0.15,
+   "texto": "Fresi. Cuatro millones de seguidores… y Paco.",
+   "dura": 4.72
+  },
+  {
+   "plano": 7,
+   "img": "imagenes/t06_coco_sandi.png",
+   "encuadre": [
+    0.35,
+    0.45,
+    1.25,
+    1.35
+   ],
+   "voz": "audio/plano_07_1.wav",
+   "voz_en": 0.15,
+   "texto": "Soy Coco. Duro por fuera… y por dentro también.",
+   "dura": 3.5,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "PAREJA 2 · COCO Y SANDI",
+     "pos": [
+      540,
+      300
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 7,
+   "img": "imagenes/t06_coco_sandi.png",
+   "encuadre": [
+    0.7,
+    0.45,
+    1.35,
+    1.45
+   ],
+   "voz": "audio/plano_07_2.wav",
+   "voz_en": 0.15,
+   "texto": "Y si alguna me lo toca… ¡le escupo las pepitas!",
+   "dura": 3.36
+  },
+  {
+   "plano": 8,
+   "img": "imagenes/t07_limon_lima.png",
+   "encuadre": [
+    0.5,
+    0.45,
+    1.0,
+    1.08
+   ],
+   "voz": "audio/plano_08_1.wav",
+   "voz_en": 0.15,
+   "texto": "¡Y los hermanos Limón!",
+   "dura": 2.12,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "PAREJA 3 · DON LIMÓN Y DOÑA LIMA",
+     "pos": [
+      540,
+      300
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 8,
+   "img": "imagenes/t07_limon_lima.png",
+   "encuadre": [
+    0.33,
+    0.4,
+    1.3,
+    1.4
+   ],
+   "voz": "audio/plano_08_2.wav",
+   "voz_en": 0.15,
+   "texto": "Que es mi mujer. Cuarenta años amargándome.",
+   "dura": 3.63
+  },
+  {
+   "plano": 8,
+   "img": "imagenes/t07_limon_lima.png",
+   "encuadre": [
+    0.7,
+    0.4,
+    1.35,
+    1.45
+   ],
+   "voz": "audio/plano_08_3.wav",
+   "voz_en": 0.15,
+   "texto": "Y los que te quedan, cariño.",
+   "dura": 2.12
+  },
+  {
+   "plano": 9,
+   "img": "imagenes/t08_mango_papaya.png",
+   "encuadre": [
+    0.4,
+    0.4,
+    1.2,
+    1.3
+   ],
+   "voz": "audio/plano_09_1.wav",
+   "voz_en": 0.15,
+   "texto": "Mango. Aquí todas maduran… conmigo.",
+   "dura": 5.12,
+   "graficos": [
+    {
+     "estilo": "Logo",
+     "texto": "{\\fs120}LOS TENTADORES",
+     "pos": [
+      540,
+      330
+     ],
+     "desde": 0.1
+    }
+   ]
+  },
+  {
+   "plano": 9,
+   "img": "imagenes/t08_mango_papaya.png",
+   "encuadre": [
+    0.62,
+    0.4,
+    1.3,
+    1.4
+   ],
+   "voz": "audio/plano_09_2.wav",
+   "voz_en": 0.15,
+   "texto": "Papaya. Lo de fruta prohibida… lo dicen por mí.",
+   "dura": 5.11
+  },
+  {
+   "plano": 10,
+   "img": "imagenes/s04a_mango_llega.png",
+   "encuadre": [
+    0.5,
+    0.35,
+    1.1,
+    1.25
+   ],
+   "dura": 1.4
+  },
+  {
+   "plano": 10,
+   "img": "imagenes/t09_fresi_calor.png",
+   "encuadre": [
+    0.5,
+    0.35,
+    1.1,
+    1.25
+   ],
+   "voz": "audio/plano_10_1.wav",
+   "voz_en": 0.15,
+   "texto": "Ay… qué calor hace aquí, ¿no?",
+   "dura": 3.32,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "TERMÓMETRO DE MADUREZ\\N{\\c&H00FF00&}VERDE",
+     "pos": [
+      540,
+      1450
+     ],
+     "desde": 0.1,
+     "hasta": 1.4
+    },
+    {
+     "estilo": "Caja",
+     "texto": "TERMÓMETRO DE MADUREZ\\N{\\c&H00C8FF&}EN SU PUNTO",
+     "pos": [
+      540,
+      1450
+     ],
+     "desde": 1.4,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 11,
+   "img": "imagenes/t10_paco_fresi.png",
+   "encuadre": [
+    0.4,
+    0.4,
+    1.15,
+    1.25
+   ],
+   "voz": "audio/plano_11_1.wav",
+   "voz_en": 0.15,
+   "texto": "Mi amor, te estás poniendo rojísima.",
+   "dura": 3.66
+  },
+  {
+   "plano": 11,
+   "img": "imagenes/t10_paco_fresi.png",
+   "encuadre": [
+    0.62,
+    0.4,
+    1.3,
+    1.4
+   ],
+   "voz": "audio/plano_11_2.wav",
+   "voz_en": 0.15,
+   "texto": "¡Es el sol, Paquito!",
+   "dura": 2.86
+  },
+  {
+   "plano": 12,
+   "img": "imagenes/t11_papaya_coco.png",
+   "encuadre": [
+    0.6,
+    0.4,
+    1.15,
+    1.3
+   ],
+   "voz": "audio/plano_12_1.wav",
+   "voz_en": 0.15,
+   "texto": "Uy… qué coco tan durito.",
+   "dura": 2.93
+  },
+  {
+   "plano": 12,
+   "img": "imagenes/t11_papaya_coco.png",
+   "encuadre": [
+    0.4,
+    0.4,
+    1.3,
+    1.4
+   ],
+   "voz": "audio/plano_12_2.wav",
+   "voz_en": 0.15,
+   "texto": "Gracias. Es de pesas.",
+   "dura": 2.17
+  },
+  {
+   "plano": 13,
+   "img": "imagenes/t12_sandi.png",
+   "encuadre": [
+    0.5,
+    0.35,
+    1.0,
+    1.3
+   ],
+   "voz": "audio/plano_13_1.wav",
+   "voz_en": 0.15,
+   "texto": "¡Las manos fuera de mi coco!",
+   "dura": 2.47
+  },
+  {
+   "plano": 14,
+   "img": "imagenes/t13_paco_confesion.png",
+   "encuadre": [
+    0.5,
+    0.4,
+    1.05,
+    1.15
+   ],
+   "voz": "audio/plano_14_1.wav",
+   "voz_en": 0.15,
+   "texto": "¿Mango? Bah. Fresi me quiere…",
+   "dura": 4.21,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "CONFESIONARIO",
+     "pos": [
+      540,
+      300
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 14,
+   "img": "imagenes/s07b_paco_manchas.png",
+   "encuadre": [
+    0.5,
+    0.4,
+    1.2,
+    1.4
+   ],
+   "voz": "audio/plano_14_2.wav",
+   "voz_en": 0.15,
+   "texto": "…Creo.",
+   "dura": 1.59
+  },
+  {
+   "plano": 15,
+   "img": "imagenes/t14_fresi_nota.png",
+   "encuadre": [
+    0.5,
+    0.45,
+    1.0,
+    1.1
+   ],
+   "dura": 1.6,
+   "graficos": [
+    {
+     "estilo": "Nota",
+     "texto": "Hamaca. Medianoche.\\N— M",
+     "pos": [
+      540,
+      1350
+     ],
+     "desde": 0.2,
+     "fx": "\\fad(200,0)\\frz3"
+    }
+   ]
+  },
+  {
+   "plano": 15,
+   "img": "imagenes/t14_fresi_nota.png",
+   "encuadre": [
+    0.5,
+    0.45,
+    1.1,
+    1.2
+   ],
+   "voz": "audio/plano_15_1.wav",
+   "voz_en": 0.15,
+   "texto": "¿Irá Fresi a la hamaca? ¡Os leo en comentarios!",
+   "dura": 3.43,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "¿VA O NO VA? COMENTA ↓",
+     "pos": [
+      540,
+      300
+     ],
+     "desde": 0.1,
+     "hasta": 99
+    }
+   ]
+  },
+  {
+   "plano": 16,
+   "img": "imagenes/t15_pina_fogata.png",
+   "encuadre": [
+    0.5,
+    0.4,
+    1.05,
+    1.2
+   ],
+   "voz": "audio/plano_16_1.wav",
+   "voz_en": 0.15,
+   "texto": "En Frutero Island… ¡lo que madura, se cae!",
+   "dura": 6.2,
+   "graficos": [
+    {
+     "estilo": "Caja",
+     "texto": "PRÓXIMO CAPÍTULO:\\NEL PRIMER EXPRIMIDOR",
+     "pos": [
+      540,
+      1450
+     ],
+     "desde": 1.0,
+     "hasta": 99
+    }
+   ]
+  }
+ ],
+ "final": {
+  "dura": 3.0,
+  "titulo": "CONTINUARÁ…",
+  "sub": "Capítulo 2: El primer Exprimidor"
+ },
+ "musica": {
+  "tension": 81.71,
+  "final": 101.21
+ }
+}
