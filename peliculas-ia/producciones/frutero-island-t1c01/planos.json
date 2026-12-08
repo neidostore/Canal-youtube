@@ -1,0 +1,254 @@
+{
+ "titulo": "Frutero Island T1 · Cap. 1: Llegan las frutas",
+ "formato": "vertical",
+ "personajes": {
+  "pina": {
+   "voz": {
+    "nombre": "es-ES-Marta:MAI-Voice-2.1",
+    "idioma": "es-ES",
+    "estilo": "excited",
+    "velocidad": "+15%"
+   }
+  },
+  "fresi": {
+   "voz": {
+    "nombre": "es-MX-Valeria:MAI-Voice-2.1",
+    "idioma": "es-MX",
+    "estilo": "happy"
+   }
+  },
+  "paco": {
+   "voz": {
+    "nombre": "es-MX-Alejo:MAI-Voice-2.1",
+    "idioma": "es-MX",
+    "estilo": "happy"
+   }
+  },
+  "limon": {
+   "voz": {
+    "nombre": "es-ES-Tristan:DragonHDLatestNeural",
+    "idioma": "es-ES",
+    "velocidad": "-3%"
+   }
+  },
+  "coco": {
+   "voz": {
+    "nombre": "es-MX-Jorge:DragonHDV3Neural",
+    "idioma": "es-MX"
+   }
+  },
+  "sandi": {
+   "voz": {
+    "nombre": "es-MX-Dalia:DragonHDV3Neural",
+    "idioma": "es-MX",
+    "velocidad": "+8%"
+   }
+  },
+  "mango": {
+   "voz": {
+    "nombre": "es-MX-Grant:MAI-Voice-2.1",
+    "idioma": "es-MX",
+    "velocidad": "-5%"
+   }
+  },
+  "lima": {
+   "voz": {
+    "nombre": "es-ES-Ximena:DragonHDLatestNeural",
+    "idioma": "es-ES",
+    "velocidad": "-5%"
+   }
+  },
+  "papaya": {
+   "voz": {
+    "nombre": "es-MX-Harper:MAI-Voice-2.1",
+    "idioma": "es-MX"
+   }
+  }
+ },
+ "planos": [
+  {
+   "n": 2,
+   "audio": [
+    {
+     "quien": "paco",
+     "texto": "¡¿Fresi?!",
+     "estilo": "fearful"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "¡Frutero Island!"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "¡Hola, frutitas! Soy la Piña, vuestra presentadora."
+    },
+    {
+     "quien": "pina",
+     "texto": "Dura por fuera, dulce por dentro… y sí, pincho."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "Tres parejas. Veintiún días. Dos tentadores muy jugosos."
+    },
+    {
+     "quien": "pina",
+     "texto": "¿Resistís? Os lleváis la Cesta de Oro."
+    },
+    {
+     "quien": "pina",
+     "texto": "¿Caéis? Salís de aquí… hechos zumo."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "audio": [
+    {
+     "quien": "paco",
+     "texto": "Soy Paco. Fresi es mi media naranja… bueno, mi media fresa."
+    },
+    {
+     "quien": "fresi",
+     "texto": "Fresi. Cuatro millones de seguidores… y Paco."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "audio": [
+    {
+     "quien": "coco",
+     "texto": "Soy Coco. Duro por fuera… y por dentro también."
+    },
+    {
+     "quien": "sandi",
+     "texto": "Y si alguna me lo toca… ¡le escupo las pepitas!"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "¡Y los hermanos Limón!"
+    },
+    {
+     "quien": "limon",
+     "texto": "Que es mi mujer. Cuarenta años amargándome."
+    },
+    {
+     "quien": "lima",
+     "texto": "Y los que te quedan, cariño."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "audio": [
+    {
+     "quien": "mango",
+     "texto": "Mango. Aquí todas maduran… conmigo."
+    },
+    {
+     "quien": "papaya",
+     "texto": "Papaya. Lo de fruta prohibida… lo dicen por mí."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "audio": [
+    {
+     "quien": "fresi",
+     "texto": "Ay… qué calor hace aquí, ¿no?",
+     "estilo": "embarrassed"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "audio": [
+    {
+     "quien": "paco",
+     "texto": "Mi amor, te estás poniendo rojísima."
+    },
+    {
+     "quien": "fresi",
+     "texto": "¡Es el sol, Paquito!",
+     "estilo": "embarrassed"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "audio": [
+    {
+     "quien": "papaya",
+     "texto": "Uy… qué coco tan durito."
+    },
+    {
+     "quien": "coco",
+     "texto": "Gracias. Es de pesas."
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "audio": [
+    {
+     "quien": "sandi",
+     "texto": "¡Las manos fuera de mi coco!"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "audio": [
+    {
+     "quien": "paco",
+     "texto": "¿Mango? Bah. Fresi me quiere…"
+    },
+    {
+     "quien": "paco",
+     "texto": "…Creo.",
+     "estilo": "fearful"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "¿Irá Fresi a la hamaca? ¡Os leo en comentarios!",
+     "estilo": "curious"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "audio": [
+    {
+     "quien": "pina",
+     "texto": "En Frutero Island… ¡lo que madura, se cae!"
+    }
+   ]
+  }
+ ]
+}
