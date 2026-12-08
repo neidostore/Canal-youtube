@@ -93,7 +93,7 @@
      "texto": "LA PIÑA · presentadora",
      "pos": [
       540,
-      1450
+      330
      ],
      "desde": 0.1,
      "hasta": 99
@@ -130,10 +130,10 @@
    "graficos": [
     {
      "estilo": "Caja",
-     "texto": "3 PAREJAS · 21 DÍAS · 2 TENTADORES",
+     "texto": "3 PAREJAS · 21 DÍAS\\N2 TENTADORES",
      "pos": [
       540,
-      1450
+      330
      ],
      "desde": 0.1,
      "hasta": 99
@@ -159,7 +159,7 @@
      "texto": "CESTA DE ORO",
      "pos": [
       540,
-      1450
+      330
      ],
      "desde": 0.1,
      "hasta": 99
@@ -276,7 +276,7 @@
    "graficos": [
     {
      "estilo": "Caja",
-     "texto": "PAREJA 3 · DON LIMÓN Y DOÑA LIMA",
+     "texto": "PAREJA 3\\NDON LIMÓN Y DOÑA LIMA",
      "pos": [
       540,
       300
@@ -383,7 +383,7 @@
      "texto": "TERMÓMETRO DE MADUREZ\\N{\\c&H00FF00&}VERDE",
      "pos": [
       540,
-      1450
+      330
      ],
      "desde": 0.1,
      "hasta": 1.4
@@ -393,7 +393,7 @@
      "texto": "TERMÓMETRO DE MADUREZ\\N{\\c&H00C8FF&}EN SU PUNTO",
      "pos": [
       540,
-      1450
+      330
      ],
      "desde": 1.4,
      "hasta": 99
@@ -578,7 +578,7 @@
      "texto": "PRÓXIMO CAPÍTULO:\\NEL PRIMER EXPRIMIDOR",
      "pos": [
       540,
-      1450
+      330
      ],
      "desde": 1.0,
      "hasta": 99
