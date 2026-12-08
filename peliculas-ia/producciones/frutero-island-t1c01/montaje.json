@@ -184,10 +184,10 @@
    "plano": 6,
    "img": "imagenes/t05_paco_fresi.png",
    "encuadre": [
-    0.38,
     0.4,
-    1.25,
-    1.35
+    0.5,
+    1.0,
+    1.15
    ],
    "voz": "audio/plano_06_1.wav",
    "voz_en": 0.15,
@@ -212,7 +212,7 @@
    "encuadre": [
     0.65,
     0.4,
-    1.35,
+    1.3,
     1.45
    ],
    "voz": "audio/plano_06_2.wav",

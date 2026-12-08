@@ -44,8 +44,8 @@ voz(5, 1, I + "p09_pina_gala.png", [0.5, 0.35, 1.1, 1.25], {"graficos": [caja("3
 voz(5, 2, I + "p09_pina_gala.png", [0.5, 0.25, 1.4, 1.55], {"graficos": [caja("CESTA DE ORO", y=330)]})
 voz(5, 3, I + "s02_pina_muelle.png", [0.5, 0.3, 1.25, 1.1])
 # 6-9 concursantes
-voz(6, 1, I + "t05_paco_fresi.png", [0.38, 0.4, 1.25, 1.35], {"graficos": [caja("PAREJA 1 · PACO Y FRESI", y=300)]})
-voz(6, 2, I + "t05_paco_fresi.png", [0.65, 0.4, 1.35, 1.45])
+voz(6, 1, I + "t05_paco_fresi.png", [0.4, 0.5, 1.0, 1.15], {"graficos": [caja("PAREJA 1 · PACO Y FRESI", y=300)]})
+voz(6, 2, I + "t05_paco_fresi.png", [0.65, 0.4, 1.3, 1.45])
 voz(7, 1, I + "t06_coco_sandi.png", [0.35, 0.45, 1.25, 1.35], {"graficos": [caja("PAREJA 2 · COCO Y SANDI", y=300)]})
 voz(7, 2, I + "t06_coco_sandi.png", [0.7, 0.45, 1.35, 1.45])
 voz(8, 1, I + "t07_limon_lima.png", [0.5, 0.45, 1.0, 1.08], {"graficos": [caja("PAREJA 3\\NDON LIMÓN Y DOÑA LIMA", y=300)]})
