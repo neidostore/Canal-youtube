@@ -57,6 +57,10 @@ sh(f"{py} -m pip install -q gdown && {W}/venv/bin/gdown 154JgKpzCPW82qINcVieuPH3
 sh("curl -sL https://download.pytorch.org/models/resnet18-5c106cde.pth -o models/face-parse-bisent/resnet18-5c106cde.pth")
 log(sh("du -sh models/*"))
 
+# con imagen fija (no vídeo) el original intenta borrar una carpeta que no existe y da error tras guardar
+i = open("scripts/inference.py").read().replace("            shutil.rmtree(save_dir_full)", "            pass")
+open("scripts/inference.py", "w").write(i)
+
 # --- tareas
 open("tareas.yaml", "w").write(open(f"{ent}/tareas.yaml").read().replace("ENTRADA", ent))
 log("generando…")
@@ -64,6 +68,7 @@ r = subprocess.run(f"{py} -m scripts.inference --inference_config tareas.yaml --
                    f"--unet_config models/musetalkV15/musetalk.json --version v15 --use_float16 --batch_size 16 --ffmpeg_path /usr/bin",
                    shell=True, capture_output=True, text=True)
 REG.write(r.stdout[-30000:] + "\n" + r.stderr[-15000:] + "\n"); REG.flush()
+import shutil
 for f in glob.glob(f"{W}/res/v15/t*.mp4"):
-    os.replace(f, f"{OUT}/{os.path.basename(f)}")
+    shutil.copy(f, f"{OUT}/{os.path.basename(f)}")
 log("fin", r.returncode, "·", sorted(os.listdir(OUT)))
