@@ -53,7 +53,7 @@ for x in ('config.json','pytorch_model.bin','preprocessor_config.json'): f('open
 f('yzd-v/DWPose','dw-ll_ucoco_384.pth',local_dir='models/dwpose')
 " """)
 os.makedirs("models/face-parse-bisent", exist_ok=True)
-sh(f"{py} -m pip install -q gdown && {W}/venv/bin/gdown --id 154JgKpzCPW82qINcVieuPH3fZ2e0P812 -O models/face-parse-bisent/79999_iter.pth")
+sh(f"{py} -m pip install -q gdown && {W}/venv/bin/gdown 154JgKpzCPW82qINcVieuPH3fZ2e0P812 -O models/face-parse-bisent/79999_iter.pth")
 sh("curl -sL https://download.pytorch.org/models/resnet18-5c106cde.pth -o models/face-parse-bisent/resnet18-5c106cde.pth")
 log(sh("du -sh models/*"))
 
