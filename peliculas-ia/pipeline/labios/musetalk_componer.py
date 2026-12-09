@@ -12,7 +12,7 @@ for v in sorted(sal.glob("t??.mp4")):
     k = v.stem; dest = prod / "clips" / f"tramo_{int(k[1:]):02d}.mp4"
     if k in caras:
         cmd = ["-loop", "1", "-i", ent / f"{k}_base.jpg", "-i", v, "-filter_complex",
-               f"[0:v][1:v]overlay=x={caras[k]}:y=0:shortest=1,fps=25,scale=1080:1920,setsar=1[o]", "-map", "[o]"]
+               f"[0:v]format=rgb24[b];[1:v]format=rgb24[f];[b][f]overlay=x={caras[k]}:y=0:shortest=1:format=rgb,fps=25,scale=1080:1920,setsar=1[o]", "-map", "[o]"]
     else:
         cmd = ["-i", v, "-vf", "fps=25,scale=1080:1920,setsar=1"]
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *map(str, cmd), "-an", "-c:v", "libx264", "-crf", "18",
