@@ -167,7 +167,10 @@ def bajar_commons_video(titulo: str, desde: float = 0, segundos: float = 12) -> 
     tmp = clips / f"{cid}.descarga"
     tmp.write_bytes(_get(src))
     try:
-        sonido = any(x.get("name") == "audio" for x in vi.get("metadata") or [])
+        # 9-dic-2026: se mira el archivo descargado (los .ogv no traen «audio» en los metadatos de Commons y perdían el sonido)
+        pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type",
+                             "-of", "csv=p=0", str(tmp)], capture_output=True, text=True, timeout=120)
+        sonido = "audio" in pr.stdout or any(x.get("name") == "audio" for x in vi.get("metadata") or [])
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{desde:.2f}", "-i", str(tmp), "-t", f"{segundos:.2f}",
                         "-vf", "scale=-2:'min(1080,ih)'", "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
                         *(["-c:a", "aac", "-b:a", "160k", "-ar", "48000"] if sonido else ["-an"]),
