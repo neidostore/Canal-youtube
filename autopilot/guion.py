@@ -44,6 +44,9 @@ MUSICAS = {   # 1-dic-2026: el dueño decide quedarse SOLO con Wallpaper (la de 
     "tension": [("wallpaper", "Wallpaper", 0.09)],
     "epica": [("wallpaper", "Wallpaper", 0.09)],
     "curiosa": [("wallpaper", "Wallpaper", 0.09)],
+    # 9-dic-2026 (dueño, tras escuchar la prueba): SOLO misterio/investigación lleva Darkest Child; todo lo demás, Wallpaper
+    # («no quiero cambiar mucho de estilo porque le da personalidad al canal»). Volumen igualado a Wallpaper (-15,0 vs -11,7 dB).
+    "misterio": [("darkest_child", "Darkest Child", 0.131)],
 }
 # Tipos de Short con lista numerada del 5 al 1 en pantalla (3-dic-2026: «cosas» = serie «Mini Dosis de Shock #N: 5 cosas que no sabías»)
 LISTA = ("ranking", "cosas")
@@ -54,7 +57,12 @@ def poner_musica(g: dict, video_id: str, evitar=()) -> dict:
     """Elige la música del vídeo (una sola vez) y pone su crédito en la descripción."""
     import zlib
     if not (g.get("musica") or {}).get("id"):
-        amb = g.get("musica_ambiente") if g.get("musica_ambiente") in MUSICAS else AMBIENTE_TIPO.get(g.get("tipo"), "curiosa")
+        if g.get("categoria") == "misterio" or g.get("tipo") == "misterio":
+            amb = "misterio"
+        else:
+            amb = g.get("musica_ambiente") if g.get("musica_ambiente") in MUSICAS else AMBIENTE_TIPO.get(g.get("tipo"), "curiosa")
+            if amb == "misterio":   # el guionista no puede pedir la de misterio para un vídeo que no lo es
+                amb = "tension"
         ops = [m for m in MUSICAS[amb] if m[0] not in evitar] or MUSICAS[amb]
         mid, titulo, vol = ops[zlib.crc32(video_id.encode()) % len(ops)]
         g["musica"] = {"id": mid, "titulo": titulo, "archivo": f"musica/{mid}.mp3", "volumen": vol,
