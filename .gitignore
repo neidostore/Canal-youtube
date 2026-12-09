@@ -16,3 +16,6 @@ produccion/musica/candidatas/
 # respuestas temporales del cerebro (tarea programada)
 .cerebro/
 produccion/clips/cv_*
+
+# Efectos de la Biblioteca de audio de YouTube: no redistribuir (repo público)
+produccion/efectos/yt/
