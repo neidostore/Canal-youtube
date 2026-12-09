@@ -7,6 +7,7 @@ Lee <prod>/montaje.json:
                 "voz": "audio/plano_01_1.wav", "voz_en": 0.3, "texto": "...",   # opcional
                 "rotulo": "EPISODIO 1", "nombre": "FRESI", "negro": true}, ...],
    "final": {"titulo": "CONTINUARÁ…", "sub": "¿Quién crees que se va?"}}
+Si existe <prod>/clips/tramo_NN.mp4 (NN = número de tramo, labios de MuseTalk ya encuadrados), se usa para ese tramo.
 Si existe <prod>/clips/plano_NN.mp4 (vídeo con labios), sustituye a la imagen de ese plano:
 cada tramo del plano usa el trozo del vídeo que le corresponde (mismo encuadre, sin movimiento).
 Música original: pipeline/musica/reality_tropical.py (sin derechos de terceros), renderizada con fluidsynth.
@@ -36,6 +37,12 @@ def tramo_video(t, prod, tmp, i, desde_plano):
         ff("-f", "lavfi", "-i", f"color=black:s={W}x{H}:r={FPS}:d={d}", "-pix_fmt", "yuv420p", out)
         return out
     cx, cy, z0, z1 = t.get("encuadre", [0.5, 0.5, 1.0, 1.06])
+    labios = prod / "clips" / f"tramo_{i:02d}.mp4"
+    if labios.exists():   # labios (MuseTalk) ya encuadrados: imagen fija hasta que empieza la voz, y fija al acabar
+        ve = t.get("voz_en", 0.3)
+        ff("-i", labios, "-vf", f"fps={FPS},tpad=start_mode=clone:start_duration={ve}:stop_mode=clone:stop_duration={d},"
+           f"trim=duration={d},setsar=1", "-an", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "18", out)
+        return out
     clip = prod / "clips" / f"plano_{t['plano']:02d}.mp4"
     if clip.exists():   # vídeo con labios: encuadre fijo (zoom medio), trozo correspondiente
         z = (z0 + z1) / 2
