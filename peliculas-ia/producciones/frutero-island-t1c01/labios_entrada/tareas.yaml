@@ -1,0 +1,96 @@
+t01:
+ video_path: "ENTRADA/t01.jpg"
+ audio_path: "ENTRADA/t01.wav"
+ result_name: "t01.mp4"
+t03:
+ video_path: "ENTRADA/t03.jpg"
+ audio_path: "ENTRADA/t03.wav"
+ result_name: "t03.mp4"
+t04:
+ video_path: "ENTRADA/t04.jpg"
+ audio_path: "ENTRADA/t04.wav"
+ result_name: "t04.mp4"
+t05:
+ video_path: "ENTRADA/t05.jpg"
+ audio_path: "ENTRADA/t05.wav"
+ result_name: "t05.mp4"
+t06:
+ video_path: "ENTRADA/t06.jpg"
+ audio_path: "ENTRADA/t06.wav"
+ result_name: "t06.mp4"
+t07:
+ video_path: "ENTRADA/t07.jpg"
+ audio_path: "ENTRADA/t07.wav"
+ result_name: "t07.mp4"
+t08:
+ video_path: "ENTRADA/t08.jpg"
+ audio_path: "ENTRADA/t08.wav"
+ result_name: "t08.mp4"
+t09:
+ video_path: "ENTRADA/t09.jpg"
+ audio_path: "ENTRADA/t09.wav"
+ result_name: "t09.mp4"
+t10:
+ video_path: "ENTRADA/t10.jpg"
+ audio_path: "ENTRADA/t10.wav"
+ result_name: "t10.mp4"
+t11:
+ video_path: "ENTRADA/t11.jpg"
+ audio_path: "ENTRADA/t11.wav"
+ result_name: "t11.mp4"
+t12:
+ video_path: "ENTRADA/t12.jpg"
+ audio_path: "ENTRADA/t12.wav"
+ result_name: "t12.mp4"
+t14:
+ video_path: "ENTRADA/t14.jpg"
+ audio_path: "ENTRADA/t14.wav"
+ result_name: "t14.mp4"
+t15:
+ video_path: "ENTRADA/t15.jpg"
+ audio_path: "ENTRADA/t15.wav"
+ result_name: "t15.mp4"
+t16:
+ video_path: "ENTRADA/t16.jpg"
+ audio_path: "ENTRADA/t16.wav"
+ result_name: "t16.mp4"
+t17:
+ video_path: "ENTRADA/t17.jpg"
+ audio_path: "ENTRADA/t17.wav"
+ result_name: "t17.mp4"
+t19:
+ video_path: "ENTRADA/t19.jpg"
+ audio_path: "ENTRADA/t19.wav"
+ result_name: "t19.mp4"
+t20:
+ video_path: "ENTRADA/t20.jpg"
+ audio_path: "ENTRADA/t20.wav"
+ result_name: "t20.mp4"
+t21:
+ video_path: "ENTRADA/t21.jpg"
+ audio_path: "ENTRADA/t21.wav"
+ result_name: "t21.mp4"
+t22:
+ video_path: "ENTRADA/t22.jpg"
+ audio_path: "ENTRADA/t22.wav"
+ result_name: "t22.mp4"
+t23:
+ video_path: "ENTRADA/t23.jpg"
+ audio_path: "ENTRADA/t23.wav"
+ result_name: "t23.mp4"
+t24:
+ video_path: "ENTRADA/t24.jpg"
+ audio_path: "ENTRADA/t24.wav"
+ result_name: "t24.mp4"
+t25:
+ video_path: "ENTRADA/t25.jpg"
+ audio_path: "ENTRADA/t25.wav"
+ result_name: "t25.mp4"
+t26:
+ video_path: "ENTRADA/t26.jpg"
+ audio_path: "ENTRADA/t26.wav"
+ result_name: "t26.mp4"
+t29:
+ video_path: "ENTRADA/t29.jpg"
+ audio_path: "ENTRADA/t29.wav"
+ result_name: "t29.mp4"

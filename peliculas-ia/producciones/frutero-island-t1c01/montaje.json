@@ -204,6 +204,10 @@
      "desde": 0.1,
      "hasta": 99
     }
+   ],
+   "cara": [
+    0,
+    0.5
    ]
   },
   {
@@ -218,7 +222,11 @@
    "voz": "audio/plano_06_2.wav",
    "voz_en": 0.15,
    "texto": "Fresi. Cuatro millones de seguidores… y Paco.",
-   "dura": 4.72
+   "dura": 4.72,
+   "cara": [
+    0.4,
+    1
+   ]
   },
   {
    "plano": 7,
@@ -244,6 +252,10 @@
      "desde": 0.1,
      "hasta": 99
     }
+   ],
+   "cara": [
+    0,
+    0.55
    ]
   },
   {
@@ -258,7 +270,11 @@
    "voz": "audio/plano_07_2.wav",
    "voz_en": 0.15,
    "texto": "Y si alguna me lo toca… ¡le escupo las pepitas!",
-   "dura": 3.36
+   "dura": 3.36,
+   "cara": [
+    0.4,
+    1
+   ]
   },
   {
    "plano": 8,
@@ -273,6 +289,7 @@
    "voz_en": 0.15,
    "texto": "¡Y los hermanos Limón!",
    "dura": 2.12,
+   "voz_off": true,
    "graficos": [
     {
      "estilo": "Caja",
@@ -298,7 +315,11 @@
    "voz": "audio/plano_08_2.wav",
    "voz_en": 0.15,
    "texto": "Que es mi mujer. Cuarenta años amargándome.",
-   "dura": 3.63
+   "dura": 3.63,
+   "cara": [
+    0,
+    0.6
+   ]
   },
   {
    "plano": 8,
@@ -312,7 +333,11 @@
    "voz": "audio/plano_08_3.wav",
    "voz_en": 0.15,
    "texto": "Y los que te quedan, cariño.",
-   "dura": 2.12
+   "dura": 2.12,
+   "cara": [
+    0.35,
+    1
+   ]
   },
   {
    "plano": 9,
@@ -337,6 +362,10 @@
      ],
      "desde": 0.1
     }
+   ],
+   "cara": [
+    0,
+    0.45
    ]
   },
   {
@@ -351,7 +380,11 @@
    "voz": "audio/plano_09_2.wav",
    "voz_en": 0.15,
    "texto": "Papaya. Lo de fruta prohibida… lo dicen por mí.",
-   "dura": 5.11
+   "dura": 5.11,
+   "cara": [
+    0.42,
+    1
+   ]
   },
   {
    "plano": 10,
@@ -412,7 +445,11 @@
    "voz": "audio/plano_11_1.wav",
    "voz_en": 0.15,
    "texto": "Mi amor, te estás poniendo rojísima.",
-   "dura": 3.66
+   "dura": 3.66,
+   "cara": [
+    0,
+    0.5
+   ]
   },
   {
    "plano": 11,
@@ -426,7 +463,11 @@
    "voz": "audio/plano_11_2.wav",
    "voz_en": 0.15,
    "texto": "¡Es el sol, Paquito!",
-   "dura": 2.86
+   "dura": 2.86,
+   "cara": [
+    0.42,
+    1
+   ]
   },
   {
    "plano": 12,
@@ -440,7 +481,11 @@
    "voz": "audio/plano_12_1.wav",
    "voz_en": 0.15,
    "texto": "Uy… qué coco tan durito.",
-   "dura": 2.93
+   "dura": 2.93,
+   "cara": [
+    0,
+    0.42
+   ]
   },
   {
    "plano": 12,
@@ -454,7 +499,11 @@
    "voz": "audio/plano_12_2.wav",
    "voz_en": 0.15,
    "texto": "Gracias. Es de pesas.",
-   "dura": 2.17
+   "dura": 2.17,
+   "cara": [
+    0.36,
+    1
+   ]
   },
   {
    "plano": 13,
@@ -546,6 +595,7 @@
    "voz_en": 0.15,
    "texto": "¿Irá Fresi a la hamaca? ¡Os leo en comentarios!",
    "dura": 3.43,
+   "voz_off": true,
    "graficos": [
     {
      "estilo": "Caja",

@@ -48,7 +48,7 @@ voz(6, 1, I + "t05_paco_fresi.png", [0.4, 0.5, 1.0, 1.15], {"graficos": [caja("P
 voz(6, 2, I + "t05_paco_fresi.png", [0.65, 0.4, 1.3, 1.45])
 voz(7, 1, I + "t06_coco_sandi.png", [0.35, 0.45, 1.25, 1.35], {"graficos": [caja("PAREJA 2 · COCO Y SANDI", y=300)]})
 voz(7, 2, I + "t06_coco_sandi.png", [0.7, 0.45, 1.35, 1.45])
-voz(8, 1, I + "t07_limon_lima.png", [0.5, 0.45, 1.0, 1.08], {"graficos": [caja("PAREJA 3\\NDON LIMÓN Y DOÑA LIMA", y=300)]})
+voz(8, 1, I + "t07_limon_lima.png", [0.5, 0.45, 1.0, 1.08], {"voz_off": True, "graficos": [caja("PAREJA 3\\NDON LIMÓN Y DOÑA LIMA", y=300)]})
 voz(8, 2, I + "t07_limon_lima.png", [0.33, 0.4, 1.3, 1.4])
 voz(8, 3, I + "t07_limon_lima.png", [0.7, 0.4, 1.35, 1.45])
 voz(9, 1, I + "t08_mango_papaya.png", [0.4, 0.4, 1.2, 1.3], {"graficos": [{"estilo": "Logo", "texto": "{\\fs120}LOS TENTADORES", "pos": [540, 330], "desde": 0.1}]})
@@ -70,10 +70,18 @@ voz(14, 2, I + "s07b_paco_manchas.png", [0.5, 0.4, 1.2, 1.4], pausa=0.7)
 # 15 nota
 mudo(15, I + "t14_fresi_nota.png", [0.5, 0.45, 1.0, 1.1], 1.6, {"graficos": [
     {"estilo": "Nota", "texto": "Hamaca. Medianoche.\\N— M", "pos": [540, 1350], "desde": 0.2, "fx": "\\fad(200,0)\\frz3"}]})
-voz(15, 1, I + "t14_fresi_nota.png", [0.5, 0.45, 1.1, 1.2], {"graficos": [caja("¿VA O NO VA? COMENTA ↓", y=300)]}, pausa=0.6)
+voz(15, 1, I + "t14_fresi_nota.png", [0.5, 0.45, 1.1, 1.2], {"voz_off": True, "graficos": [caja("¿VA O NO VA? COMENTA ↓", y=300)]}, pausa=0.6)
 # 16 cierre
 voz(16, 1, I + "t15_pina_fogata.png", [0.5, 0.4, 1.05, 1.2], {"graficos": [caja("PRÓXIMO CAPÍTULO:\\NEL PRIMER EXPRIMIDOR", 1.0, y=330)]}, pausa=1.2)
 
+# en planos de dos personajes: franja horizontal (0-1 del encuadre) donde está la cara del que habla (para los labios)
+CARA = {"audio/plano_06_1.wav": [0, .5], "audio/plano_06_2.wav": [.4, 1], "audio/plano_07_1.wav": [0, .55],
+        "audio/plano_07_2.wav": [.4, 1], "audio/plano_08_2.wav": [0, .6], "audio/plano_08_3.wav": [.35, 1],
+        "audio/plano_09_1.wav": [0, .45], "audio/plano_09_2.wav": [.42, 1], "audio/plano_11_1.wav": [0, .5],
+        "audio/plano_11_2.wav": [.42, 1], "audio/plano_12_1.wav": [0, .42], "audio/plano_12_2.wav": [.36, 1]}
+for x in tramos:
+    if x.get("voz") in CARA:
+        x["cara"] = CARA[x["voz"]]
 t = 0; ini = {}
 for x in tramos:
     ini.setdefault(x["plano"], t); t += x["dura"]
