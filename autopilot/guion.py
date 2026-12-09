@@ -155,6 +155,13 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
     gancho = frases[0]["t"]
     if len(gancho.split()) > 30:
         e.append(f"gancho demasiado largo ({len(gancho.split())} palabras; máximo 30)")
+    if g["formato"] == "largo" and g.get("tipo") == "misterio" and isinstance(cfg, dict)             and (cfg.get("calendario", {}).get("serie_misterios")):
+        # 9-dic-2026 (dueño: «sí»): serie «Misterios de Shock», como la Dosis: título con número y miniatura collage con sello rojo
+        if not re.search(r"🔎 Misterios de Shock #\d+", g.get("titulo", "")):
+            e.append("título de la serie fuera de plantilla: debe terminar en «🔎 Misterios de Shock #N»")
+        m0 = (g.get("miniaturas") or [{}])[0]
+        if m0.get("layout") != "collage" or m0.get("sello1") != "MISTERIOS":
+            e.append("miniatura A de Misterios: collage de 4 fotos con sello1 «MISTERIOS», numero «#N», sello3 «DE SHOCK», categoria «misterio»")
     if g["formato"] == "largo" and g.get("tipo") == "dosis" and _episodio_dosis(g) >= 2:
         # 4-dic-2026 (dueño): desde la Dosis #2, formato XpressTV: la mayoría de los datos con VÍDEO real (y su sonido)
         datos = [b for b in g["bloques"] if b.get("numero")]

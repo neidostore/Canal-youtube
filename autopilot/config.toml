@@ -47,6 +47,9 @@ reservados = ["2026-12-01T18:00:00.000Z", "2026-12-03T17:00:00.000Z",
 # Serie corta (3-dic-2026): 5 datos rápidos con lista numerada, episodios numerados; anuncia la Dosis del sábado.
 serie_cosas = { nombre = "Mini Dosis de Shock", datos = 5 }
 serie_dosis = { nombre = "Dosis de Shock", datos = 25, desde = "l26112902", min_segundos = 270 }
+# 9-dic-2026 (dueño: «sí»): segunda serie de largos, «Misterios de Shock #N» (tipo «misterio»): título «… 🔎 Misterios de Shock #N»,
+# miniatura collage + sello ROJO «MISTERIOS #N DE SHOCK», música Darkest Child. Los largos del sábado ALTERNAN: Dosis, Misterios, Dosis…
+serie_misterios = { nombre = "Misterios de Shock", desde = "l26120701" }
 cola_minima_dias = 3          # avisa si quedan menos de 3 días de contenido aprobado
 separacion_temas = 3          # no repetir la misma categoría en los 3 vídeos seguidos
 

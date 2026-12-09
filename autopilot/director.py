@@ -191,8 +191,17 @@ def planificar(con, cfg):
                     idea = con.execute(filtro + " AND COALESCE(tipo,'') NOT IN (%s) ORDER BY puntuacion DESC LIMIT 1"
                                        % (",".join("?" * len(pausados)) or "''"), (formato, *ultimas, *pausados)).fetchone()
             else:   # 2-dic-2026: serie «Dosis de Shock» → primero ideas de tipo dosis
-                if cfg["calendario"].get("serie_dosis"):
-                    idea = con.execute(filtro + " AND tipo='dosis' ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
+                # 9-dic-2026 (dueño): alternan Dosis y Misterios de Shock; toca la serie contraria al último largo encargado
+                series = [t for t, k in (("dosis", "serie_dosis"), ("misterio", "serie_misterios")) if cfg["calendario"].get(k)]
+                ult = con.execute("SELECT tipo FROM videos WHERE formato='largo' AND estado NOT IN ('descartado','rechazado') "
+                                  "ORDER BY id DESC LIMIT 1").fetchone()
+                if ult and ult[0] in series:
+                    series = [t for t in series if t != ult[0]] + [ult[0]]
+                for tipo_serie in series:   # la categoría de un misterio se repite a propósito: no se filtra por «ultimas»
+                    idea = con.execute("SELECT * FROM ideas WHERE estado='nueva' AND (formato=? OR formato IS NULL) AND tipo=? "
+                                       "ORDER BY puntuacion DESC LIMIT 1", (formato, tipo_serie)).fetchone()
+                    if idea:
+                        break
                 idea = idea or con.execute(filtro + " ORDER BY puntuacion DESC LIMIT 1", (formato, *ultimas)).fetchone()
             if not idea:
                 break

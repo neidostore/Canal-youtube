@@ -127,3 +127,19 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
   noviembre de 2026, empezó así). No las escribas tú: el sistema las propondrá al dueño cuando haya varias Dosis.
 
 **Responde SOLO con el JSON del guion.**
+
+## Serie «Misterios de Shock» (tipo `misterio`, cuando llega `datos.serie`; aprobada por el dueño el 9-dic-2026)
+La segunda serie fija del canal. Los largos del sábado alternan: una semana Dosis, la siguiente Misterios. El #1 es
+«15 misterios que nadie ha podido resolver» (l26120701).
+- **Título** (plantilla fija): `<título con gancho> 🔎 Misterios de Shock #{episodio}`, p. ej. «12 desapariciones que nadie ha
+  podido explicar 🔎 Misterios de Shock #2». ≤ 100 caracteres. El sistema rechaza el guion si falta «🔎 Misterios de Shock #N».
+- **Contenido:** 10-15 misterios REALES y documentados de un hilo (desapariciones, señales, lugares, objetos, mar…), de menos a
+  más, con el más inquietante como nº 1 y el bucle del gancho cerrado al final. Solo hechos comprobados: lo que no se sabe se dice
+  como «no se sabe»; nada de inventar teorías ni presentar leyendas como hechos. Tono serio y respetuoso con las víctimas.
+- **Cierre:** «Este fue Misterios de Shock #N. Si quieres el siguiente expediente, suscríbete a Shock Mental.»
+- **`miniaturas`:** el concepto A es SIEMPRE el collage de la serie, igual que la Dosis pero con sello rojo:
+  `{"id": "A", "layout": "collage", "categoria": "misterio", "sello1": "MISTERIOS", "numero": "#N", "sello3": "DE SHOCK",
+  "fondo": "foto1", "fondo2": "foto2", "fondo3": "foto3", "fondo4": "foto4", "curiosidad": "..."}`: 4 fotos REALES de 4 misterios
+  distintos del vídeo (la del nº 1 incluida). Sin texto.
+- La música (Darkest Child) la pone el sistema sola en todo lo de misterio: no la pidas.
+

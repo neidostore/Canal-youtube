@@ -102,6 +102,18 @@ def _bolsa(texto: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]{3,}", t) if w not in VACIAS}
 
 
+# 9-dic-2026: los títulos de las series son plantillas fijas («25 cosas que no sabías hace 5 minutos ⚡ Dosis #N»,
+# «… 🔎 Misterios de Shock #N»): se comparan sin la plantilla (la Dosis #2 se bloqueó por «100 % parecida» a la #1).
+PLANTILLAS_SERIE = (r"\d+\s+cosas que no sab[ií]as hace 5 minutos", r"(?:mini\s+)?dosis(?:\s+de\s+shock)?\s*#\s*\d+",
+                    r"misterios\s+de\s+shock\s*#\s*\d+")
+
+
+def sin_serie(titulo: str) -> str:
+    for pat in PLANTILLAS_SERIE:
+        titulo = re.sub(pat, " ", titulo, flags=re.I)
+    return titulo
+
+
 def parecido(a: str, b: str) -> float:
     x, y = _bolsa(a), _bolsa(b)
     return len(x & y) / max(1, len(x | y))
@@ -162,7 +174,7 @@ def revisar(video_id: str, carpeta: Path, guion: dict, anteriores: list[dict], c
         vetos.append("título de más de 100 caracteres")
     max_par, con_quien = 0.0, None
     for a in anteriores:
-        p = max(parecido(guion["tema"], a.get("tema") or ""), parecido(guion["titulo"], a.get("titulo") or ""))
+        p = max(parecido(guion["tema"], a.get("tema") or ""), parecido(sin_serie(guion["titulo"]), sin_serie(a.get("titulo") or "")))
         if p > max_par:
             max_par, con_quien = p, a.get("titulo")
     medidas["parecido_max"] = round(max_par, 2)

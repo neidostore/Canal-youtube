@@ -62,6 +62,12 @@ def siguiente(con) -> dict | None:
                     n = con.execute("SELECT COUNT(*) FROM videos WHERE formato='short' AND tipo='cosas' AND id<=? "
                                     "AND estado NOT IN ('descartado','rechazado')", (v["id"],)).fetchone()[0]
                     t["datos"] = {**(t["datos"] or {}), "serie": {**serie, "episodio": n}}
+            if agente in ("guionista_largo", "corrector") and v and v["formato"] == "largo" and v["tipo"] == "misterio":
+                serie = config()["calendario"].get("serie_misterios")
+                if serie and v["id"] >= serie.get("desde", ""):   # 9-dic-2026: serie «Misterios de Shock»
+                    n = con.execute("SELECT COUNT(*) FROM videos WHERE formato='largo' AND tipo='misterio' AND id>=? AND id<=? "
+                                    "AND estado NOT IN ('descartado','rechazado')", (serie.get("desde", ""), v["id"])).fetchone()[0]
+                    t["datos"] = {**(t["datos"] or {}), "serie": {**serie, "episodio": n}}
             if agente in ("guionista_largo", "reciclador") and v and v["formato"] == "largo" and v["tipo"] == "dosis":
                 serie = config()["calendario"].get("serie_dosis")
                 if serie and v["id"] >= serie.get("desde", ""):
