@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepara las entradas de movimiento (Wan 2.2 TI2V-5B en Kaggle) de una producción con montaje.json y movimiento.json.
 Para cada tramo con instrucción en movimiento.json: recorta la imagen con el encuadre del montaje (zoom medio)
-y la deja en 480x832; calcula los fotogramas (24 fps, 4k+1, entre 49 y 121) y reparte el trabajo en 2 tandas.
+y la deja en 480x832; calcula los fotogramas (24 fps; el kernel los genera en trozos encadenados) y reparte el trabajo en 2 tandas.
 Salida: <prod>/mov_entrada/{mNN.jpg, tareas.json, dataset-metadata.json}
 Uso: python3 preparar.py <prod> <usuario_kaggle>"""
 import json, shutil, sys
@@ -33,7 +33,7 @@ for i, t in enumerate(M["tramos"]):
     im = encuadre(t)
     h = round(im.width * MH / MW); im = im.crop((0, (im.height - h) // 2, im.width, (im.height - h) // 2 + h))   # 9:16 → 480:832
     im.resize((MW, MH), Image.LANCZOS).save(out / f"m{i:02d}.jpg", quality=95)
-    n = round(float(t["dura"]) * 24); n = max(49, min(121, (n - 1) // 4 * 4 + 1 + (4 if (n - 1) % 4 else 0)))
+    n = max(49, round(float(t["dura"]) * 24 / 1.1))   # se ralentiza un 10 % al montar; el kernel lo hace en trozos de ≤73
     tareas.append({"k": f"m{i:02d}", "prompt": "3D Pixar animation movie, smooth natural motion. " + MOV[str(i)], "frames": n})
 # dos tandas equilibradas por número de fotogramas
 tareas.sort(key=lambda x: -x["frames"]); carga = [0, 0]

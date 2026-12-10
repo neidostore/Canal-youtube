@@ -1,163 +1,163 @@
 [
  {
-  "k": "m06",
-  "prompt": "3D Pixar animation movie, smooth natural motion. The pineapple-headed TV host on a glamorous stage holds an envelope and a microphone, she talks to the camera dramatically, gestures with the envelope, stage lights flash.",
-  "frames": 121,
+  "k": "m29",
+  "prompt": "3D Pixar animation movie, smooth natural motion. At night by a beach bonfire, the pineapple-headed TV host in a golden sequin dress raises her arms dramatically and talks to the camera, tiki torches burn, sparks fly, slow camera push in.",
+  "frames": 135,
   "tanda": 0
  },
  {
   "k": "m09",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the banana-headed man talks happily and looks at the strawberry-headed girl completely in love, she looks at her phone, gentle breeze, slow camera push in.",
-  "frames": 121,
+  "frames": 133,
+  "tanda": 1
+ },
+ {
+  "k": "m06",
+  "prompt": "3D Pixar animation movie, smooth natural motion. The pineapple-headed TV host on a glamorous stage holds an envelope and a microphone, she talks to the camera dramatically, gestures with the envelope, stage lights flash.",
+  "frames": 129,
   "tanda": 1
  },
  {
   "k": "m16",
   "prompt": "3D Pixar animation movie, smooth natural motion. By a luxury pool at sunset, the handsome mango-headed man in an open white shirt talks seductively to the camera, raises an eyebrow and smirks, the papaya-headed woman in a red dress poses beside him.",
-  "frames": 121,
+  "frames": 112,
   "tanda": 0
  },
  {
   "k": "m17",
   "prompt": "3D Pixar animation movie, smooth natural motion. By a luxury pool at sunset, the papaya-headed woman in a red dress talks seductively to the camera, tilts her head and runs her hand down her dress, the mango-headed man beside her smirks.",
-  "frames": 121,
-  "tanda": 1
- },
- {
-  "k": "m29",
-  "prompt": "3D Pixar animation movie, smooth natural motion. At night by a beach bonfire, the pineapple-headed TV host in a golden sequin dress raises her arms dramatically and talks to the camera, tiki torches burn, sparks fly, slow camera push in.",
-  "frames": 121,
+  "frames": 111,
   "tanda": 0
  },
  {
   "k": "m05",
   "prompt": "3D Pixar animation movie, smooth natural motion. Close-up of the pineapple-headed TV host on a glamorous stage, she talks to the camera with a playful smile, tilts her head, winks, stage lights sparkle in the background.",
-  "frames": 117,
+  "frames": 105,
   "tanda": 1
  },
  {
   "k": "m10",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the strawberry-headed girl talks to the camera, flips her hand and smiles smugly, the banana-headed man beside her smiles naively, gentle breeze.",
-  "frames": 113,
-  "tanda": 1
+  "frames": 103,
+  "tanda": 0
  },
  {
   "k": "m25",
   "prompt": "3D Pixar animation movie, smooth natural motion. In a confession room with bamboo walls, the banana-headed man sitting on a rattan chair talks to the camera confidently, waves his hand dismissively, then his smile fades into doubt.",
-  "frames": 101,
-  "tanda": 0
+  "frames": 92,
+  "tanda": 1
  },
  {
   "k": "m08",
   "prompt": "3D Pixar animation movie, smooth natural motion. The pineapple-headed TV host on the dock at sunset talks to the camera with a mischievous smile, lowers her sunglasses and shrugs, waves crash softly behind.",
-  "frames": 89,
-  "tanda": 0
- },
- {
-  "k": "m14",
-  "prompt": "3D Pixar animation movie, smooth natural motion. The grumpy old lemon-headed man with a white mustache crosses his arms and grumbles talking to the camera, rolls his eyes, the old lime-headed lady beside him smiles sweetly.",
-  "frames": 89,
+  "frames": 80,
   "tanda": 1
  },
  {
   "k": "m20",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the banana-headed man talks to the strawberry-headed girl with a worried innocent face, she fans herself with her hand nervously, gentle breeze.",
-  "frames": 89,
+  "frames": 80,
   "tanda": 0
  },
  {
-  "k": "m07",
-  "prompt": "3D Pixar animation movie, smooth natural motion. Close-up of the pineapple-headed TV host on stage, she talks to the camera, raises her eyebrows teasingly and nods, stage lights sparkle.",
-  "frames": 85,
+  "k": "m14",
+  "prompt": "3D Pixar animation movie, smooth natural motion. The grumpy old lemon-headed man with a white mustache crosses his arms and grumbles talking to the camera, rolls his eyes, the old lime-headed lady beside him smiles sweetly.",
+  "frames": 79,
   "tanda": 1
  },
  {
   "k": "m11",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the muscular coconut-headed man flexes his biceps proudly and talks to the camera, the watermelon-headed girl beside him hugs her big watermelon and smiles.",
-  "frames": 85,
+  "frames": 76,
+  "tanda": 0
+ },
+ {
+  "k": "m07",
+  "prompt": "3D Pixar animation movie, smooth natural motion. Close-up of the pineapple-headed TV host on stage, she talks to the camera, raises her eyebrows teasingly and nods, stage lights sparkle.",
+  "frames": 75,
   "tanda": 0
  },
  {
   "k": "m28",
   "prompt": "3D Pixar animation movie, smooth natural motion. In a bedroom at night, the strawberry-headed girl holds the note to her chest, looks up dreamily and blushes, then glances at the door, warm lamp light, slow camera push in.",
-  "frames": 85,
+  "frames": 75,
   "tanda": 1
  },
  {
   "k": "m04",
   "prompt": "3D Pixar animation movie, smooth natural motion. The pineapple-headed TV host on the dock makes a peace sign, waves to the camera and talks excitedly holding her microphone, her hips sway, leaves move in the breeze, gentle camera push in.",
-  "frames": 81,
+  "frames": 73,
   "tanda": 0
  },
  {
   "k": "m12",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the watermelon-headed girl talks angrily to the camera, points her finger and frowns jealously, the muscular coconut-headed man beside her flexes.",
-  "frames": 81,
+  "frames": 73,
   "tanda": 1
  },
  {
   "k": "m19",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the strawberry-headed girl blushes, fans her face with her hand, looks away shyly and smiles nervously, steam rises, gentle camera push in.",
-  "frames": 81,
+  "frames": 72,
   "tanda": 0
  },
  {
   "k": "m03",
   "prompt": "3D Pixar animation movie, smooth natural motion. The glamorous pineapple-headed TV host in a golden sequin dress struts confidently down the wooden dock toward the camera at sunset, adjusts her sunglasses, her leaves sway in the breeze, the ocean shimmers.",
-  "frames": 73,
+  "frames": 65,
   "tanda": 1
  },
  {
   "k": "m22",
   "prompt": "3D Pixar animation movie, smooth natural motion. At a night pool party, the papaya-headed woman in a red dress talks flirtatiously and touches the arm of the muscular coconut-headed man, he smiles proudly, string lights twinkle.",
-  "frames": 73,
+  "frames": 64,
   "tanda": 1
  },
  {
   "k": "m21",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the strawberry-headed girl talks quickly and laughs nervously, fanning herself, the banana-headed man beside her scratches his head confused.",
-  "frames": 69,
+  "frames": 62,
   "tanda": 0
  },
  {
   "k": "m00",
   "prompt": "3D Pixar animation movie, smooth natural motion. At night in a hammock on the beach, the strawberry-headed girl giggles and covers her mouth while the man beside her leans closer smiling, the hammock gently swings, fairy lights twinkle, slow camera push in.",
-  "frames": 65,
-  "tanda": 0
+  "frames": 57,
+  "tanda": 1
  },
  {
   "k": "m01",
   "prompt": "3D Pixar animation movie, smooth natural motion. The banana-headed man by a night bonfire is shocked, his eyes widen, he gasps and leans back in disbelief, firelight flickers on him, fast camera push in.",
-  "frames": 61,
-  "tanda": 1
+  "frames": 54,
+  "tanda": 0
  },
  {
   "k": "m24",
   "prompt": "3D Pixar animation movie, smooth natural motion. At a night pool, the furious watermelon-headed woman in a pink dress shakes her head angrily, frowns, clenches her fists and shouts, pool lights shimmer, subtle handheld camera.",
-  "frames": 61,
+  "frames": 54,
   "tanda": 1
  },
  {
   "k": "m13",
   "prompt": "3D Pixar animation movie, smooth natural motion. On the dock at sunset, the grumpy old lemon-headed man with a white mustache and cap crosses his arms, and the old lime-headed lady with glasses fixes her hair, both look at the camera, gentle breeze.",
-  "frames": 53,
+  "frames": 49,
   "tanda": 0
  },
  {
   "k": "m15",
   "prompt": "3D Pixar animation movie, smooth natural motion. The old lime-headed lady with round glasses and pearls talks sweetly to the camera and giggles, adjusts her hair, the grumpy lemon-headed man beside her sighs.",
-  "frames": 53,
+  "frames": 49,
   "tanda": 0
- },
- {
-  "k": "m23",
-  "prompt": "3D Pixar animation movie, smooth natural motion. At a night pool party, the muscular coconut-headed man talks proudly and flexes his arm, the papaya-headed woman beside him laughs flirtatiously, string lights twinkle.",
-  "frames": 53,
-  "tanda": 1
  },
  {
   "k": "m18",
   "prompt": "3D Pixar animation movie, smooth natural motion. The handsome mango-headed man walks confidently toward the camera by the villa pool, winks and smiles charmingly, his shirt moves in the breeze.",
+  "frames": 49,
+  "tanda": 1
+ },
+ {
+  "k": "m23",
+  "prompt": "3D Pixar animation movie, smooth natural motion. At a night pool party, the muscular coconut-headed man talks proudly and flexes his arm, the papaya-headed woman beside him laughs flirtatiously, string lights twinkle.",
   "frames": 49,
   "tanda": 0
  },

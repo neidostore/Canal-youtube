@@ -2,6 +2,7 @@
 # Entrada: dataset con mNN.jpg (480x832) + tareas.json (lo hace pipeline/movimiento/preparar.py).
 # Esta copia procesa solo la tanda __TANDA__. Salida: /kaggle/working/entrega/mNN.mp4 (24 fps) + registro.txt
 import glob, json, os, subprocess, sys, time
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers>=0.35", "transformers", "accelerate", "ftfy", "imageio[ffmpeg]", "sentencepiece"], check=True)
 import torch
 from diffusers import WanImageToVideoPipeline, AutoencoderKLWan
@@ -35,9 +36,15 @@ for t in TAREAS:
         im = Image.open(f"{ent}/{t['k']}.jpg").convert("RGB")
         pe, ne = EMB[t["k"]]
         g = torch.Generator("cuda:0").manual_seed(42)
-        fr = pipe(image=im, prompt_embeds=pe, negative_prompt_embeds=ne, height=832, width=480, num_frames=t["frames"],
-                  num_inference_steps=30, guidance_scale=5.0, generator=g).frames[0]
-        export_to_video(fr, f"{OUT}/{t['k']}.mp4", fps=24)
+        # trozos de 73 fotogramas como máximo (más no cabe en la T4); cada trozo sigue desde el último fotograma del anterior
+        todos, falta = [], t["frames"]
+        while falta > 1:
+            n = max(49, min(73, (falta - 1) // 4 * 4 + 1 + (4 if (falta - 1) % 4 else 0)))
+            fr = pipe(image=im, prompt_embeds=pe, negative_prompt_embeds=ne, height=832, width=480, num_frames=n,
+                      num_inference_steps=30, guidance_scale=5.0, generator=g, output_type="pil").frames[0]
+            todos += fr if not todos else fr[1:]
+            falta = t["frames"] - len(todos); im = fr[-1]; torch.cuda.empty_cache()
+        export_to_video(todos, f"{OUT}/{t['k']}.mp4", fps=24)
         log(t["k"], t["frames"], "fotogramas en", round((time.time() - t0) / 60, 1), "min")
     except Exception as e:
         log(t["k"], "FALLO", repr(e)[:300]); torch.cuda.empty_cache()
