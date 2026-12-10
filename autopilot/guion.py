@@ -147,8 +147,8 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
         return e
     nombres_img, nombres_vid = set(g.get("fotos", {})), set(g.get("clips", {})) | set(g.get("clips_commons", {}))
     for n, c in (g.get("clips_commons") or {}).items():
-        if not isinstance(c, dict) or not str(c.get("archivo", "")).strip():
-            e.append(f"clips_commons «{n}»: falta «archivo» (título del vídeo en Commons)")
+        if not isinstance(c, dict) or not (str(c.get("archivo", "")).strip() or str(c.get("pixabay", "")).isdigit()):
+            e.append(f"clips_commons «{n}»: falta «archivo» (título en Commons) o «pixabay» (id del vídeo)")
         elif not 1 <= float(c.get("segundos", 12)) <= 30 or float(c.get("desde", 0)) < 0:
             e.append(f"clips_commons «{n}»: «segundos» entre 1 y 30 y «desde» ≥ 0")
         if n in (g.get("clips") or {}):
@@ -396,7 +396,9 @@ def preparar(g: dict, video_id: str) -> Path:
     faltan = [n for n, i in g.get("clips", {}).items() if not ok.get(i)]
     if faltan:
         raise ValueError(f"clips de Pexels no disponibles: {faltan} (elige otros ids)")
-    cvid = {n: medios.bajar_commons_video(c["archivo"], float(c.get("desde", 0)), float(c.get("segundos", 12)))
+    cvid = {n: (medios.bajar_pixabay_video(int(c["pixabay"]), float(c.get("desde", 0)), float(c.get("segundos", 12)))
+                if c.get("pixabay") else
+                medios.bajar_commons_video(c["archivo"], float(c.get("desde", 0)), float(c.get("segundos", 12))))
             for n, c in (g.get("clips_commons") or {}).items()}
     (carpeta / "escenas.json").write_text(json.dumps(a_escenas(g, cred, cvid), ensure_ascii=False, indent=1), encoding="utf-8")
     return carpeta

@@ -108,6 +108,14 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
 - **VÍDEO antes que foto (desde la Dosis #2, decisión del dueño):** la Dosis se hace con cachitos de vídeo real con su
   propio sonido, como XpressTV, no con fotos fijas. Objetivo: 70-80 % de los datos con vídeo; el sistema RECHAZA el guion si
   baja del 60 % o si hay menos de 3 momentos con `sonido_real`.
+  - **Busca en todo el mundo (10-dic-2026, dueño):** `medios.buscar_videos_libres('octopus')` (en inglés) busca a la vez
+    en las colecciones libres de Commons (NASA, NOAA, DVIDS-ejército de EE. UU., Parques Nacionales, Fish & Wildlife y vídeos
+    de YouTube CC BY con licencia revisada por Commons) y en Pixabay si está conectado. Saca muchos más clips que la búsqueda
+    general; los que tienen sonido salen primero. Cada resultado trae en «declarar» lo que va en `clips_commons`
+    (`{"archivo": …}` o `{"pixabay": id}`, más `desde` y `segundos`).
+  - Aunque esté en Commons, NUNCA uses dibujos animados, series, películas, tele, videojuegos ni vídeos que se vean
+    resubidos (logos de otros canales, marcas de agua): son de otros aunque alguien los marcara como libres. Solo
+    grabaciones originales de quien las subió o de organismos públicos.
   - Trabaja al revés que con fotos: busca PRIMERO los vídeos y elige los datos que tienen vídeo libre.
     `medios.buscar_commons_video('…')` (en inglés; NASA y organismos públicos tienen mucho) para lo concreto, y
     `medios.buscar_pexels(r'…')` para animales, naturaleza, comida u objetos genéricos (un pulpo es un pulpo).
