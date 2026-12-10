@@ -101,7 +101,7 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
 1 hora, ~30 M), Robleis, SORPRENDENTE y kenroVlogs (Shorts de 5 cosas, ~10 M):
 - **Serie fija y numerada**: misma fórmula de título, solo cambia el número. La gente busca «el siguiente».
 - **Dato = imagen**: cada dato se ENSEÑA (foto o vídeo real del objeto exacto); el texto de pantalla es corto.
-- **Ritmo**: un dato cada 10-14 s, sin relleno ni presentaciones; el detalle que sorprende va en la misma frase.
+- **Ritmo**: un dato cada 15-25 s (con su giro final), sin relleno ni presentaciones; el detalle que sorprende va en la misma frase.
 - **Variedad**: animales, cuerpo, comida, objetos cotidianos, lugares, historia… mezclados, nunca 5 del mismo tipo.
 - **Objetos cotidianos** («lo que hace el agujero de tu bolígrafo») funcionan tanto como lo exótico: el espectador lo tiene a mano.
 - No copiamos sus datos, frases, títulos exactos ni imágenes: los datos se investigan y verifican desde cero.
@@ -130,10 +130,24 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
   `"efecto": "cristal", "efecto_en": "roto"` (suena justo en esa palabra; sin `efecto_en`, al empezar la frase).
   Efectos disponibles (solo estos nombres): explosion, magia, alarma, risa, boing, golpe, cristal, aplausos, pop, burbujas,
   salpicadura, whoosh, celebracion, eructo, cencerro, bofetada, silbato, tictac, gato, perro, zombi, caida, metal, chirrido.
-  - En la Dosis, **6-12 efectos** (el sistema rechaza menos de 6): el remate sorprendente («ha roto el cristal» → cristal),
+  - En la Dosis, **4-8 efectos y como mucho uno por dato** (prueba 5, 10-dic-2026: el dueño vio demasiados; el sistema
+    rechaza menos de 4, más de 8 o dos en el mismo dato). Solo en los momentos que lo piden: el remate sorprendente («ha roto el cristal» → cristal),
     la broma («Yo paso, gracias» → boing o risa), lo que el dato describe (burbujas, eructo, alarma), el gancho (explosion)
     y el cierre (aplausos). Que el efecto tenga que ver con lo que se dice; nunca dos frases seguidas con efecto.
   - No pongas efecto en las frases con `respiro`: ahí manda el sonido real del clip.
+- **Cada dato es una mini-historia (prueba 5 aprobada por el dueño, 10-dic-2026, estudiando un vídeo de XpressTV):**
+  15-25 s y 3-4 frases seguidas, sin pausas: (1) arranque que presenta lo que se ve («Este es el animal más rápido del
+  planeta: el halcón peregrino»), (2) el cómo o el porqué en una frase, (3) **el giro final** que empieza por «Lo curioso
+  es que…» o «Lo increíble es que…» y da un segundo dato aún más fuerte (la fresa no es baya → «lo curioso es que la
+  sandía y el aguacate sí»). Sin giro, el dato no entra. 25 datos × ~20 s ≈ 8-9 minutos.
+- **Gráficos encima de la imagen (sin fotos quietas solas):**
+  - `"partida": "nombre"` en la frase = **pantalla partida**: la imagen de la frase a la izquierda y otra foto o clip
+    declarado a la derecha. Úsala en 1 de cada 3 datos para COMPARAR (fresa ❌ / plátano ✅, halcón / Fórmula 1, torre en
+    invierno / verano). Las dos imágenes tienen que ser de lo que se nombra.
+  - `"cifra": "+380 km/h"` (con `"cifra_en": segundos`) = etiqueta roja grande con la cifra; en 1 de cada 3-4 datos.
+  - `"emoji"` (con `"emoji_en"`) para la reacción o el ✅/❌; con `partida` se coloca sobre la imagen de la derecha.
+  - `rotulo` para el nombre de lo que sale (`{"texto": "HALCÓN PEREGRINO", "arriba": "el más rápido"}`), `kw` para la
+    palabra clave del giro.
 - **El comentario de la semana:** si llega `datos.comentarios_dosis_anterior`, elige UNO amable y con gracia o una buena
   pregunta (nunca insultos, datos personales ni nada polémico) y léelo en un bloque corto antes del cierre, sin número:
   «El comentario de la semana es de @autor: «…»». Si no llega nada, sáltalo. En el cierre pide siempre: «Déjame tu

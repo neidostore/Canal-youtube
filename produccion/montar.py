@@ -212,6 +212,23 @@ def clip(escena, destino):
         sh("ffmpeg", "-y", "-i", escena["img"], "-an", "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},format=yuv420p",
            "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(destino))
         return
+    if escena.get("partida"):
+        # pantalla partida: lo principal a la izquierda y la comparación entra deslizando por la derecha
+        hw = W // 2 - 4
+        def lado(tipo, ruta, off):
+            if tipo == "video":
+                return (["-stream_loop", "-1", "-ss", f"{off:.2f}", "-i", ruta],
+                        f"scale={hw}:{H}:force_original_aspect_ratio=increase,crop={hw}:{H},fps={FPS}")
+            return (["-loop", "1", "-framerate", str(FPS), "-i", ruta],
+                    f"scale={int(hw*1.2)}:{int(H*1.2)}:force_original_aspect_ratio=increase,crop={int(hw*1.2)}:{int(H*1.2)},"
+                    f"zoompan=z='1+0.08*on/{n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d={n}:s={hw}x{H}:fps={FPS}")
+        e1, f1 = lado(escena["tipo"], escena["izq"], escena.get("offset", 0.0))
+        e2, f2 = lado(escena["der_tipo"], escena["der"], escena.get("der_offset", 0.0))
+        fc = (f"[0:v]{f1},setsar=1[l];[1:v]{f2},setsar=1[r];color=white:s={W}x{H}:r={FPS}[bg];"
+              f"[bg][l]overlay=0:0:shortest=0[a];[a][r]overlay=x={W - hw}+max(0\\,1-t/0.25)*{hw}:y=0,format=yuv420p[v]")
+        sh("ffmpeg", "-y", *e1, *e2, "-an", "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n), "-c:v", "libx264",
+           "-preset", "veryfast", "-crf", "18", "-r", str(FPS), str(destino))
+        return
     if escena["tipo"] == "video" and H > W:
         # vertical (Shorts): clip grande en el centro sobre una copia desenfocada que llena la pantalla
         off = escena.get("offset", 0.0)
@@ -337,7 +354,7 @@ def main(carpeta):
             if i == len(fr) - 1 and b.get("final"):
                 e["pausa"] += b["final"]
             e["nb"] = nb
-            for extra in ("sfx", "rotulo", "recuadro", "marcas", "rank", "sonido", "sonido_de", "sonido_archivo", "sonido_inicio"):
+            for extra in ("sfx", "rotulo", "recuadro", "marcas", "partida", "rank", "sonido", "sonido_de", "sonido_archivo", "sonido_inicio"):
                 if f.get(extra):
                     e[extra] = f[extra]
             if "card" in f:
@@ -354,6 +371,7 @@ def main(carpeta):
 
     # 2) fotos y tarjetas
     usadas = {n for e in escenas if e["tipo"] == "foto" for n in e["fotos"]}
+    usadas |= {e["partida"]["img"] for e in escenas if e.get("partida", {}).get("img")}
     with cf.ThreadPoolExecutor(6) as ex:
         rutas = dict(zip(usadas, ex.map(lambda n: preparar_foto(n, spec["fotos"][n], fotos_dir, trabajo,
                                                                 spec.get("difuminar", {})), usadas)))
@@ -362,6 +380,7 @@ def main(carpeta):
     if spec.get("intro"):
         INTRO_VIDEO, INTRO_AUDIO = RAIZ.parent / spec["intro"]["video"], RAIZ.parent / spec["intro"]["audio"]
     vids = {v for e in escenas if e["tipo"] == "video" for v in e["vids"]}
+    vids |= {e["partida"]["vid"] for e in escenas if e.get("partida", {}).get("vid")}
     faltan = [str(spec["videos"][v]) for v in vids if not (CLIPS / f"{spec['videos'][v]}.mp4").exists()]
     if faltan:
         subprocess.run([bash(), str(CLIPS / "descargar.sh"), *faltan], cwd=CLIPS, check=True)
@@ -402,6 +421,12 @@ def main(carpeta):
             e["img"] = str(CLIPS / f"{spec['videos'][e['vid']]}.mp4")
         else:
             e["img"] = str(rutas[e["foto"]] if e["tipo"] == "foto" else trabajo / f"card_{e['card']}.png")
+        if e.get("partida"):   # pantalla partida: fotos originales (sin borde ni recorte previo) o clips
+            pa = e["partida"]
+            e["izq"] = e["img"] if e["tipo"] == "video" else str(fotos_dir / f"{e['foto']}.jpg")
+            e["der_tipo"] = "video" if pa.get("vid") else "foto"
+            e["der"] = str(CLIPS / f"{spec['videos'][pa['vid']]}.mp4") if pa.get("vid") else str(fotos_dir / f"{pa['img']}.jpg")
+            e["der_offset"] = spec.get("videos_inicio", {}).get(pa.get("vid"), 0.0)
         t += e["dur"]
     (trabajo / "audio.txt").write_text("".join(f"file '{p}'\n" for p in lista_audio))
     # la voz de Google trae un ronroneo grave de fondo (se oye en las pausas como un motor): se limpia aquí
@@ -415,7 +440,7 @@ def main(carpeta):
     planos = []
     inicios = spec.get("videos_inicio", {})   # segundo del clip donde empieza lo importante (p. ej. una reacción)
     for e in escenas:
-        if dinamico and e["tipo"] in ("foto", "video") and e["dur"] > plano * 1.4:
+        if dinamico and e["tipo"] in ("foto", "video") and e["dur"] > plano * 1.4 and not e.get("partida"):
             k = max(2, round(e["dur"] / plano)); d = e["dur"] / k
             for j in range(k):
                 p = dict(e, ini=e["ini"] + j * d, dur=d, toma=j, ini0=e["ini"])
@@ -455,7 +480,7 @@ def main(carpeta):
     for e in planos:   # fotogramas de cada toma según su posición en la línea de tiempo (sin errores acumulados)
         e["nf"] = max(1, round((e["ini"] + e["dur"]) * FPS) - round(e["ini"] * FPS))
     for i, e in enumerate(planos):
-        h = hashlib.md5(f"{e['nf']}|{W}x{H}|{os.path.getmtime(e['img']) if e['tipo'] == 'foto' else ''}|{e.get('fondo')}|{bool(e.get('marcas'))}|{e.get('toma')}|{e['img']}|{e['dur']:.3f}|{e.get('movimiento')}|{e.get('punch')}|{e.get('corte')}|{e.get('offset')}".encode()).hexdigest()[:10]
+        h = hashlib.md5(f"{e['nf']}|{W}x{H}|{os.path.getmtime(e['img']) if e['tipo'] == 'foto' else ''}|{e.get('fondo')}|{bool(e.get('marcas'))}|{e.get('toma')}|{e['img']}|{e['dur']:.3f}|{e.get('movimiento')}|{e.get('punch')}|{e.get('corte')}|{e.get('offset')}|{e.get('partida')}".encode()).hexdigest()[:10]
         e["clip"] = trabajo / "clips" / f"{i:03d}_{h}.mp4"
     with cf.ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda e: clip(e, e["clip"]), planos))
@@ -498,6 +523,11 @@ def main(carpeta):
                if e["tipo"] == "foto" and e["foto"] in spec.get("credito_fotos", {})]
     cred_ev += [(e["ini"], e["ini"] + e["dur"], spec["credito_videos"][e["vid"]]) for e in planos
                 if e["tipo"] == "video" and e["vid"] in spec.get("credito_videos", {})]
+    for e in planos:   # pantalla partida: también el crédito de la imagen o el clip de la derecha
+        pa = e.get("partida") or {}
+        c2 = spec.get("credito_fotos", {}).get(pa.get("img")) or spec.get("credito_videos", {}).get(pa.get("vid"))
+        if c2:
+            cred_ev.append((e["ini"], e["ini"] + e["dur"], c2))
     kw_ev = []
     for e in escenas:
         if e.get("kw") and e["texto"]:

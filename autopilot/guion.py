@@ -14,7 +14,8 @@ Un guion es un JSON con esta forma (Short):
      "sonido_real": 0.8,                                           # solo con vid: se oye el sonido original del clip (0-1)
      "respiro": 2.5,                                               # con sonido_real: segundos de silencio de la voz tras la frase
      "efecto": "cristal", "efecto_en": "roto",                     # efecto de sonido (EFECTOS) en esa palabra
-     "cifra": "2,9 M$", "cifra_en": 3.0, "emoji": "😂", "emoji_en": 1.0, "kw": "palabra clave"}
+     "cifra": "2,9 M$", "cifra_en": 3.0, "emoji": "😂", "emoji_en": 1.0, "kw": "palabra clave",
+     "partida": "nombre"}                                          # solo largos: pantalla partida con otra foto o clip declarado
   ],
   "fuentes": [{"dato": "...", "fuente": "Medio", "url": "https://..."}],
   "portada_segundo": 2
@@ -174,6 +175,8 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
         for n in vid or []:
             if n not in nombres_vid:
                 e.append(f"frase {i + 1}: clip «{n}» no declarado en clips")
+        if f.get("partida") is not None and (g["formato"] != "largo" or f["partida"] not in nombres_img | nombres_vid):
+            e.append(f"frase {i + 1}: «partida» (solo en largos) debe ser una foto o clip declarado")
     for i, f in enumerate(g.get("extra_tiktok") or []):   # frases solo de la versión de TikTok
         for n in f.get("img") or []:
             if n not in nombres_img:
@@ -203,10 +206,14 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
                      "(cambia los datos sin vídeo libre por otros que sí lo tengan)")
         if con_son < 3:
             e.append(f"solo {con_son} frases con sonido_real: en la Dosis, al menos 3 momentos donde se oiga el sonido real del clip")
-        # 10-dic-2026 (dueño, prueba 4 «Está ok»): efectos de sonido en los momentos graciosos, como XpressTV
+        # 10-dic-2026 (dueño, prueba 4 «Está ok»): efectos de sonido en los momentos graciosos, como XpressTV.
+        # Prueba 5 (dueño: «quizá hay demasiados efectos»): pocos y escogidos, como mucho uno por dato.
         con_fx = sum(1 for f in frases if f.get("efecto"))
-        if con_fx < 6:
-            e.append(f"solo {con_fx} frases con «efecto»: en la Dosis, 6-12 efectos de sonido en los momentos graciosos o sorprendentes")
+        if not 4 <= con_fx <= 8:
+            e.append(f"{con_fx} frases con «efecto»: en la Dosis, 4-8 efectos de sonido, solo en los momentos más graciosos o sorprendentes")
+        for b in datos:
+            if sum(1 for f in b.get("frases", []) if f.get("efecto")) > 1:
+                e.append(f"dato «{b.get('nombre', '?')}»: como mucho un «efecto» por dato")
         # 7-dic-2026 (dueño): la Dosis es VARIADA, sin tema único, y con el título fijo de la serie
         n_ser = (cfg.get("calendario", {}).get("serie_dosis") or {}).get("datos", 25) if isinstance(cfg, dict) else 25
         if not g.get("titulo", "").startswith(f"{n_ser} cosas que no sabías hace 5 minutos"):
@@ -236,7 +243,7 @@ def _episodio_dosis(g: dict) -> int:
     return int(m.group(1)) if m else 0
 
 
-def _frase_larga(f: dict) -> dict:
+def _frase_larga(f: dict, fotos: set | None = None) -> dict:
     x = {"t": f["t"]}
     if f.get("img"):
         x["img"] = f["img"]
@@ -251,8 +258,17 @@ def _frase_larga(f: dict) -> dict:
             x["respiro"] = float(f["respiro"])   # la voz calla y se oye el sonido real del clip
     if _sfx(f):
         x["sfx"] = _sfx(f)
+    marcas = []
+    if f.get("partida"):   # 10-dic-2026 (dueño, prueba 5): comparación en pantalla partida, como XpressTV
+        x["partida"] = {"img": f["partida"]} if f["partida"] in (fotos or set()) else {"vid": f["partida"]}
     if f.get("emoji"):
-        x["marcas"] = [{"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, f.get("emoji_y", 0.5)], "tam": 200}]   # x 0.86 caía bajo los botones de TikTok/YouTube
+        marcas.append({"tipo": "emoji", "emoji": f["emoji"], "tam": 200, "en": float(f.get("emoji_en", 0.4)),
+                       "pos": [0.75, 0.24] if f.get("partida") else [0.76, f.get("emoji_y", 0.5)]})   # x 0.86 caía bajo los botones de TikTok/YouTube
+    if f.get("cifra"):     # etiqueta roja grande con la cifra del dato («+380 KM/H»)
+        marcas.append({"tipo": "texto", "texto": f["cifra"].upper(), "tam": 90, "en": float(f.get("cifra_en", 1.0)),
+                       "fondo": "#E62117", "pos": [0.25, 0.2] if f.get("partida") else [0.5, 0.22]})
+    if marcas:
+        x["marcas"] = marcas
     return x
 
 
@@ -276,7 +292,7 @@ def a_escenas_largo(g: dict, cred: dict, cvid: dict | None = None) -> dict:
     d["credito_fotos"] = {n: medios.credito_texto(cred[n]) for n in g.get("fotos", {})}
     bloques = []
     for i, b in enumerate(g["bloques"]):
-        frases = [_frase_larga(f) for f in b["frases"]]
+        frases = [_frase_larga(f, set(g.get("fotos", {}))) for f in b["frases"]]
         if b.get("numero") and g.get("tipo") == "dosis" and frases:
             # Formato XpressTV (4-dic-2026, dueño): sin tarjeta ni «Número X» hablado; el número va en un rótulo y el ritmo no para
             frases[0]["rotulo"] = {"texto": f"#{b['numero']}", **({"arriba": b["etiqueta"]} if b.get("etiqueta") else {})}
