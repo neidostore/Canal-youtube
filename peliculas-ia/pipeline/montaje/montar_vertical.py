@@ -38,6 +38,15 @@ def tramo_video(t, prod, tmp, i, desde_plano):
         return out
     cx, cy, z0, z1 = t.get("encuadre", [0.5, 0.5, 1.0, 1.06])
     labios = prod / "clips" / f"tramo_{i:02d}.mp4"
+    mov = prod / "mov" / f"tramo_{i:02d}.mp4"
+    if not labios.exists() and mov.exists():   # movimiento sin labios (tramo sin voz o voz en off): ya viene a su medida
+        ff("-i", mov, "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration={d},trim=duration={d},setsar=1",
+           "-an", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "18", out)
+        return out
+    if labios.exists() and mov.exists():   # movimiento + labios: ya viene a su medida
+        ff("-i", labios, "-vf", f"fps={FPS},tpad=stop_mode=clone:stop_duration={d},trim=duration={d},setsar=1",
+           "-an", "-pix_fmt", "yuv420p", "-c:v", "libx264", "-crf", "18", out)
+        return out
     if labios.exists():   # labios (MuseTalk) ya encuadrados: imagen fija hasta que empieza la voz, y fija al acabar
         ve = t.get("voz_en", 0.3)
         ff("-i", labios, "-vf", f"fps={FPS},tpad=start_mode=clone:start_duration={ve}:stop_mode=clone:stop_duration={d},"
