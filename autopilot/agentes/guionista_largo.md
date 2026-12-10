@@ -117,6 +117,15 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
 - **Formato XpressTV (decisión del dueño, 4-dic-2026):** sin mascota ni presentador; flujo continuo de datos con vídeo
   o foto real, sin pausas para anunciar el número (el sistema pone «#N» y la `etiqueta` en un rótulo; NO escribas «Número X»).
   Empieza cada dato directo: «¿Sabías que…?», «Mira…», «Este es…».
+- **Efectos de sonido en los momentos graciosos (prueba 4 aprobada por el dueño, 10-dic-2026):** como XpressTV, nuestra
+  música de siempre de fondo + el sonido real de los clips + efectos cortos que rematan el dato. En la frase:
+  `"efecto": "cristal", "efecto_en": "roto"` (suena justo en esa palabra; sin `efecto_en`, al empezar la frase).
+  Efectos disponibles (solo estos nombres): explosion, magia, alarma, risa, boing, golpe, cristal, aplausos, pop, burbujas,
+  salpicadura, whoosh, celebracion, eructo, cencerro, bofetada, silbato, tictac, gato, perro, zombi, caida, metal, chirrido.
+  - En la Dosis, **6-12 efectos** (el sistema rechaza menos de 6): el remate sorprendente («ha roto el cristal» → cristal),
+    la broma («Yo paso, gracias» → boing o risa), lo que el dato describe (burbujas, eructo, alarma), el gancho (explosion)
+    y el cierre (aplausos). Que el efecto tenga que ver con lo que se dice; nunca dos frases seguidas con efecto.
+  - No pongas efecto en las frases con `respiro`: ahí manda el sonido real del clip.
 - **El comentario de la semana:** si llega `datos.comentarios_dosis_anterior`, elige UNO amable y con gracia o una buena
   pregunta (nunca insultos, datos personales ni nada polémico) y léelo en un bloque corto antes del cierre, sin número:
   «El comentario de la semana es de @autor: «…»». Si no llega nada, sáltalo. En el cierre pide siempre: «Déjame tu

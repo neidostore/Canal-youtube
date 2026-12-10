@@ -13,6 +13,7 @@ Un guion es un JSON con esta forma (Short):
      "rank": {"n": 5, "texto": "Algo · 2,9 M$", "emoji": "📱"},       # solo al presentar un puesto
      "sonido_real": 0.8,                                           # solo con vid: se oye el sonido original del clip (0-1)
      "respiro": 2.5,                                               # con sonido_real: segundos de silencio de la voz tras la frase
+     "efecto": "cristal", "efecto_en": "roto",                     # efecto de sonido (EFECTOS) en esa palabra
      "cifra": "2,9 M$", "cifra_en": 3.0, "emoji": "😂", "emoji_en": 1.0, "kw": "palabra clave"}
   ],
   "fuentes": [{"dato": "...", "fuente": "Medio", "url": "https://..."}],
@@ -50,6 +51,34 @@ MUSICAS = {   # 1-dic-2026: el dueño decide quedarse SOLO con Wallpaper (la de 
 }
 # Tipos de Short con lista numerada del 5 al 1 en pantalla (3-dic-2026: «cosas» = serie «Mini Dosis de Shock #N: 5 cosas que no sabías»)
 LISTA = ("ranking", "cosas")
+
+# Efectos de sonido de la Biblioteca de audio de YouTube (prueba 4 aprobada por el dueño el 10-dic-2026: «Está ok»).
+# Los archivos viven en produccion/efectos/yt (fuera de git: no se pueden redistribuir). nombre → (archivo sin .wav, volumen)
+EFECTOS = {
+    "explosion": ("yt/explosion_sweep", 0.77), "magia": ("yt/magic_chime_c", 0.55), "alarma": ("yt/siren_whistle_c", 0.66),
+    "risa": ("yt/male_laugh_c", 0.66), "boing": ("yt/cartoon_boing", 0.88), "golpe": ("yt/cartoon_thunk_c", 0.66),
+    "cristal": ("yt/glass_shatter", 0.9), "aplausos": ("yt/hand_claps_c", 0.55), "pop": ("yt/pop", 0.6),
+    "burbujas": ("yt/bubbles_c", 0.6), "salpicadura": ("yt/water_splash_c", 0.6), "whoosh": ("yt/swoosh", 0.6),
+    "celebracion": ("yt/crowd_celebration_c", 0.55), "eructo": ("yt/burp", 0.6), "cencerro": ("yt/cowbell", 0.6),
+    "bofetada": ("yt/slap", 0.6), "silbato": ("yt/slide_whistle_drum", 0.6), "tictac": ("yt/clock_ticking_c", 0.5),
+    "gato": ("yt/cat_purr", 0.6), "perro": ("yt/dog_snarl", 0.6), "zombi": ("yt/zombie_roar", 0.5),
+    "caida": ("yt/drums_falling", 0.6), "metal": ("yt/metal_thud", 0.6), "chirrido": ("yt/straw_squeak_6", 0.5),
+}
+
+
+def _sfx(f: dict) -> dict | None:
+    """«efecto» del guion → sfx de montar, sonando en la palabra «efecto_en» (voz a 1,15× ≈ 2,8 palabras/s)."""
+    nombre = f.get("efecto")
+    if nombre not in EFECTOS:
+        return None
+    archivo, vol = EFECTOS[nombre]
+    if not (PROD / "efectos" / f"{archivo}.wav").exists():
+        print(f"AVISO: falta el efecto «{nombre}» ({archivo}.wav): la frase irá sin él")
+        return None
+    en, w = 0.0, (f.get("efecto_en") or "").lower()
+    if w and w in f["t"].lower():
+        en = round(len(f["t"][: f["t"].lower().find(w)].split()) / 2.8, 2)
+    return {"nombre": archivo, "vol": vol, "en": en}
 AMBIENTE_TIPO = {"cosas": "curiosa", "ranking": "epica", "historia": "tension", "misterio": "tension", "curiosidad": "curiosa", "dosis": "curiosa", "quiz": "curiosa", "versus": "epica"}
 
 
@@ -137,6 +166,8 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
             e.append(f"frase {i + 1}: «sonido_real» va solo con vid y entre 0 y 1")
         if f.get("respiro") is not None and (f.get("sonido_real") is None or not 0.5 <= float(f["respiro"]) <= 5):
             e.append(f"frase {i + 1}: «respiro» (0,5-5 s) va solo en frases con «sonido_real»")
+        if f.get("efecto") is not None and f["efecto"] not in EFECTOS:
+            e.append(f"frase {i + 1}: efecto «{f['efecto']}» no existe (usa uno de: {', '.join(EFECTOS)})")
         for n in img or []:
             if n not in nombres_img:
                 e.append(f"frase {i + 1}: foto «{n}» no declarada en fotos")
@@ -172,6 +203,10 @@ def validar(g: dict, cfg: dict | None = None) -> list[str]:
                      "(cambia los datos sin vídeo libre por otros que sí lo tengan)")
         if con_son < 3:
             e.append(f"solo {con_son} frases con sonido_real: en la Dosis, al menos 3 momentos donde se oiga el sonido real del clip")
+        # 10-dic-2026 (dueño, prueba 4 «Está ok»): efectos de sonido en los momentos graciosos, como XpressTV
+        con_fx = sum(1 for f in frases if f.get("efecto"))
+        if con_fx < 6:
+            e.append(f"solo {con_fx} frases con «efecto»: en la Dosis, 6-12 efectos de sonido en los momentos graciosos o sorprendentes")
         # 7-dic-2026 (dueño): la Dosis es VARIADA, sin tema único, y con el título fijo de la serie
         n_ser = (cfg.get("calendario", {}).get("serie_dosis") or {}).get("datos", 25) if isinstance(cfg, dict) else 25
         if not g.get("titulo", "").startswith(f"{n_ser} cosas que no sabías hace 5 minutos"):
@@ -214,6 +249,8 @@ def _frase_larga(f: dict) -> dict:
         x["sonido"] = float(f["sonido_real"])
         if f.get("respiro"):
             x["respiro"] = float(f["respiro"])   # la voz calla y se oye el sonido real del clip
+    if _sfx(f):
+        x["sfx"] = _sfx(f)
     if f.get("emoji"):
         x["marcas"] = [{"tipo": "emoji", "emoji": f["emoji"], "pos": [0.76, f.get("emoji_y", 0.5)], "tam": 200}]   # x 0.86 caía bajo los botones de TikTok/YouTube
     return x
@@ -326,6 +363,8 @@ def a_escenas(g: dict, cred: dict, cvid: dict | None = None) -> dict:
         if f.get("rank"):
             x["rank"] = f["rank"]
             x["sfx"] = {"nombre": "ding", "vol": 0.4 if f["rank"]["n"] == 1 else 0.25, "en": 0.1}
+        elif _sfx(f):
+            x["sfx"] = _sfx(f)
         if f.get("cifra"):
             marcas.append({"tipo": "texto", "texto": f["cifra"], "pos": [0.5, 0.68], "tam": 60,   # 0.78 lo tapaba el título de YouTube / texto de TikTok
                            "en": f.get("cifra_en", 2.0), "fondo": f.get("cifra_color", "#E53935")})
