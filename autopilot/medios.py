@@ -237,15 +237,18 @@ def buscar_pixabay(consulta: str, n: int = 6) -> list[dict]:
     k = clave_pixabay()
     if not k:
         return []
-    u = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": k, "q": consulta[:100], "per_page": max(3, n),
+    u = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode({"key": k, "q": consulta[:100], "per_page": max(10, 3 * n),
                                                                        "safesearch": "true", "order": "popular"})
     try:
         d = json.loads(_get(u, intentos=2))
     except Exception as e:
         print(f"AVISO: búsqueda en Pixabay falló: {type(e).__name__}")   # sin la URL: lleva la clave
         return []
+    # Solo grabaciones reales: fuera lo generado con IA, animaciones y 3D (lo que se nombra se ve, de verdad)
+    falso = re.compile(r"\b(ai|ai generated|artificial intelligence|generated|cartoon|animation|animated|3d|render|cgi|illustration)\b", re.I)
+    reales = [h for h in d.get("hits", []) if not falso.search(h.get("tags", ""))]
     return [{"titulo": h.get("tags", "")[:90], "id": h["id"], "segundos": h.get("duration", 0), "autor": h.get("user", ""),
-             "licencia": "Pixabay", "libre": True, "sonido": None, "fuente": "pixabay"} for h in d.get("hits", [])[:n]]
+             "licencia": "Pixabay", "libre": True, "sonido": None, "fuente": "pixabay"} for h in reales[:n]]
 
 
 def bajar_pixabay_video(vid: int, desde: float = 0, segundos: float = 12) -> tuple[str, dict]:
