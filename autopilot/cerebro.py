@@ -219,6 +219,8 @@ def entregar(con, tarea_id: int, resultado: dict) -> str:
     if a in ("guionista_short", "guionista_largo", "corrector"):
         g = resultado
         errores = G.validar(g, cfg)
+        if not errores:
+            errores = G.repetidos(con, g, v["id"])
         if errores:
             con.execute("UPDATE tareas SET datos=? WHERE id=?", (js({**(t["datos"] or {}), "errores_formato": errores}), tarea_id))
             if cerrar_tarea(con, tarea_id, error="; ".join(errores)) == "fallida":

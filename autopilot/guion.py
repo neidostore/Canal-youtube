@@ -138,6 +138,32 @@ def minimo_largo(g: dict, cfg: dict | None) -> float:
     return cfg.get("calidad", {}).get("largo_min_segundos", 240)
 
 
+def medios_de(g: dict) -> dict[str, str]:
+    """Fotos y clips de un guion: clave única («foto:Archivo.jpg», «commons:Vídeo.webm», «pixabay:123», «pexels:456») → nombre."""
+    m = {}
+    for n, v in (g.get("fotos") or {}).items():
+        m[f"foto:{v}"] = n
+    for n, v in (g.get("clips") or {}).items():
+        m[f"pexels:{v}"] = n
+    for n, c in (g.get("clips_commons") or {}).items():
+        if isinstance(c, dict):
+            m[f"pixabay:{c['pixabay']}" if c.get("pixabay") else f"commons:{c.get('archivo')}"] = n
+    return m
+
+
+def repetidos(con, g: dict, video_id: str) -> list[str]:
+    """11-dic-2026 (dueño: «algunos clips me suenan de algún ranking… cuidado para no repetir»): en los largos, ninguna foto
+    ni clip que ya haya salido en un vídeo aprobado, programado o publicado (Short o largo)."""
+    if g.get("formato") != "largo":
+        return []
+    mios, usados = medios_de(g), {}
+    for vid, gj in con.execute("SELECT id, guion FROM videos WHERE id<>? AND guion IS NOT NULL AND "
+                               "estado IN ('aprobado','programado','publicado')", (video_id,)):
+        for k in set(medios_de(json.loads(gj) if isinstance(gj, str) else gj)) & set(mios):
+            usados.setdefault(k, vid)
+    return [f"«{mios[k]}» ({k.split(':', 1)[1]}) ya salió en {vid}: busca otra foto o clip, o cambia el dato" for k, vid in usados.items()]
+
+
 def validar(g: dict, cfg: dict | None = None) -> list[str]:
     """Errores que impiden producir. Lista vacía = válido."""
     e = []

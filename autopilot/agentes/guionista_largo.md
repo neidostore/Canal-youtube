@@ -121,6 +121,10 @@ XpressTV (+200 episodios de «Cosas que no sabías en 5 minutos», ~5:30, 10-13 
     `medios.buscar_pexels(r'…')` para animales, naturaleza, comida u objetos genéricos (un pulpo es un pulpo).
   - Lo que se nombra sigue siendo lo que se ve: si el dato es de un modelo, lugar o persona concretos, el clip tiene que ser
     de ESO; un clip genérico solo vale cuando el dato habla de la especie u objeto en general.
+  - **Nada repetido (11-dic-2026, dueño):** ninguna foto ni clip que ya haya salido en otro vídeo del canal (Shorts y
+    rankings incluidos). El sistema RECHAZA el guion si repite alguno y te dice cuál. Si un dato solo tiene ese clip, cambia el dato.
+  - **Clips virales:** elige el momento más espectacular del clip (algo que se rompe, salta, explota, se transforma, una
+    reacción) y evita planos quietos o de documental tranquilo. Si dudas entre dos datos, gana el que tiene el clip más llamativo.
   - Foto solo para lo que no tiene vídeo libre y merece la pena igual (máximo 1 de cada 3 datos).
 - **Formato XpressTV (decisión del dueño, 4-dic-2026):** sin mascota ni presentador; flujo continuo de datos con vídeo
   o foto real, sin pausas para anunciar el número (el sistema pone «#N» y la `etiqueta` en un rótulo; NO escribas «Número X»).
