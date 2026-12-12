@@ -1,0 +1,28 @@
+{
+ "voz": {"nombre": "es-ES-AlvaroNeural", "idioma": "es-ES", "velocidad": "+12%"},
+ "reparto": {
+  "leo":  {"piel": "#f1c7a1", "ropa": "#f2b84b", "pelo": "tupe", "pelo_color": "#4a2e1f"},
+  "don":  {"piel": "#c98f65", "ropa": "#e0603f", "pelo": "corto", "pelo_color": "#1f1a17", "bigote": 1, "corbata": "#1d1b26"},
+  "ana":  {"piel": "#f5d3b5", "ropa": "#8a62d9", "pelo": "melena", "pelo_color": "#7a4a26"},
+  "rizo": {"piel": "#e9b48c", "ropa": "#4b8fd9", "pelo": "rizos", "pelo_color": "#2e211b", "gafas": 1}
+ },
+ "planos": [
+  {"texto": "¿Te imaginas hacerte rico con la idea más tonta del mundo?", "fondo": "salon",
+   "actores": [{"quien": "leo", "x": 540, "y": 1880, "escala": 1.0, "expr": ["duda", "sorpresa"], "brazos": ["jarra", "cabeza"], "habla": true}],
+   "efecto": "burbujas"},
+  {"texto": "Pues hay gente que lo ha hecho.", "fondo": "oficina",
+   "actores": [{"quien": "don", "x": 540, "y": 1880, "escala": 1.0, "expr": "chulo", "brazos": ["jarra", "señala"], "habla": true}],
+   "efecto": "billetes"},
+  {"texto": "Todos se reían de ellos...", "fondo": "escenario",
+   "actores": [{"quien": "ana", "x": 200, "y": 1860, "escala": 0.62, "expr": "feliz", "brazos": ["jarra", "jarra"]},
+               {"quien": "rizo", "x": 540, "y": 1860, "escala": 0.62, "expr": "feliz", "brazos": ["cruzados", "cruzados"]},
+               {"quien": "leo", "x": 880, "y": 1860, "escala": 0.62, "expr": "chulo", "brazos": ["jarra", "abajo"], "espejo": true}]},
+  {"texto": "hasta que vieron cuánto dinero ganaban.", "fondo": "escenario", "cartel": {"texto": "MILLONES €", "y": 360},
+   "actores": [{"quien": "ana", "x": 200, "y": 1860, "escala": 0.62, "expr": "sorpresa", "brazos": ["cabeza", "cabeza"]},
+               {"quien": "rizo", "x": 540, "y": 1860, "escala": 0.62, "expr": "miedo", "brazos": ["arriba", "arriba"], "tiembla": true},
+               {"quien": "leo", "x": 880, "y": 1860, "escala": 0.62, "expr": "sorpresa", "brazos": ["cabeza", "cabeza"], "espejo": true}]},
+  {"texto": "Hoy te cuento la más loca. Quédate hasta el final.", "fondo": "noche",
+   "actores": [{"quien": "leo", "x": 540, "y": 1880, "escala": 1.0, "expr": "feliz", "brazos": ["abajo", "saluda"], "habla": true}],
+   "efecto": "bombilla", "efecto_x": 820, "efecto_y": 560}
+ ]
+}

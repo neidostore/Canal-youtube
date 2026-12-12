@@ -1,0 +1,332 @@
+"""Dibujo vectorial (pycairo) de los personajes y fondos del formato «explicado».
+Estilo propio de Neido: cuerpos de gominola, cabezas grandes, contorno oscuro grueso,
+mejillas, ojos con brillo y acento amarillo. Todo es código: los personajes son siempre iguales."""
+import math, random
+import cairo
+
+TINTA = (0.11, 0.10, 0.15)
+W, H = 1080, 1920
+
+
+def hexa(c):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def rellena_y_traza(ctx, color, ancho=10):
+    ctx.set_source_rgb(*hexa(color) if isinstance(color, str) else color)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*TINTA)
+    ctx.set_line_width(ancho)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke()
+
+
+def rect_redondo(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    ctx.close_path()
+
+
+def elipse(ctx, cx, cy, rx, ry):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(rx, ry)
+    ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
+
+
+def tubo(ctx, puntos, color, grosor=30):
+    """Brazo o pierna: línea gruesa con contorno."""
+    for g, c in ((grosor + 18, TINTA), (grosor, hexa(color))):
+        ctx.set_source_rgb(*c); ctx.set_line_width(g)
+        ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.move_to(*puntos[0])
+        if len(puntos) == 3:
+            ctx.curve_to(*puntos[1], *puntos[1], *puntos[2])
+        else:
+            for p in puntos[1:]:
+                ctx.line_to(*p)
+        ctx.stroke()
+
+
+# ---------- expresiones ----------
+EXPR = {
+    #            cejas (ángulo, altura)  boca (curva)  párpado  pupila escala
+    "normal":   dict(ceja=0, alt=0, curva=0.25, parp=0, pup=1.0),
+    "feliz":    dict(ceja=-0.12, alt=-8, curva=0.9, parp=0, pup=1.0),
+    "triste":   dict(ceja=0.35, alt=4, curva=-0.6, parp=0.25, pup=1.0),
+    "enfadado": dict(ceja=-0.45, alt=12, curva=-0.5, parp=0.15, pup=0.9),
+    "sorpresa": dict(ceja=0.0, alt=-26, curva=0.0, parp=0, pup=0.7),
+    "chulo":    dict(ceja=-0.1, alt=6, curva=0.5, parp=0.5, pup=1.0),
+    "duda":     dict(ceja=0.25, alt=-10, curva=-0.15, parp=0.1, pup=1.0, asim=True),
+    "miedo":    dict(ceja=0.4, alt=-18, curva=-0.4, parp=0, pup=0.6),
+}
+
+# ---------- poses de brazos: (hombro→codo→mano) relativos, para brazo derecho; el izquierdo se refleja
+POSES = {
+    "abajo":    [(0, 0), (40, 150), (55, 300)],
+    "arriba":   [(0, 0), (90, -120), (110, -280)],
+    "jarra":    [(0, 0), (120, 110), (30, 200)],
+    "señala":   [(0, 0), (170, -20), (330, -40)],
+    "cabeza":   [(0, 0), (120, -150), (20, -290)],
+    "cruzados": [(0, 0), (60, 150), (-150, 140)],
+    "mano_up":  [(0, 0), (130, 60), (150, -110)],
+}
+
+
+def personaje(ctx, spec, est, t=0.0):
+    """Dibuja con origen en los pies (0,0). Altura ≈ 1050 px a escala 1.
+    spec: piel, ropa, pantalon, pelo, pelo_color, extra (bigote/gafas/gorra)
+    est: expr, boca (0..1 apertura), parpadeo (0..1), brazos (izq, der), mira (-1..1)"""
+    e = EXPR.get(est.get("expr", "normal"), EXPR["normal"])
+    piel, ropa = spec["piel"], spec["ropa"]
+    bi, bd = est.get("brazos", ("abajo", "abajo"))
+    hx, hy = 165, -610               # hombro derecho
+    cab_y = -840
+    sacude = est.get("sacude", 0)
+    if bd == "saluda":
+        bd = "mano_up"
+    # piernas
+    for s in (-1, 1):
+        tubo(ctx, [(s * 70, -300), (s * 72, -40)], spec.get("pantalon", "#3b4a6b"), 34)
+        elipse(ctx, s * 88, -22, 52, 26); rellena_y_traza(ctx, spec.get("zapato", "#2a2733"), 9)
+    # brazos detrás si cruzados no (los dibujamos después del cuerpo)
+    # cuerpo de gominola
+    rect_redondo(ctx, -205, -680, 410, 420, 150)
+    rellena_y_traza(ctx, ropa, 11)
+    # cuello de la camiseta
+    ctx.arc(0, -678, 62, 0.15 * math.pi, 0.85 * math.pi)
+    ctx.set_source_rgb(*TINTA); ctx.set_line_width(8); ctx.stroke()
+    if spec.get("corbata"):
+        ctx.move_to(0, -640); ctx.line_to(-24, -600); ctx.line_to(0, -470); ctx.line_to(24, -600); ctx.close_path()
+        rellena_y_traza(ctx, spec["corbata"], 7)
+    # brazos
+    ola = math.sin(t * 9) * 25 if est.get("brazos", ("", ""))[1] == "saluda" else 0
+    for s, pose in ((-1, bi), (1, bd)):
+        p = POSES.get(pose, POSES["abajo"])
+        pts = [(s * (hx + x), hy + y + (ola if (s == 1 and i == 2) else 0)) for i, (x, y) in enumerate(p)]
+        if pose == "cruzados":
+            pts = [(s * hx, hy), (s * (hx + 40), hy + 150), (-s * 120, hy + 150 - (s + 1) * 10)]
+        tubo(ctx, pts, ropa, 44)
+        ctx.arc(pts[-1][0], pts[-1][1], 32, 0, 2 * math.pi); rellena_y_traza(ctx, piel, 9)
+    # cabeza
+    ctx.save(); ctx.translate(0, cab_y); ctx.rotate(est.get("ladeo", 0) + sacude)
+    pelo_detras(ctx, spec)
+    elipse(ctx, 0, 0, 215, 205); rellena_y_traza(ctx, piel, 11)
+    # orejas
+    for s in (-1, 1):
+        elipse(ctx, s * 212, 10, 32, 40); rellena_y_traza(ctx, piel, 9)
+    elipse(ctx, 0, 0, 205, 196); ctx.set_source_rgb(*hexa(piel)); ctx.fill()
+    pelo_delante(ctx, spec)
+    cara(ctx, spec, e, est)
+    ctx.restore()
+    for s, pose in ((-1, bi), (1, bd)):   # manos en la cabeza: por delante del pelo
+        if pose == "cabeza":
+            x, y = POSES["cabeza"][-1]
+            ctx.arc(s * (hx + x), hy + y, 32, 0, 2 * math.pi); rellena_y_traza(ctx, piel, 9)
+
+
+def pelo_detras(ctx, spec):
+    est, col = spec.get("pelo", "corto"), spec.get("pelo_color", "#3a2a22")
+    if est == "melena":
+        rect_redondo(ctx, -245, -150, 490, 420, 140); rellena_y_traza(ctx, col, 11)
+    if est == "coleta":
+        elipse(ctx, 0, -230, 70, 60); rellena_y_traza(ctx, col, 10)
+
+
+def pelo_delante(ctx, spec):
+    est, col = spec.get("pelo", "corto"), spec.get("pelo_color", "#3a2a22")
+    if est in ("corto", "melena", "coleta"):
+        ctx.move_to(-212, -10)
+        ctx.curve_to(-230, -190, -80, -250, 30, -235)
+        ctx.curve_to(170, -225, 240, -130, 212, -10)
+        ctx.curve_to(150, -150, 40, -160, -40, -175)
+        ctx.curve_to(-90, -120, -160, -100, -212, -10)
+        ctx.close_path(); rellena_y_traza(ctx, col, 10)
+    elif est == "rizos":
+        for i in range(11):
+            a = math.pi + i * math.pi / 10
+            elipse(ctx, 200 * math.cos(a), -40 + 190 * math.sin(a), 62, 58); rellena_y_traza(ctx, col, 9)
+        elipse(ctx, 0, -150, 170, 70); ctx.set_source_rgb(*hexa(col)); ctx.fill()
+    elif est == "tupe":
+        ctx.move_to(-205, -20); ctx.curve_to(-220, -210, 60, -330, 200, -200)
+        ctx.curve_to(260, -150, 225, -60, 208, -20)
+        ctx.curve_to(120, -150, -60, -140, -205, -20); ctx.close_path(); rellena_y_traza(ctx, col, 10)
+    if spec.get("gorra"):
+        ctx.move_to(-205, -60); ctx.curve_to(-200, -280, 200, -280, 205, -60); ctx.close_path()
+        rellena_y_traza(ctx, spec["gorra"], 10)
+        rect_redondo(ctx, -60, -85, 330, 48, 24); rellena_y_traza(ctx, spec["gorra"], 9)
+
+
+def cara(ctx, spec, e, est):
+    mira = est.get("mira", 0) * 12
+    parp = max(e["parp"], est.get("parpadeo", 0))
+    for s in (-1, 1):
+        ex, ey = s * 78, 5
+        ctx.save()
+        elipse(ctx, ex, ey, 46, 54 * (1 - parp) + 3)
+        rellena_y_traza(ctx, "#ffffff", 8)
+        if parp < 0.85:
+            elipse(ctx, ex, ey, 46, 54 * (1 - parp) + 3); ctx.clip()
+            r = 22 * e["pup"]
+            ctx.arc(ex + mira, ey + 6, r, 0, 2 * math.pi); ctx.set_source_rgb(*TINTA); ctx.fill()
+            ctx.arc(ex + mira + r * 0.35, ey + 6 - r * 0.4, r * 0.32, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+        ctx.restore()
+        if parp > 0.1:  # párpado
+            ctx.move_to(ex - 50, ey - 54 * (1 - parp) + 2); ctx.line_to(ex + 50, ey - 54 * (1 - parp) + 2)
+            ctx.set_source_rgb(*TINTA); ctx.set_line_width(8); ctx.stroke()
+        # ceja
+        ang = e["ceja"] * s * (-1 if (e.get("asim") and s < 0) else 1)
+        ctx.save(); ctx.translate(ex, ey - 82 + e["alt"]); ctx.rotate(ang)
+        ctx.move_to(-38, 0); ctx.line_to(38, 0); ctx.set_source_rgb(*TINTA)
+        ctx.set_line_width(15); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke(); ctx.restore()
+        # mejilla
+        elipse(ctx, s * 128, 82, 34, 20); ctx.set_source_rgba(1, 0.45, 0.45, 0.35); ctx.fill()
+    if spec.get("gafas"):
+        for s in (-1, 1):
+            ctx.arc(s * 78, 5, 66, 0, 2 * math.pi); ctx.set_source_rgb(*TINTA); ctx.set_line_width(9); ctx.stroke()
+        ctx.move_to(-12, 0); ctx.line_to(12, 0); ctx.stroke()
+    # nariz
+    ctx.move_to(-6, 40); ctx.curve_to(-30, 80, 10, 92, 18, 78)
+    ctx.set_source_rgb(*TINTA); ctx.set_line_width(7); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    if spec.get("bigote"):
+        ctx.move_to(0, 100); ctx.curve_to(-40, 80, -100, 100, -110, 130); ctx.curve_to(-60, 115, -20, 122, 0, 112)
+        ctx.curve_to(20, 122, 60, 115, 110, 130); ctx.curve_to(100, 100, 40, 80, 0, 100)
+        rellena_y_traza(ctx, spec.get("pelo_color", "#3a2a22"), 6)
+    # boca
+    ab = est.get("boca", 0)
+    by = 138 if spec.get("bigote") else 125
+    if e is EXPR["sorpresa"] or est.get("expr") == "sorpresa":
+        ab = max(ab, 0.55)
+    if ab > 0.08:
+        ancho = 62 + 10 * e["curva"]
+        alto = 14 + 62 * ab
+        ctx.move_to(-ancho, by - 6 * e["curva"])
+        ctx.curve_to(-ancho * 0.6, by + alto * (1.2 + e["curva"] * 0.3), ancho * 0.6, by + alto * (1.2 + e["curva"] * 0.3), ancho, by - 6 * e["curva"])
+        ctx.curve_to(ancho * 0.5, by - 10 + alto * 0.15 * min(0, e["curva"]), -ancho * 0.5, by - 10, -ancho, by - 6 * e["curva"])
+        ctx.close_path(); rellena_y_traza(ctx, "#7a2630", 8)
+        # lengua
+        ctx.save(); ctx.move_to(-ancho, by); ctx.curve_to(-ancho * 0.6, by + alto * 1.2, ancho * 0.6, by + alto * 1.2, ancho, by)
+        ctx.close_path(); ctx.clip()
+        elipse(ctx, 0, by + alto * 0.95, ancho * 0.55, alto * 0.35); ctx.set_source_rgb(*hexa("#e2626e")); ctx.fill(); ctx.restore()
+    else:
+        c = e["curva"] * 38
+        ctx.move_to(-48, by); ctx.curve_to(-20, by + c, 20, by + c, 48, by)
+        ctx.set_source_rgb(*TINTA); ctx.set_line_width(11); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+
+
+# ---------- fondos ----------
+def degradado(ctx, a, b, y0=0, y1=H):
+    g = cairo.LinearGradient(0, y0, 0, y1); g.add_color_stop_rgb(0, *hexa(a)); g.add_color_stop_rgb(1, *hexa(b))
+    ctx.rectangle(0, y0, W, y1 - y0); ctx.set_source(g); ctx.fill()
+
+
+def fondo(ctx, nombre, t=0.0):
+    if nombre == "salon":
+        degradado(ctx, "#3d3a6b", "#2b2850", 0, 1380)
+        degradado(ctx, "#6b4a3a", "#4e3529", 1380, H)
+        for i in range(8):  # tablas del suelo
+            ctx.move_to(0, 1380 + i * 80); ctx.line_to(W, 1380 + i * 80)
+        ctx.set_source_rgba(0, 0, 0, 0.15); ctx.set_line_width(4); ctx.stroke()
+        # ventana nocturna
+        rect_redondo(ctx, 600, 330, 360, 420, 18); rellena_y_traza(ctx, "#1d2a55", 12)
+        random.seed(3)
+        for _ in range(14):
+            x, y = 620 + random.random() * 320, 350 + random.random() * 380
+            ctx.arc(x, y, 3 + 2 * abs(math.sin(t * 2 + x)), 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 0.85, 0.9); ctx.fill()
+        ctx.move_to(780, 330); ctx.line_to(780, 750); ctx.move_to(600, 540); ctx.line_to(960, 540)
+        ctx.set_source_rgb(*TINTA); ctx.set_line_width(10); ctx.stroke()
+        # cuadro
+        rect_redondo(ctx, 110, 380, 260, 300, 10); rellena_y_traza(ctx, "#f3ead6", 10)
+        ctx.arc(240, 530, 80, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#f2b84b")); ctx.fill()
+        # sofá
+        rect_redondo(ctx, -40, 1120, 460, 300, 60); rellena_y_traza(ctx, "#4b5fa8", 10)
+    elif nombre == "oficina":
+        degradado(ctx, "#e9e3d3", "#d8cfba", 0, 1400)
+        degradado(ctx, "#a8805c", "#8c6a4b", 1400, H)
+        rect_redondo(ctx, 90, 300, 420, 520, 14); rellena_y_traza(ctx, "#bfe3f2", 12)
+        for i, h in enumerate((260, 380, 200, 330, 240)):
+            ctx.rectangle(110 + i * 80, 800 - h, 66, h); ctx.set_source_rgb(*hexa("#8fb4c9")); ctx.fill()
+        ctx.move_to(300, 300); ctx.line_to(300, 820); ctx.set_source_rgb(*TINTA); ctx.set_line_width(10); ctx.stroke()
+        rect_redondo(ctx, 640, 380, 330, 120, 10); rellena_y_traza(ctx, "#7a5a3f", 9)
+        rect_redondo(ctx, 640, 560, 330, 120, 10); rellena_y_traza(ctx, "#7a5a3f", 9)
+        for i in range(5):
+            rect_redondo(ctx, 660 + i * 60, 400 + (i % 2) * 10, 44, 92 - (i % 2) * 10, 6)
+            rellena_y_traza(ctx, ["#d9534f", "#f2b84b", "#4b8fd9", "#5bb06a", "#9b6bd9"][i], 6)
+        rect_redondo(ctx, 600, 1250, 600, 70, 14); rellena_y_traza(ctx, "#7a5a3f", 10)
+    elif nombre == "noche":
+        degradado(ctx, "#141a45", "#2c2468")
+        random.seed(7)
+        for _ in range(70):
+            x, y = random.random() * W, random.random() * 1300
+            ctx.arc(x, y, 2 + 2.5 * abs(math.sin(t * 1.5 + x * 0.3)), 0, 2 * math.pi); ctx.set_source_rgba(1, 1, 1, 0.85); ctx.fill()
+        for i in range(14):
+            h = 250 + (i * 137) % 380
+            ctx.rectangle(i * 80 - 10, 1520 - h, 84, h + 400); ctx.set_source_rgb(*hexa("#1c1838")); ctx.fill()
+            for j in range(0, h - 60, 70):
+                if (i * 7 + j) % 3:
+                    ctx.rectangle(i * 80 + 12, 1520 - h + 40 + j, 18, 26); ctx.set_source_rgba(1, 0.85, 0.4, 0.7); ctx.fill()
+    elif nombre == "escenario":
+        degradado(ctx, "#5b2340", "#2d1022")
+        for x in (200, 540, 880):
+            g = cairo.LinearGradient(x, 0, x, 1500)
+            g.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.35); g.add_color_stop_rgba(1, 1, 0.95, 0.7, 0)
+            ctx.move_to(x - 40, 0); ctx.line_to(x + 40, 0); ctx.line_to(x + 260, 1500); ctx.line_to(x - 260, 1500)
+            ctx.close_path(); ctx.set_source(g); ctx.fill()
+        degradado(ctx, "#6a4630", "#4c3020", 1500, H)
+    else:  # liso
+        g = cairo.RadialGradient(540, 900, 50, 540, 900, 1200)
+        g.add_color_stop_rgb(0, *hexa("#3b2f63")); g.add_color_stop_rgb(1, *hexa("#17122b"))
+        ctx.rectangle(0, 0, W, H); ctx.set_source(g); ctx.fill()
+
+
+# ---------- elementos ----------
+def cartel(ctx, texto, cx, cy, escala=1.0, tam=150):
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala, escala)
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(tam)
+    ext = ctx.text_extents(texto)
+    w, h = ext.width + 110, tam * 1.25
+    ctx.save(); ctx.translate(10, 14); rect_redondo(ctx, -w / 2, -h / 2, w, h, 34)
+    ctx.set_source_rgba(0, 0, 0, 0.3); ctx.fill(); ctx.restore()
+    rect_redondo(ctx, -w / 2, -h / 2, w, h, 34); rellena_y_traza(ctx, "#ffffff", 12)
+    ctx.move_to(-ext.width / 2 - ext.x_bearing, -ext.height / 2 - ext.y_bearing)
+    ctx.set_source_rgb(*TINTA); ctx.show_text(texto)
+    ctx.restore()
+
+
+def burbujas(ctx, cx, cy, t, signos="?!?!"):
+    for i, s in enumerate(signos):
+        a = math.pi * (1.1 + 0.8 * i / max(1, len(signos) - 1))
+        x, y = cx + 340 * math.cos(a), cy - 60 + 300 * math.sin(a) + 14 * math.sin(t * 3 + i)
+        for dx, dy, r in ((-30, 8, 50), (25, -6, 56), (0, 20, 48)):
+            ctx.new_sub_path(); ctx.arc(x + dx, y + dy, r, 0, 2 * math.pi)
+        ctx.set_source_rgb(*hexa("#4a4560")); ctx.fill()
+        ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        ctx.set_font_size(72); e = ctx.text_extents(s)
+        ctx.move_to(x - e.width / 2 - e.x_bearing, y + e.height / 2); ctx.set_source_rgb(*hexa("#ffd23f")); ctx.show_text(s)
+
+
+def billetes(ctx, t, n=14):
+    random.seed(11)
+    for i in range(n):
+        x0 = random.random() * W; v = 300 + random.random() * 300; f = random.random()
+        y = ((t * v + f * 2200) % 2300) - 200
+        x = x0 + 60 * math.sin(t * 2 + i)
+        ctx.save(); ctx.translate(x, y); ctx.rotate(math.sin(t * 3 + i) * 0.6)
+        rect_redondo(ctx, -80, -42, 160, 84, 10); rellena_y_traza(ctx, "#7bc47f", 7)
+        ctx.arc(0, 0, 24, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#4e9a54")); ctx.fill()
+        ctx.restore()
+
+
+def bombilla(ctx, cx, cy, t):
+    brillo = 0.5 + 0.5 * abs(math.sin(t * 4))
+    for r in (150, 115):
+        ctx.arc(cx, cy, r, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.9, 0.3, 0.12 * brillo); ctx.fill()
+    ctx.arc(cx, cy, 80, 0, 2 * math.pi); rellena_y_traza(ctx, "#ffe066", 10)
+    rect_redondo(ctx, cx - 38, cy + 66, 76, 60, 10); rellena_y_traza(ctx, "#9aa1ad", 8)
+    for i in range(8):
+        a = i * math.pi / 4
+        ctx.move_to(cx + 105 * math.cos(a), cy + 105 * math.sin(a)); ctx.line_to(cx + 140 * math.cos(a), cy + 140 * math.sin(a))
+    ctx.set_source_rgb(*hexa("#ffd23f")); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()

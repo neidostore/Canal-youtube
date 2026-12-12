@@ -7,3 +7,4 @@ __pycache__/
 peliculas-ia/producciones/**/salida/
 peliculas-ia/pipeline/cortinilla/frames/
 peliculas-ia/producciones/**/labios_entrada/
+peliculas-ia/producciones/**/tmp/
