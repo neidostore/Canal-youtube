@@ -604,6 +604,12 @@ async function pc(url, req, env) {
     const it = await getItem(env, cuerpo.id);
     if (!it) throw new Error("no existe " + cuerpo.id);
     if (cuerpo.estado) it.estado = cuerpo.estado;
+    if (cuerpo.fecha_utc) {   // fecha movida desde el PC (en YouTube ya la cambió el PC): solo vídeos programados y a futuro
+      if (it.estado !== "programado") throw new Error("solo se mueve la fecha de un vídeo programado");
+      const f = Date.parse(cuerpo.fecha_utc);
+      if (!(f > Date.now())) throw new Error("fecha no válida o pasada");
+      it.fecha_utc = new Date(f).toISOString().replace(/\.\d+Z$/, ".000Z");
+    }
     await putItem(env, it);
     if (cuerpo.nota) await decir(env, esc(cuerpo.nota));
     return { ok: true };

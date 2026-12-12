@@ -87,6 +87,12 @@ await boton("ok:s2:1"); ok(ultimo().includes("próximo ciclo"), "aprobado: lo su
 r = await pc("programado", { id: "s2", version: 3, youtube_id: "YTX" }); ok(r.ok === false, "versión distinta → no se programa");
 r = await pc("programado", { id: "s2", version: 1, youtube_id: "YTX" }); ok(r.ok && ultimo().includes("Programado"), "versión aprobada → programado");
 
+// mover la fecha desde el PC: solo vídeos programados y a una fecha futura
+const manana = new Date(Math.ceil(Date.now() / 60000) * 60000 + 864e5).toISOString().replace(/\.\d+Z$/, ".000Z");
+r = await pc("estado", { id: "s2", fecha_utc: manana }); ok(r.ok && JSON.parse(kv.get("item:s2")).fecha_utc === manana, "fecha movida desde el PC");
+r = await pc("estado", { id: "s2", fecha_utc: "2020-01-01T00:00:00Z" }); ok(r.ok === false, "fecha pasada → no se mueve");
+r = await pc("estado", { id: "s1", fecha_utc: manana }); ok(r.ok === false, "sin programar → no se mueve la fecha");
+
 // rechazar con motivo
 await pc("revision", { id: "s3", tipo: "short", version: 1, titulo: "Malo", descripcion: "d", fecha_utc: h.fecha_utc, prueba: true });
 await esperar();
