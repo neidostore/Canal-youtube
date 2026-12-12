@@ -1,0 +1,48 @@
+{
+ "titulo": "¿Para qué sirve el bolsillo pequeño de tus vaqueros?",
+ "fuentes": [
+  "https://levistrauss.com/2017/01/12/pockets-full-history/",
+  "https://www.levistrauss.com/2021/05/03/the-story-behind-the-official-fifth-pocket/",
+  "https://www.levi.com/US/en_US/features/denim-dictionary",
+  "https://eb.com/story/why-do-jeans-have-that-tiny-pocket",
+  "https://www.smithsonianmag.com/smart-news/levis-jeans-150-years-180982241/"
+ ],
+ "voz": {"nombre": "es-ES-AlvaroNeural", "idioma": "es-ES", "velocidad": "+12%"},
+ "reparto": {
+  "leo":   {"piel": "#f1c7a1", "ropa": "#f2b84b", "pelo": "tupe", "pelo_color": "#4a2e1f"},
+  "minero":{"piel": "#d9a07a", "ropa": "#b5523b", "pelo": "corto", "pelo_color": "#3a2a22", "bigote": 1, "sombrero": "#8a5a35", "pantalon": "#3d5f9e"},
+  "jacob": {"piel": "#f5d3b5", "ropa": "#5b6b7a", "pelo": "corto", "pelo_color": "#6b6b6b", "gafas": 1, "bigote": 1, "pantalon": "#2f3642"},
+  "levi":  {"piel": "#efc5a0", "ropa": "#2f3642", "pelo": "corto", "pelo_color": "#2a211c", "bigote": 1, "corbata": "#b5523b", "pantalon": "#2f3642"}
+ },
+ "planos": [
+  {"texto": "Ese bolsillo diminuto de tus vaqueros... ¿para qué sirve?", "fondo": "salon",
+   "objetos": [{"tipo": "vaqueros", "x": 700, "y": 760, "escala": 0.85}],
+   "actores": [{"quien": "leo", "x": 300, "y": 1880, "escala": 0.85, "expr": ["duda", "sorpresa"], "brazos": ["jarra", "señala"], "habla": true}]},
+  {"texto": "Casi nadie lo sabe. Y no, no se inventó para las monedas.", "fondo": "liso",
+   "actores": [{"quien": "leo", "x": 540, "y": 1880, "escala": 1.0, "expr": "chulo", "brazos": ["jarra", "mano_up"], "habla": true}],
+   "efecto": "burbujas"},
+  {"texto": "Viajamos a Estados Unidos, en el siglo diecinueve.", "fondo": "oeste", "cartel": {"texto": "SIGLO XIX", "y": 330},
+   "actores": [{"quien": "minero", "x": 540, "y": 1880, "escala": 0.95, "expr": "normal", "brazos": ["jarra", "jarra"]}]},
+  {"texto": "Los mineros y vaqueros trabajaban tan duro, que los pantalones se rompían enseguida.", "fondo": "oeste",
+   "actores": [{"quien": "minero", "x": 540, "y": 1880, "escala": 0.95, "expr": ["enfadado", "triste"], "brazos": ["cabeza", "cabeza"], "tiembla": true}]},
+  {"texto": "Un sastre, Jacob Davis, tuvo una idea: reforzarlos con remaches de metal.", "fondo": "taller",
+   "actores": [{"quien": "jacob", "x": 420, "y": 1880, "escala": 0.95, "expr": ["duda", "feliz"], "brazos": ["abajo", "mano_up"]}],
+   "efecto": "bombilla", "efecto_x": 860, "efecto_y": 1020},
+  {"texto": "Se asoció con un vendedor de telas, Levi Strauss, y en mil ochocientos setenta y tres consiguieron la patente.", "fondo": "taller",
+   "cartel": {"texto": "1873", "y": 330},
+   "actores": [{"quien": "jacob", "x": 290, "y": 1860, "escala": 0.75, "expr": "feliz", "brazos": ["abajo", "señala"]},
+               {"quien": "levi", "x": 790, "y": 1860, "escala": 0.75, "expr": "feliz", "brazos": ["jarra", "señala"], "espejo": true}]},
+  {"texto": "¿Y el bolsillo pequeño? Era para guardar el reloj de bolsillo, algo muy común en aquella época.", "fondo": "oeste",
+   "objetos": [{"tipo": "reloj", "x": 760, "y": 900, "escala": 0.9}],
+   "actores": [{"quien": "minero", "x": 330, "y": 1880, "escala": 0.85, "expr": "feliz", "brazos": ["abajo", "señala"]}]},
+  {"texto": "Por eso Levi's lo llama así: el bolsillo del reloj.", "fondo": "liso", "cartel": {"texto": "BOLSILLO DEL RELOJ", "y": 330, "tam": 96},
+   "objetos": [{"tipo": "vaqueros", "x": 540, "y": 1050, "escala": 1.1}]},
+  {"texto": "Y durante la Segunda Guerra Mundial, le quitaron sus remaches para ahorrar metal.", "fondo": "noche", "cartel": {"texto": "AHORRAR METAL", "y": 330, "tam": 110},
+   "objetos": [{"tipo": "vaqueros", "x": 540, "y": 1050, "escala": 1.1, "remaches": false}]},
+  {"texto": "Hoy casi nadie lleva reloj de bolsillo... pero el bolsillo sigue ahí.", "fondo": "salon",
+   "objetos": [{"tipo": "vaqueros", "x": 720, "y": 760, "escala": 0.8, "remaches": false}],
+   "actores": [{"quien": "leo", "x": 300, "y": 1880, "escala": 0.85, "expr": "feliz", "brazos": ["jarra", "abajo"], "habla": true}]},
+  {"texto": "¿Tú qué guardas en él? Cuéntamelo en los comentarios.", "fondo": "salon",
+   "actores": [{"quien": "leo", "x": 540, "y": 1880, "escala": 1.0, "expr": "feliz", "brazos": ["abajo", "saluda"], "habla": true}]}
+ ]
+}

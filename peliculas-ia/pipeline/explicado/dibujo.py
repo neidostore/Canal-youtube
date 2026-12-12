@@ -153,6 +153,11 @@ def pelo_delante(ctx, spec):
         ctx.move_to(-205, -20); ctx.curve_to(-220, -210, 60, -330, 200, -200)
         ctx.curve_to(260, -150, 225, -60, 208, -20)
         ctx.curve_to(120, -150, -60, -140, -205, -20); ctx.close_path(); rellena_y_traza(ctx, col, 10)
+    if spec.get("sombrero"):
+        elipse(ctx, 0, -150, 300, 58); rellena_y_traza(ctx, spec["sombrero"], 10)
+        ctx.move_to(-150, -160); ctx.curve_to(-170, -330, -40, -360, 0, -300)
+        ctx.curve_to(40, -360, 170, -330, 150, -160); ctx.close_path(); rellena_y_traza(ctx, spec["sombrero"], 10)
+        ctx.rectangle(-152, -205, 304, 34); ctx.set_source_rgb(*TINTA); ctx.fill()
     if spec.get("gorra"):
         ctx.move_to(-205, -60); ctx.curve_to(-200, -280, 200, -280, 205, -60); ctx.close_path()
         rellena_y_traza(ctx, spec["gorra"], 10)
@@ -275,6 +280,28 @@ def fondo(ctx, nombre, t=0.0):
             ctx.move_to(x - 40, 0); ctx.line_to(x + 40, 0); ctx.line_to(x + 260, 1500); ctx.line_to(x - 260, 1500)
             ctx.close_path(); ctx.set_source(g); ctx.fill()
         degradado(ctx, "#6a4630", "#4c3020", 1500, H)
+    elif nombre == "oeste":
+        degradado(ctx, "#f6b26b", "#fbe3a3", 0, 1350)
+        ctx.arc(760, 520, 170, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#fff1c1")); ctx.fill()
+        for x0, h, c in ((-100, 420, "#d98b5f"), (420, 300, "#c97a52"), (760, 480, "#d98b5f")):
+            ctx.move_to(x0, 1350); ctx.line_to(x0 + 120, 1350 - h); ctx.line_to(x0 + 380, 1350 - h); ctx.line_to(x0 + 500, 1350)
+            ctx.close_path(); rellena_y_traza(ctx, c, 10)
+        degradado(ctx, "#e8b97a", "#d29b5c", 1350, H)
+        for cx, cy, e in ((140, 1330, 1.0), (980, 1300, 0.8)):
+            ctx.save(); ctx.translate(cx, cy); ctx.scale(e, e)
+            rect_redondo(ctx, -40, -330, 80, 330, 40); rellena_y_traza(ctx, "#5fa35a", 10)
+            rect_redondo(ctx, -130, -250, 60, 140, 30); rellena_y_traza(ctx, "#5fa35a", 9)
+            rect_redondo(ctx, 70, -290, 60, 120, 30); rellena_y_traza(ctx, "#5fa35a", 9)
+            ctx.restore()
+    elif nombre == "taller":
+        degradado(ctx, "#cfe0d8", "#b5cbc1", 0, 1400)
+        degradado(ctx, "#9c7b5b", "#7d6046", 1400, H)
+        for i, c in enumerate(("#3b5ba5", "#2f4a87", "#4d6fbf", "#d9a441")):
+            rect_redondo(ctx, 90 + i * 130, 380, 110, 520, 12); rellena_y_traza(ctx, c, 9)
+        rect_redondo(ctx, 640, 560, 340, 200, 14); rellena_y_traza(ctx, "#fdf6e3", 10)
+        ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(64)
+        ctx.move_to(680, 685); ctx.set_source_rgb(*TINTA); ctx.show_text("SASTRE")
+        rect_redondo(ctx, 560, 1240, 640, 80, 14); rellena_y_traza(ctx, "#7a5a3f", 10)
     else:  # liso
         g = cairo.RadialGradient(540, 900, 50, 540, 900, 1200)
         g.add_color_stop_rgb(0, *hexa("#3b2f63")); g.add_color_stop_rgb(1, *hexa("#17122b"))
@@ -330,3 +357,58 @@ def bombilla(ctx, cx, cy, t):
         a = i * math.pi / 4
         ctx.move_to(cx + 105 * math.cos(a), cy + 105 * math.sin(a)); ctx.line_to(cx + 140 * math.cos(a), cy + 140 * math.sin(a))
     ctx.set_source_rgb(*hexa("#ffd23f")); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+
+
+def vaqueros(ctx, cx, cy, t, escala=1.0, resalta=True, remaches=True):
+    """Unos vaqueros vistos de frente con el bolsillo pequeño resaltado."""
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala, escala)
+    ctx.move_to(-230, -300); ctx.line_to(230, -300); ctx.line_to(260, 380); ctx.line_to(40, 380)
+    ctx.line_to(0, -60); ctx.line_to(-40, 380); ctx.line_to(-260, 380); ctx.close_path()
+    rellena_y_traza(ctx, "#3d5f9e", 12)
+    rect_redondo(ctx, -232, -300, 464, 70, 8); rellena_y_traza(ctx, "#35558f", 10)
+    ctx.arc(0, -265, 16, 0, 2 * math.pi); rellena_y_traza(ctx, "#d9a441", 6)
+    for s in (-1, 1):   # bolsillos delanteros
+        ctx.move_to(s * 225, -228); ctx.curve_to(s * 160, -150, s * 110, -160, s * 90, -228)
+        ctx.set_source_rgb(*hexa("#f2b84b")); ctx.set_line_width(7); ctx.stroke()
+    # bolsillito
+    rect_redondo(ctx, 120, -215, 80, 74, 8); rellena_y_traza(ctx, "#35558f", 8)
+    ctx.rectangle(126, -209, 68, 62); ctx.set_source_rgba(1, 0.8, 0.3, 0.0); ctx.fill()
+    if remaches:
+        for x, y in ((122, -213), (198, -213)):
+            ctx.arc(x, y, 9, 0, 2 * math.pi); rellena_y_traza(ctx, "#e0b04a", 5)
+    if resalta:
+        r = 95 + 10 * math.sin(t * 6)
+        ctx.arc(160, -178, r, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#ffd23f")); ctx.set_line_width(14); ctx.stroke()
+    ctx.restore()
+
+
+def reloj(ctx, cx, cy, t, escala=1.0):
+    """Reloj de bolsillo que se balancea colgado de su cadena."""
+    ang = 0.35 * math.sin(t * 2.4)
+    ctx.save(); ctx.translate(cx, cy - 330 * escala); ctx.rotate(ang); ctx.scale(escala, escala)
+    ctx.move_to(0, 0); ctx.line_to(0, 210); ctx.set_source_rgb(*hexa("#c9a13b")); ctx.set_line_width(10)
+    ctx.set_dash([18, 8]); ctx.stroke(); ctx.set_dash([])
+    ctx.arc(0, 220, 26, 0, 2 * math.pi); rellena_y_traza(ctx, "#e0b04a", 8)
+    ctx.arc(0, 360, 140, 0, 2 * math.pi); rellena_y_traza(ctx, "#e0b04a", 12)
+    ctx.arc(0, 360, 112, 0, 2 * math.pi); rellena_y_traza(ctx, "#fffaf0", 8)
+    for i in range(12):
+        a = i * math.pi / 6
+        ctx.move_to(92 * math.cos(a), 360 + 92 * math.sin(a)); ctx.line_to(104 * math.cos(a), 360 + 104 * math.sin(a))
+    ctx.set_source_rgb(*TINTA); ctx.set_line_width(6); ctx.stroke()
+    for l, a in ((60, t * 0.5), (85, t * 6)):
+        ctx.move_to(0, 360); ctx.line_to(l * math.sin(a), 360 - l * math.cos(a))
+        ctx.set_line_width(9); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.restore()
+
+
+def flecha(ctx, x0, y0, x1, y1, t):
+    """Flecha curva amarilla que señala algo (con pequeño latido)."""
+    k = 1 + 0.06 * math.sin(t * 6)
+    mx, my = (x0 + x1) / 2 + 80, (y0 + y1) / 2 - 80
+    for g, c in ((34, TINTA), (20, hexa("#ffd23f"))):
+        ctx.move_to(x0, y0); ctx.curve_to(mx, my, mx, my, x1, y1)
+        ctx.set_source_rgb(*c); ctx.set_line_width(g * k); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    a = math.atan2(y1 - my, x1 - mx)
+    ctx.save(); ctx.translate(x1, y1); ctx.rotate(a); ctx.scale(k, k)
+    ctx.move_to(30, 0); ctx.line_to(-40, -40); ctx.line_to(-40, 40); ctx.close_path()
+    rellena_y_traza(ctx, "#ffd23f", 9); ctx.restore()

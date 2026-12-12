@@ -140,7 +140,8 @@ def subtitulo(ctx, pl, tl):
     esp = ctx.text_extents(" ").x_advance
     total = sum(anchos) + esp * (len(textos) - 1)
     esc = min(1.0, 960 / total)
-    y = pl.get("sub_y", 1310 if any(a.get("escala", 0.9) >= 0.85 for a in pl.get("actores", [])) else 1000)
+    acs = pl.get("actores", [])
+    y = pl.get("sub_y", max(950, min(1500, min(a.get("y", 1850) - 430 * a.get("escala", 0.9) for a in acs))) if acs else 1600)
     ctx.save(); ctx.translate(540, y); ctx.scale(esc, esc)
     x = -total / 2
     for i, txt, an in zip(grupo, textos, anchos):
@@ -168,6 +169,12 @@ def frame(ctx, n):
     ef = pl.get("efecto")
     if ef == "billetes": d.billetes(ctx, tg)
     if ef == "bombilla": d.bombilla(ctx, pl.get("efecto_x", 820), pl.get("efecto_y", 700), tg)
+    ky = rebote((tl - 0.1) / 0.35)
+    for ob in pl.get("objetos", []):   # objetos grandes que entran con rebote
+        e = ob.get("escala", 1.0) * (0.3 + 0.7 * ky)
+        if ob["tipo"] == "vaqueros": d.vaqueros(ctx, ob["x"], ob["y"], tg, e, ob.get("resalta", True), ob.get("remaches", True))
+        if ob["tipo"] == "reloj": d.reloj(ctx, ob["x"], ob["y"], tg, e)
+        if ob["tipo"] == "flecha" and ky > 0.5: d.flecha(ctx, *ob["de"], *ob["a"], tg)
     for j, ac in enumerate(pl.get("actores", [])):
         k = rebote((tl + 0.05 - j * 0.08) / 0.3)
         if k <= 0: continue

@@ -86,7 +86,7 @@ def subir_youtube(video, datos_json, fecha_iso):
     if not token.get("access_token"):
         sys.exit(f"Sin token de YouTube: {token}")
     meta = {"snippet": {"title": datos["titulo"][:100], "description": datos["descripcion"], "tags": datos.get("etiquetas", []),
-                        "categoryId": "1", "defaultLanguage": "es", "defaultAudioLanguage": "es"},
+                        "categoryId": datos.get("categoria", "1"), "defaultLanguage": "es", "defaultAudioLanguage": "es"},
             "status": {"privacyStatus": "private", "publishAt": fecha_iso, "selfDeclaredMadeForKids": False,
                        "containsSyntheticMedia": True}}
     tam = Path(video).stat().st_size
