@@ -7,6 +7,8 @@ from autopilot.nucleo import js
 
 tmp = Path(tempfile.mkdtemp()) / "t.db"
 cfg = nucleo.config()
+cfg["general"].pop("congelado_hasta", None)   # aquí se prueban las reglas normales; el freno, al final
+cerebro.config = lambda: cfg   # el cerebro lee la configuración por su cuenta
 # Mezcla fija de la prueba (independiente de la del canal, que cambia con las decisiones del gerente)
 cfg["calendario"]["mezcla_shorts"] = {"ranking": 0.35, "curiosidad": 0.35, "quiz": 0.15, "versus": 0.15}
 mensajes = []
@@ -92,3 +94,13 @@ with nucleo.db(tmp) as con:
     assert len(mensajes) == 2 and "Algorithm Master → CEO" in mensajes[0] and "Respuesta" in mensajes[0]; ok += 1
     print(mensajes[0][:1500])
 print(f"OK: {ok} comprobaciones superadas")
+
+# 12-dic-2026: formato congelado → el CEO no aprueba cambios, y al pasar la fecha vuelve a lo normal
+from autopilot import ceo as _ceo
+with nucleo.db(tmp) as _con:
+    _p = {"tipo": "duracion", "cambio": {"min": 30, "max": 50}, "motivo": "prueba"}
+    _con_freno = {**cfg, "general": {**cfg["general"], "congelado_hasta": "2999-01-01"}}
+    _sin_freno = {**cfg, "general": {**cfg["general"], "congelado_hasta": "2000-01-01"}}
+    assert _ceo.evaluar_propuesta(_con, _con_freno, _p)[0] == "rechazada"
+    assert _ceo.evaluar_propuesta(_con, _sin_freno, _p)[0] == "aprobada"
+print("OK: freno hasta enero comprobado")

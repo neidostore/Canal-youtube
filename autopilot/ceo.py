@@ -151,6 +151,8 @@ def evaluar_propuesta(con, cfg, p: dict) -> tuple[str, str]:
         estado, resp = "rechazada", "regla innegociable: ni jerarquía, ni agentes nuevos, ni publicar, ni tráfico pagado"
     elif tipo in SIEMPRE_GERENTE:
         estado, resp = "gerente", "afecta a estrategia general, configuración del canal o dinero"
+    elif tipo in ("mezcla", "duracion", "pausa", "experimento") and datetime.now().date().isoformat() < str(cfg.get("general", {}).get("congelado_hasta") or ""):
+        estado, resp = "rechazada", f"formato congelado por el gerente hasta el {cfg['general']['congelado_hasta']}: solo medir, sin cambios"
     elif tipo == "mezcla":
         actual = AL.mezcla_actual(con, cfg)
         nueva = {k: float(v) for k, v in cambio.items() if k in TIPOS_SHORT and float(v) >= 0}

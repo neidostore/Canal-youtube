@@ -7,6 +7,8 @@ modo = "produccion"          # 28-nov-2026: el gerente dijo «a por el punto 2»
                              # "produccion": sube en privado y programa solo tras tu ✅
 zona = "Europe/Madrid"
 canal = "shockmental"
+congelado_hasta = "2027-01-29"   # 12-dic-2026 (gerente): «no cambiamos nada hasta enero». Hasta ese día el CEO no aprueba
+                                 # cambios de mezcla, duración, pausas ni experimentos nuevos. Borrar la línea para descongelar.
 
 [calendario]
 # Huecos de publicación (hora de España). dia: 0 = lunes … 6 = domingo.
