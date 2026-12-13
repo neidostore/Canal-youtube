@@ -1,0 +1,14 @@
+{
+ "nota": "Lista de temas en orden. La tarea de producción coge el primero 'pendiente' salvo que el Explorador encuentre algo claramente mejor ese día (y lo explica en la nota de Telegram). Todo dato se verifica antes de escribir; si un tema no se puede confirmar, se salta.",
+ "temas": [
+  {"n": 1, "tema": "Para qué sirve el bolsillo pequeño de los vaqueros", "tipo": "objeto", "estado": "hecho"},
+  {"n": 2, "tema": "La flechita junto al icono de gasolina del coche (indica el lado del depósito)", "tipo": "objeto", "estado": "pendiente"},
+  {"n": 3, "tema": "Play-Doh nació como limpiador de papel pintado", "tipo": "negocio", "estado": "pendiente"},
+  {"n": 4, "tema": "El agujero del capuchón de los bolígrafos", "tipo": "objeto", "estado": "pendiente"},
+  {"n": 5, "tema": "Los Post-it: un pegamento 'fallido' que se convirtió en éxito", "tipo": "negocio", "estado": "pendiente"},
+  {"n": 6, "tema": "Por qué las ventanillas de los aviones son redondas", "tipo": "objeto", "estado": "pendiente"},
+  {"n": 7, "tema": "El microondas se inventó por accidente (una chocolatina derretida)", "tipo": "negocio", "estado": "pendiente"},
+  {"n": 8, "tema": "El plástico de burbujas iba a ser papel pintado", "tipo": "negocio", "estado": "pendiente"},
+  {"n": 9, "tema": "El estudiante que vendió píxeles a 1 dólar (Million Dollar Homepage)", "tipo": "negocio", "estado": "pendiente"}
+ ]
+}

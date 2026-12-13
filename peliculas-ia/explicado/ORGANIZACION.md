@@ -24,6 +24,9 @@
 | 8 | **Publicador** | Si hay ✅: sube a YouTube privado con publicación programada en el siguiente hueco libre. | `bot/cliente.py subir` |
 | 9 | **Analista** | (cuando haya vídeos publicados) mira visitas/retención de los nuestros y ajusta temas y ganchos. | API de YouTube |
 
+## Orden de temas
+`explicado/temas.json`: se produce el primer tema "pendiente" (y se marca "hecho"), salvo que el Explorador encuentre ese día algo claramente mejor; en ese caso se explica en la nota de Telegram y el tema de la lista espera. El propietario puede cambiar el orden o añadir temas por Telegram (/idea).
+
 ## Reglas fijas
 - **Nada se publica sin ✅ del propietario.** Nunca público directo: siempre privado + `publishAt`.
 - Sin datos inventados. Toda cifra o fecha, con fuente en la descripción.
