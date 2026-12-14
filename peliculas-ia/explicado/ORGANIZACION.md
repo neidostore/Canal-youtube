@@ -25,7 +25,7 @@
 | 9 | **Analista** | (cuando haya vídeos publicados) mira visitas/retención de los nuestros y ajusta temas y ganchos. | API de YouTube |
 
 ## Orden de temas
-`explicado/temas.json`: se produce el primer tema "pendiente" (y se marca "hecho"), salvo que el Explorador encuentre ese día algo claramente mejor; en ese caso se explica en la nota de Telegram y el tema de la lista espera. El propietario puede cambiar el orden o añadir temas por Telegram (/idea).
+`explicado/temas.json`: los tipos se intercalan (mente → invento/negocio → objeto → misterio). Se produce el primer tema "pendiente" (y se marca "hecho"), salvo que el Explorador encuentre ese día algo claramente mejor; en ese caso se explica en la nota de Telegram y el tema de la lista espera. Los temas virales que encuentre el Explorador se añaden respetando el intercalado. El propietario puede cambiar el orden o añadir temas por Telegram (/idea).
 
 ## Reglas fijas
 - **Nada se publica sin ✅ del propietario.** Nunca público directo: siempre privado + `publishAt`.
