@@ -412,3 +412,138 @@ def flecha(ctx, x0, y0, x1, y1, t):
     ctx.save(); ctx.translate(x1, y1); ctx.rotate(a); ctx.scale(k, k)
     ctx.move_to(30, 0); ctx.line_to(-40, -40); ctx.line_to(-40, 40); ctx.close_path()
     rellena_y_traza(ctx, "#ffd23f", 9); ctx.restore()
+
+
+# ---------- explicado-002: gasolinera, coche, indicador, lluvia ----------
+def surtidor(ctx, cx, cy, escala=1.0):
+    """Surtidor de gasolina con su manguera (cy = base en el suelo)."""
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala, escala)
+    rect_redondo(ctx, -110, -560, 220, 560, 20); rellena_y_traza(ctx, "#d9534f", 11)
+    rect_redondo(ctx, -75, -500, 150, 110, 12); rellena_y_traza(ctx, "#1d2a55", 8)
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(52)
+    ctx.move_to(-48, -428); ctx.set_source_rgb(*hexa("#7CFC9A")); ctx.show_text("1,6")
+    rect_redondo(ctx, -60, -340, 120, 70, 10); rellena_y_traza(ctx, "#fdf6e3", 7)
+    ctx.move_to(110, -300); ctx.curve_to(220, -260, 200, -80, 150, -40)
+    ctx.set_source_rgb(*TINTA); ctx.set_line_width(18); ctx.stroke()
+    rect_redondo(ctx, 125, -90, 50, 90, 10); rellena_y_traza(ctx, "#2f3642", 7)
+    ctx.restore()
+
+
+def gasolinera(ctx, t=0.0, lluvia=False):
+    if lluvia:
+        degradado(ctx, "#5d6b7c", "#8a97a6", 0, 1350)
+    else:
+        degradado(ctx, "#7ec8f0", "#cfeefc", 0, 1350)
+    degradado(ctx, "#8b8f98", "#6d717a", 1350, H)
+    # marquesina
+    ctx.rectangle(-20, 180, W + 40, 130); rellena_y_traza(ctx, "#f2b84b", 12)
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(78)
+    e = ctx.text_extents("GASOLINERA"); ctx.move_to(540 - e.width / 2 - e.x_bearing, 272)
+    ctx.set_source_rgb(*TINTA); ctx.show_text("GASOLINERA")
+    for x in (70, 1010):
+        ctx.rectangle(x - 22, 310, 44, 1050); rellena_y_traza(ctx, "#c9cdd4", 9)
+    # isleta y surtidor
+    rect_redondo(ctx, 340, 1300, 400, 70, 12); rellena_y_traza(ctx, "#b8bcc4", 9)
+    surtidor(ctx, 540, 1310, 0.9)
+    for i in range(6):   # líneas del suelo
+        ctx.move_to(0, 1450 + i * 90); ctx.line_to(W, 1450 + i * 90)
+    ctx.set_source_rgba(1, 1, 1, 0.12); ctx.set_line_width(5); ctx.stroke()
+
+
+def lluvia(ctx, t, n=90):
+    random.seed(21)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for _ in range(n):
+        x0 = random.random() * (W + 300); v = 1500 + random.random() * 900; f = random.random()
+        y = ((t * v + f * 2200) % 2200) - 150
+        x = x0 - (y + 150) * 0.15
+        ctx.move_to(x, y); ctx.line_to(x - 9, y + 60)
+        ctx.set_source_rgba(0.85, 0.92, 1, 0.55); ctx.set_line_width(6); ctx.stroke()
+
+
+def coche(ctx, cx, cy, t, escala=1.0, color="#4b8fd9", tapa="derecha", resalta=False):
+    """Coche visto de lado, mirando a la derecha. tapa: 'derecha' = tapa visible en este lado;
+    'oculta' = no se ve (está en el otro lado). cy = suelo."""
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala, escala)
+    # carrocería
+    ctx.move_to(-380, -80); ctx.line_to(-380, -200); ctx.curve_to(-370, -230, -340, -240, -300, -240)
+    ctx.line_to(-200, -240); ctx.line_to(-120, -360); ctx.line_to(140, -360); ctx.line_to(240, -240)
+    ctx.line_to(360, -225); ctx.curve_to(395, -215, 400, -190, 400, -160); ctx.line_to(400, -80); ctx.close_path()
+    rellena_y_traza(ctx, color, 12)
+    # ventanillas
+    ctx.move_to(-175, -245); ctx.line_to(-110, -335); ctx.line_to(0, -335); ctx.line_to(0, -245); ctx.close_path()
+    rellena_y_traza(ctx, "#bfe3f2", 8)
+    ctx.move_to(25, -245); ctx.line_to(25, -335); ctx.line_to(130, -335); ctx.line_to(205, -245); ctx.close_path()
+    rellena_y_traza(ctx, "#bfe3f2", 8)
+    # faros
+    rect_redondo(ctx, 360, -205, 36, 34, 8); rellena_y_traza(ctx, "#ffe066", 6)
+    rect_redondo(ctx, -380, -200, 26, 40, 6); rellena_y_traza(ctx, "#d9534f", 6)
+    ctx.move_to(10, -235); ctx.line_to(10, -100); ctx.set_source_rgb(*TINTA); ctx.set_line_width(6); ctx.stroke()
+    # tapa del depósito (atrás)
+    if tapa == "derecha":
+        rect_redondo(ctx, -300, -215, 64, 58, 10); rellena_y_traza(ctx, "#2f3642" if False else color, 7)
+        ctx.arc(-268, -186, 13, 0, 2 * math.pi); ctx.set_source_rgb(*TINTA); ctx.fill()
+        if resalta:
+            r = 70 + 8 * math.sin(t * 6)
+            ctx.arc(-268, -186, r, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#ffd23f")); ctx.set_line_width(12); ctx.stroke()
+    # ruedas
+    for x in (-230, 250):
+        ctx.arc(x, -80, 78, 0, 2 * math.pi); rellena_y_traza(ctx, "#2b2b33", 10)
+        ctx.arc(x, -80, 32, 0, 2 * math.pi); rellena_y_traza(ctx, "#c9cdd4", 6)
+    ctx.restore()
+
+
+def indicador(ctx, cx, cy, t, escala=1.0, lado="izquierda", resalta=True, nivel=0.15):
+    """Indicador de gasolina del salpicadero con el surtidor y la flechita del lado del depósito."""
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala, escala)
+    ctx.arc(0, 0, 330, 0, 2 * math.pi); rellena_y_traza(ctx, "#1b1d26", 14)
+    ctx.arc(0, 0, 300, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#252836")); ctx.fill()
+    a0, a1 = math.pi * 0.8, math.pi * 0.2 + 2 * math.pi  # de E (izq) a F (der) por arriba
+    for i in range(9):
+        a = a0 + (a1 - a0) * i / 8
+        r1 = 220 if i % 2 else 200
+        ctx.move_to(260 * math.cos(a), 260 * math.sin(a)); ctx.line_to(r1 * math.cos(a), r1 * math.sin(a))
+        ctx.set_source_rgb(*((1, 0.35, 0.3) if i == 0 else (1, 1, 1))); ctx.set_line_width(12 if i % 2 == 0 else 7); ctx.stroke()
+    ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(70)
+    for txt, a in (("E", a0), ("F", a1)):
+        e = ctx.text_extents(txt)
+        ctx.move_to(160 * math.cos(a) - e.width / 2 - e.x_bearing, 160 * math.sin(a) + e.height / 2)
+        ctx.set_source_rgb(1, 1, 1); ctx.show_text(txt)
+    # aguja
+    a = a0 + (a1 - a0) * (nivel + 0.02 * math.sin(t * 3))
+    ctx.move_to(0, 0); ctx.line_to(240 * math.cos(a), 240 * math.sin(a))
+    ctx.set_source_rgb(*hexa("#ff6b4a")); ctx.set_line_width(14); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.arc(0, 0, 30, 0, 2 * math.pi); rellena_y_traza(ctx, "#ff6b4a", 7)
+    # icono surtidor
+    ctx.save(); ctx.translate(-10, 205)
+    rect_redondo(ctx, -42, -60, 70, 110, 8); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    rect_redondo(ctx, -30, -48, 46, 34, 4); ctx.set_source_rgb(*hexa("#252836")); ctx.fill()
+    ctx.move_to(28, -40); ctx.line_to(52, -30); ctx.line_to(52, 30); ctx.set_source_rgb(1, 1, 1); ctx.set_line_width(9); ctx.stroke()
+    ctx.restore()
+    # flechita
+    s = -1 if lado == "izquierda" else 1
+    bx = (-115 if s < 0 else 105)
+    k = 1 + (0.15 * math.sin(t * 7) if resalta else 0)
+    ctx.save(); ctx.translate(bx, 205); ctx.scale(k * s, k)
+    ctx.move_to(-28, -24); ctx.line_to(14, 0); ctx.line_to(-28, 24); ctx.close_path()
+    ctx.set_source_rgb(*hexa("#ffd23f") if resalta else (1, 1, 1)); ctx.fill()
+    ctx.restore()
+    if resalta:
+        r = 58 + 6 * math.sin(t * 6)
+        ctx.arc(bx, 205, r, 0, 2 * math.pi); ctx.set_source_rgb(*hexa("#ffd23f")); ctx.set_line_width(10); ctx.stroke()
+    ctx.restore()
+
+
+def memo(ctx, cx, cy, t, escala=1.0):
+    """Hoja de nota con un cochecito dibujado visto desde arriba y la tapa abierta."""
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.06 + 0.02 * math.sin(t * 2)); ctx.scale(escala, escala)
+    rect_redondo(ctx, -230, -300, 460, 600, 14); rellena_y_traza(ctx, "#fdf6e3", 11)
+    for i in range(6):
+        ctx.move_to(-180, -220 + i * 46); ctx.line_to(180 - (i % 3) * 50, -220 + i * 46)
+    ctx.set_source_rgba(0.2, 0.2, 0.3, 0.35); ctx.set_line_width(8); ctx.stroke()
+    # coche desde arriba
+    rect_redondo(ctx, -70, 60, 140, 200, 40); rellena_y_traza(ctx, "#ffffff", 8)
+    rect_redondo(ctx, -50, 100, 100, 50, 10); rellena_y_traza(ctx, "#bfe3f2", 6)
+    ctx.move_to(70, 200); ctx.line_to(115, 180); ctx.line_to(115, 225); ctx.line_to(70, 235)
+    ctx.set_source_rgb(*hexa("#d9534f")); ctx.set_line_width(8); ctx.stroke()
+    ctx.restore()

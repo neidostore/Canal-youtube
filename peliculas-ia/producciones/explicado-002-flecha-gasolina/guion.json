@@ -1,0 +1,297 @@
+{
+ "titulo": "¿Para qué sirve la flechita junto al icono de la gasolina?",
+ "fuentes": [
+  "https://www.at.ford.com/us/en/home/news-media/news/2024/12/video-meet-the-man-gas-cap.html",
+  "https://www.ford-trucks.com/articles/clever-ford-engineer-who-invented-the-genius-fuel-filler-moylan-arrow-has-died/",
+  "https://www.theautopian.com/rip-the-guy-who-put-the-little-arrow-on-your-fuel-gauge-though-i-think-there-was-an-earlier-one/",
+  "https://autos.yahoo.com/people-and-culture/articles/guy-invented-little-arrow-gas-154200468.html",
+  "https://en.wikipedia.org/wiki/Fuel_gauge"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "jim": {
+   "piel": "#f3cfae",
+   "ropa": "#4b6fa8",
+   "pelo": "corto",
+   "pelo_color": "#5a4030",
+   "corbata": "#d9534f",
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "¿Ves esta flechita junto al icono de la gasolina? Casi nadie sabe para qué sirve.",
+   "fondo": "liso",
+   "objetos": [
+    {
+     "tipo": "indicador",
+     "x": 600,
+     "y": 700,
+     "escala": 1.05,
+     "lado": "izquierda"
+    }
+   ],
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 250,
+     "y": 1900,
+     "escala": 0.8,
+     "expr": [
+      "duda",
+      "sorpresa"
+     ],
+     "brazos": [
+      "jarra",
+      "señala"
+     ],
+     "habla": true
+    }
+   ]
+  },
+  {
+   "texto": "Te dice en qué lado del coche está el depósito.",
+   "fondo": "liso",
+   "objetos": [
+    {
+     "tipo": "indicador",
+     "x": 540,
+     "y": 650,
+     "escala": 0.85,
+     "lado": "izquierda"
+    }
+   ],
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 540,
+     "y": 1900,
+     "escala": 0.85,
+     "expr": "chulo",
+     "brazos": [
+      "jarra",
+      "mano_up"
+     ],
+     "habla": true
+    }
+   ]
+  },
+  {
+   "texto": "Si apunta a la izquierda, la tapa está a la izquierda. Y si apunta a la derecha, está a la derecha.",
+   "fondo": "gasolinera",
+   "objetos": [
+    {
+     "tipo": "coche",
+     "x": 560,
+     "y": 1820,
+     "escala": 1.0,
+     "color": "#4b8fd9",
+     "tapa": "derecha",
+     "resalta": true
+    }
+   ],
+   "sub_y": 720
+  },
+  {
+   "texto": "Pero, ¿a quién se le ocurrió? A un diseñador de Ford llamado Jim Moylan.",
+   "fondo": "oficina",
+   "cartel": {
+    "texto": "JIM MOYLAN",
+    "y": 330,
+    "tam": 120
+   },
+   "actores": [
+    {
+     "quien": "jim",
+     "x": 540,
+     "y": 1900,
+     "escala": 0.9,
+     "expr": "feliz",
+     "brazos": [
+      "abajo",
+      "saluda"
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "Un día de lluvia, en abril de mil novecientos ochenta y seis, cogió un coche de la empresa para ir a una reunión.",
+   "fondo": "gasolinera_lluvia",
+   "efecto": "lluvia",
+   "cartel": {
+    "texto": "ABRIL 1986",
+    "y": 480,
+    "tam": 120
+   },
+   "objetos": [
+    {
+     "tipo": "coche",
+     "x": 640,
+     "y": 1810,
+     "escala": 0.8,
+     "color": "#9aa1ad",
+     "tapa": "oculta"
+    }
+   ],
+   "actores": [
+    {
+     "quien": "jim",
+     "x": 220,
+     "y": 1900,
+     "escala": 0.75,
+     "expr": "normal",
+     "brazos": [
+      "abajo",
+      "abajo"
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "Paró a echar gasolina... y dejó el coche con el depósito en el lado contrario al surtidor.",
+   "fondo": "gasolinera_lluvia",
+   "efecto": "lluvia",
+   "objetos": [
+    {
+     "tipo": "coche",
+     "x": 640,
+     "y": 1810,
+     "escala": 0.8,
+     "color": "#9aa1ad",
+     "tapa": "oculta"
+    }
+   ],
+   "actores": [
+    {
+     "quien": "jim",
+     "x": 220,
+     "y": 1900,
+     "escala": 0.75,
+     "expr": [
+      "duda",
+      "sorpresa"
+     ],
+     "brazos": [
+      "cabeza",
+      "cabeza"
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "Tuvo que salir y mover el coche, empapándose bajo la lluvia.",
+   "fondo": "gasolinera_lluvia",
+   "efecto": "lluvia",
+   "actores": [
+    {
+     "quien": "jim",
+     "x": 540,
+     "y": 1900,
+     "escala": 0.95,
+     "expr": [
+      "enfadado",
+      "triste"
+     ],
+     "brazos": [
+      "cabeza",
+      "cabeza"
+     ],
+     "tiembla": true
+    }
+   ]
+  },
+  {
+   "texto": "Así que escribió una nota en Ford: ¿y si el salpicadero indicara de qué lado está el depósito?",
+   "fondo": "oficina",
+   "objetos": [
+    {
+     "tipo": "memo",
+     "x": 760,
+     "y": 820,
+     "escala": 0.85
+    }
+   ],
+   "actores": [
+    {
+     "quien": "jim",
+     "x": 300,
+     "y": 1900,
+     "escala": 0.85,
+     "expr": [
+      "duda",
+      "feliz"
+     ],
+     "brazos": [
+      "abajo",
+      "mano_up"
+     ]
+    }
+   ],
+   "efecto": "bombilla",
+   "efecto_x": 300,
+   "efecto_y": 560
+  },
+  {
+   "texto": "La idea gustó. Los primeros en llevarla fueron el Ford Escort y el Mercury Tracer de mil novecientos ochenta y nueve.",
+   "fondo": "gasolinera",
+   "cartel": {
+    "texto": "1989",
+    "y": 480
+   },
+   "objetos": [
+    {
+     "tipo": "coche",
+     "x": 560,
+     "y": 1820,
+     "escala": 1.0,
+     "color": "#d9534f",
+     "tapa": "derecha",
+     "resalta": true
+    }
+   ],
+   "sub_y": 760
+  },
+  {
+   "texto": "Hoy esa flechita está en coches de muchísimas marcas.",
+   "fondo": "liso",
+   "objetos": [
+    {
+     "tipo": "indicador",
+     "x": 540,
+     "y": 780,
+     "escala": 1.2,
+     "lado": "derecha"
+    }
+   ],
+   "sub_y": 1500
+  },
+  {
+   "texto": "¿Tú lo sabías, o también te has equivocado de lado alguna vez? Cuéntamelo en los comentarios.",
+   "fondo": "gasolinera",
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 300,
+     "y": 1900,
+     "escala": 1.0,
+     "expr": "feliz",
+     "brazos": [
+      "abajo",
+      "saluda"
+     ],
+     "habla": true
+    }
+   ]
+  }
+ ]
+}

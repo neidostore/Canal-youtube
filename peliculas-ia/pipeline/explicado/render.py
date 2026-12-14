@@ -165,7 +165,8 @@ def frame(ctx, n):
     ctx.save()
     z = 1 + 0.045 * max(0, tl) / dur
     ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960)
-    d.fondo(ctx, pl.get("fondo", "liso"), tg)
+    if pl.get("fondo") in ("gasolinera", "gasolinera_lluvia"): d.gasolinera(ctx, tg, pl["fondo"] == "gasolinera_lluvia")
+    else: d.fondo(ctx, pl.get("fondo", "liso"), tg)
     ef = pl.get("efecto")
     if ef == "billetes": d.billetes(ctx, tg)
     if ef == "bombilla": d.bombilla(ctx, pl.get("efecto_x", 820), pl.get("efecto_y", 700), tg)
@@ -174,6 +175,9 @@ def frame(ctx, n):
         e = ob.get("escala", 1.0) * (0.3 + 0.7 * ky)
         if ob["tipo"] == "vaqueros": d.vaqueros(ctx, ob["x"], ob["y"], tg, e, ob.get("resalta", True), ob.get("remaches", True))
         if ob["tipo"] == "reloj": d.reloj(ctx, ob["x"], ob["y"], tg, e)
+        if ob["tipo"] == "coche": d.coche(ctx, ob["x"], ob["y"], tg, e, ob.get("color", "#4b8fd9"), ob.get("tapa", "derecha"), ob.get("resalta", False))
+        if ob["tipo"] == "indicador": d.indicador(ctx, ob["x"], ob["y"], tg, e, ob.get("lado", "izquierda"), ob.get("resalta", True))
+        if ob["tipo"] == "memo": d.memo(ctx, ob["x"], ob["y"], tg, e)
         if ob["tipo"] == "flecha" and ky > 0.5: d.flecha(ctx, *ob["de"], *ob["a"], tg)
     for j, ac in enumerate(pl.get("actores", [])):
         k = rebote((tl + 0.05 - j * 0.08) / 0.3)
@@ -195,6 +199,7 @@ def frame(ctx, n):
         ctx.save(); ctx.translate(ac.get("x", 540), ac.get("y", 1850))
         ctx.scale(e * (0.6 + 0.4 * k) * (-1 if ac.get("espejo") else 1), e * (0.6 + 0.4 * k) * resp)
         d.personaje(ctx, sp, est, tg); ctx.restore()
+    if ef == "lluvia": d.lluvia(ctx, tg)
     if ef == "burbujas":
         a0 = pl["actores"][0]
         d.burbujas(ctx, a0.get("x", 540), a0.get("y", 1850) - 840 * a0.get("escala", 0.9), tg)
