@@ -152,7 +152,10 @@ def dirigir(guion: dict, carpeta: Path) -> dict:
     validas = [r for r in resultados if "png" in r]
     if not validas:
         return {"elegida": None, "conceptos": resultados}
-    elegida = guion.get("miniatura_elegida") or max(validas, key=lambda r: r["nota"])["id"]
+    # 15-dic-2026 (gerente): las series (Dosis y Misterios) llevan siempre su collage con el sello del número, aunque otro
+    # concepto puntúe más (una foto en blanco y negro bajaba la nota y salían sin sello). La nota solo decide entre iguales.
+    candidatas = [r for r in validas if r.get("layout") == "collage" and r.get("numero")] or validas
+    elegida = guion.get("miniatura_elegida") or max(candidatas, key=lambda r: r["nota"])["id"]
     e = next((r for r in validas if r["id"] == elegida), validas[0])
     Image.open(e["png"]).save(salida / "miniatura.png")
     return {"elegida": e["id"], "nota": e["nota"], "conceptos": resultados}
