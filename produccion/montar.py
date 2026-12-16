@@ -13,6 +13,7 @@ from PIL import Image, ImageFilter
 
 W, H, FPS = 1920, 1080, 30
 MARCO = None      # plantilla "marco" (barras, cuenta atrás, transiciones…): ver marco.py
+LLENO, ENCUADRE = False, {}   # Shorts «fórmula familia»: imagen a pantalla completa y qué parte se ve (ver escena_x)
 ENCAJE = set()    # fotos que no llenan la pantalla: van sobre fondo animado
 PAUSA, PAUSA_BLOQUE = 0.15, 0.45
 RAIZ = Path(__file__).resolve().parent
@@ -153,6 +154,18 @@ def tts(texto, voz, destino, key):
     destino.write_bytes(base64.b64decode(r["audioContent"]))
 
 
+def escena_x(nombre, offset=0.0):
+    """Centro horizontal (0-1) del recorte a pantalla completa: un número o una lista [[segundo del clip, x], …] que sigue
+    al sujeto. Devuelve la expresión de ffmpeg."""
+    v = ENCUADRE.get(nombre, 0.5)
+    if isinstance(v, (int, float)):
+        return str(v)
+    ex = str(v[-1][1])
+    for (t0, x0), (t1, x1) in reversed(list(zip(v, v[1:]))):
+        ex = f"if(lt(t+{offset:.2f}\\,{t1})\\,{x0}+({x1}-{x0})*max(0\\,t+{offset:.2f}-{t0})/({t1}-{t0})\\,{ex})"
+    return ex
+
+
 def preparar_foto(nombre, pid, fotos_dir, trabajo, difuminar):
     src = fotos_dir / f"{nombre}.jpg"
     if not src.exists():
@@ -170,7 +183,30 @@ def preparar_foto(nombre, pid, fotos_dir, trabajo, difuminar):
     for (x, y, w, h) in difuminar.get(nombre, []):
         box = tuple(int(v) for v in (x * im.width, y * im.height, (x + w) * im.width, (y + h) * im.height))
         im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(18)), box)
-    if H > W and im.width > im.height:
+    v = ENCUADRE.get(nombre) if LLENO else None
+    if isinstance(v, dict):
+        # ventana {"x": centro, "y0": arriba, "alto": altura} en fracciones de la foto. Lo que queda fuera (p. ej. y0 < 0,
+        # para bajar al sujeto y que no lo tape el logo) se rellena alargando y difuminando el borde.
+        ah = round(im.height * v["alto"]); aw = round(ah * W / H)
+        x0, y0 = round(im.width * v.get("x", 0.5) - aw / 2), round(im.height * v.get("y0", 0))
+        dentro = im.crop((max(0, x0), max(0, y0), min(im.width, x0 + aw), min(im.height, y0 + ah)))
+        px, py = max(0, -x0), max(0, -y0)
+        bg = Image.new("RGB", (aw, ah))
+        bg.paste(dentro.crop((0, 0, dentro.width, 2)).resize((aw, py + 2)), (0, 0))
+        ab = ah - py - dentro.height
+        bg.paste(dentro.crop((0, dentro.height - 2, dentro.width, dentro.height)).resize((aw, ab + 2)), (0, ah - ab - 2))
+        if px or x0 + aw > im.width:
+            bg.paste(dentro.crop((0, 0, 2, dentro.height)).resize((px + 2, dentro.height)), (0, py))
+            de = aw - px - dentro.width
+            bg.paste(dentro.crop((dentro.width - 2, 0, dentro.width, dentro.height)).resize((de + 2, dentro.height)), (aw - de - 2, py))
+        bg.paste(dentro, (px, py))   # antes de difuminar, para que el relleno no se oscurezca junto a la foto
+        bg = bg.filter(ImageFilter.GaussianBlur(aw / 40))
+        m = Image.new("L", dentro.size, 0); b = max(2, aw // 60)
+        m.paste(255, (b if px else 0, b if py else 0, dentro.width - (b if x0 + aw > im.width else 0), dentro.height - (b if ab else 0)))
+        bg.paste(dentro, (px, py), m.filter(ImageFilter.GaussianBlur(b / 2)) if (px or py or ab or x0 + aw > im.width) else None)
+        bg.resize((1620, 2880), Image.LANCZOS).save(out, quality=93)
+        return out
+    if H > W and im.width > im.height and not (LLENO and nombre in ENCUADRE):
         # vertical (Shorts) con foto horizontal: foto entera en el centro sobre una copia desenfocada
         bg = im.resize((1620, 2880)).filter(ImageFilter.GaussianBlur(60))
         bg = Image.eval(bg, lambda v: int(v * 0.55))
@@ -190,6 +226,8 @@ def preparar_foto(nombre, pid, fotos_dir, trabajo, difuminar):
     s = max(tw / im.width, th / im.height)
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     l, t = (im.width - tw) // 2, (im.height - th) // 2
+    if LLENO and isinstance(ENCUADRE.get(nombre), (int, float)):
+        l = max(0, min(im.width - tw, round(im.width * ENCUADRE[nombre] - tw / 2)))
     im.crop((l, t, l + tw, t + th)).save(out, quality=92)
     return out
 
@@ -234,6 +272,12 @@ def clip(escena, destino):
         off = escena.get("offset", 0.0)
         z = escena["punch"][0] if escena.get("punch") else 1.0
         fw = int(W * 1.4 * z) // 2 * 2
+        if LLENO:   # pantalla completa, sin fondo desenfocado
+            sh("ffmpeg", "-y", "-stream_loop", "-1", "-ss", f"{off:.2f}", "-i", escena["img"], "-an", "-vf",
+               f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+               f"crop={W}:{H}:x=max(0\\,min(iw-{W}\\,iw*({escena_x(escena['vid'], off)})-{W}/2)):y=(ih-{H})/2,fps={FPS},format=yuv420p",
+               "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(destino))
+            return
         flash = ",fade=t=in:st=0:d=0.12:color=white" if escena.get("corte") == "destello" else ""
         fc = (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
               f"boxblur=24:2,eq=brightness=-0.18[bg];[b]scale={fw}:-2,crop={W}:ih[fg];"
@@ -325,6 +369,8 @@ def main(carpeta):
     if spec.get("formato") == "vertical":   # Shorts: 1080x1920
         W, H = 1080, 1920
     vertical = H > W
+    global LLENO, ENCUADRE
+    LLENO, ENCUADRE = bool(vertical and spec.get("estilo", {}).get("lleno")), spec.get("encuadre", {})
     global MARCO
     if spec.get("marco") and not vertical:
         import marco as MK
@@ -462,6 +508,10 @@ def main(carpeta):
                     p["punch"] = (round(random.uniform(1.25, 1.45), 2), round(random.uniform(0.15, 0.85), 2),
                                   round(random.uniform(0.2, 0.8), 2))
                     p["corte"] = random.choices(["zoom", "desliza", "destello"], weights=[5, 3, 1])[0]
+                if e["tipo"] == "foto" and isinstance(ENCUADRE.get(p["foto"]), dict) and LLENO:   # encuadre a mano: zoom suave, sin perderlo
+                    p["movimiento"] = j % 2
+                    if p.get("punch"):
+                        p["punch"], p["corte"] = (1.12 if j % 2 else 1.02, 0.5, 0.35), "zoom"
                 planos.append(p)
         else:
             if e["tipo"] == "video":
@@ -480,7 +530,7 @@ def main(carpeta):
     for e in planos:   # fotogramas de cada toma según su posición en la línea de tiempo (sin errores acumulados)
         e["nf"] = max(1, round((e["ini"] + e["dur"]) * FPS) - round(e["ini"] * FPS))
     for i, e in enumerate(planos):
-        h = hashlib.md5(f"{e['nf']}|{W}x{H}|{os.path.getmtime(e['img']) if e['tipo'] == 'foto' else ''}|{e.get('fondo')}|{bool(e.get('marcas'))}|{e.get('toma')}|{e['img']}|{e['dur']:.3f}|{e.get('movimiento')}|{e.get('punch')}|{e.get('corte')}|{e.get('offset')}|{e.get('partida')}".encode()).hexdigest()[:10]
+        h = hashlib.md5(f"{e['nf']}|{W}x{H}|{os.path.getmtime(e['img']) if e['tipo'] == 'foto' else ''}|{e.get('fondo')}|{bool(e.get('marcas'))}|{e.get('toma')}|{e['img']}|{e['dur']:.3f}|{e.get('movimiento')}|{e.get('punch')}|{e.get('corte')}|{e.get('offset')}|{e.get('partida')}{('|lleno' + str(ENCUADRE.get(e.get('vid') or e.get('foto')))) if LLENO else ''}".encode()).hexdigest()[:10]
         e["clip"] = trabajo / "clips" / f"{i:03d}_{h}.mp4"
     with cf.ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda e: clip(e, e["clip"]), planos))
@@ -755,9 +805,14 @@ def main(carpeta):
                 d0 = rk.get("desde_frase", 0)
                 v0 = con_texto[d0]["ini"] if 0 < d0 < len(con_texto) else 0.0
                 png = mdir / "ranking_vacio.png"; MK.ranking_png(png, rk["titulo"], rk.get("puestos", [5, 4, 3, 2, 1]), {})
-                capa(png, v0, tramos[0][0])
+                if rk.get("modo") != "actual":
+                    capa(png, v0, tramos[0][0])
             for j, (a0, rv) in enumerate(tramos):
-                png = mdir / f"ranking_{j}.png"; MK.ranking_png(png, rk["titulo"], rk.get("puestos", [5, 4, 3, 2, 1]), rv)
+                png = mdir / f"ranking_{j}.png"
+                if rk.get("modo") == "actual":   # solo el puesto del momento, pequeño y sin tapar al sujeto
+                    MK.puesto_png(png, min(rv), rv[min(rv)][0])
+                else:
+                    MK.ranking_png(png, rk["titulo"], rk.get("puestos", [5, 4, 3, 2, 1]), rv)
                 capa(png, a0, tramos[j + 1][0] if j + 1 < len(tramos) else ini_c)
         nm = 0
         for e in escenas:      # Shorts: anotaciones (emojis, etiquetas, flechas…) con coordenadas relativas a la pantalla

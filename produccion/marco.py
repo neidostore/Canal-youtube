@@ -249,6 +249,18 @@ def marca(destino, m, a_px, tam_lienzo=None):
     im.save(destino)
 
 
+def puesto_png(destino, n, texto):
+    """Shorts «fórmula familia»: etiqueta con SOLO el puesto actual («5 · ISLANDÉS»), centrada bajo el logo."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    fn, fx = ImageFont.truetype(F_BLACK, 84), ImageFont.truetype(F_BLACK, 54)
+    a, b = d.textlength(str(n), font=fn), d.textlength(texto.upper(), font=fx)
+    x0 = 540 - (a + b + 96) / 2
+    d.rounded_rectangle((x0, 432, x0 + a + 48, 540), 22, fill="#FFC400" if n == 1 else "#E62117", outline="#FFFFFF", width=5)
+    d.text((x0 + 24, 432 + 54), str(n), font=fn, fill="#130F0E" if n == 1 else "#FFFFFF", anchor="lm")
+    d.text((x0 + a + 66, 432 + 54), texto.upper(), font=fx, fill="#FFFFFF", stroke_width=6, stroke_fill="#130F0E", anchor="lm")
+    im.save(destino)
+
+
 def ranking_png(destino, titulo, puestos, revelados):
     """Shorts: lista de ranking a la izquierda (5, 4, 3, 2, 1). revelados = {n: (texto, emoji)} ya mostrados."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)

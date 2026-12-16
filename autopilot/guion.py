@@ -421,6 +421,12 @@ def a_escenas(g: dict, cred: dict, cvid: dict | None = None) -> dict:
     if g.get("portada_texto"):   # titular grande sobre la imagen del gancho: sirve de portada del Short
         frases[0].setdefault("marcas", []).insert(0, {"tipo": "texto", "texto": g["portada_texto"], "pos": [0.5, 0.30],
                                                       "tam": 96, "en": 0.0, "fondo": "#FFD21F", "tinta": "#0B0B10"})
+    if g.get("formula") == "familia":
+        # 16-dic-2026 (dueño: «sí»): PRUEBA en 4 rankings (una sola familia de animales): pantalla completa y solo el puesto
+        # actual en la lista. Los demás Shorts no cambian. «encuadre»: {foto o clip: x 0-1 | [[segundo, x], …]}
+        d["estilo"]["lleno"] = True
+        d["encuadre"] = g.get("encuadre") or {}
+        d["ranking"]["modo"] = "actual"
     bloque = {"nombre": "Ranking" if g["tipo"] in LISTA else g["tema"], "frases": frases}
     if g["tipo"] not in LISTA:
         bloque["final"] = 0.4
