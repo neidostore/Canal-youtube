@@ -75,7 +75,10 @@ def transcribir(audio):
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper"], check=True)
         from faster_whisper import WhisperModel
     modelo = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = modelo.transcribe(audio, language="es")
+    import numpy as np  # se decodifica con ffmpeg: evita fallos de la librería «av»
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", audio, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    segs, _ = modelo.transcribe(np.frombuffer(pcm, np.int16).astype(np.float32) / 32768, language="es")
     print(" ".join(s.text.strip() for s in segs))
 
 

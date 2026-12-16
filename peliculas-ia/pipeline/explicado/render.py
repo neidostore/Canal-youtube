@@ -23,20 +23,23 @@ voz = g["voz"]
 
 
 # Palabras que la voz lee mal: se cambian SOLO en el audio (los subtítulos no cambian).
-PRONUNCIACION = {"déjà vu": "deyavú", "deja vu": "deyavú", "déjà-vu": "deyavú"}
+# Valor que empieza por "ipa:" = pronunciación exacta sonido a sonido (ʎ = «ll», β = «v» suave).
+PRONUNCIACION = {"déjà vu": "ipa:deʎaˈβu", "deja vu": "ipa:deʎaˈβu"}
 PRONUNCIACION.update(g.get("pronunciacion", {}))
 
 
 def para_voz(texto):
+    texto = escape(texto)
     for k, v in PRONUNCIACION.items():
-        texto = re.sub(re.escape(k), v, texto, flags=re.I)
+        nuevo = f"<phoneme alphabet='ipa' ph='{v[4:]}'>{k}</phoneme>" if v.startswith("ipa:") else escape(v)
+        texto = re.sub(re.escape(escape(k)), nuevo, texto, flags=re.I)
     return texto
 
 
 def tts(texto, out):
     if out.exists():
         return
-    t = escape(para_voz(texto))
+    t = para_voz(texto)
     if voz.get("velocidad"):
         t = f"<prosody rate='{voz['velocidad']}'>{t}</prosody>"
     ssml = f"<speak version='1.0' xml:lang='{voz['idioma']}'><voice name='{voz['nombre']}'>{t}</voice></speak>"
