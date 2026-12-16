@@ -3,7 +3,7 @@
 Voz Azure (proxy pone la clave), subtítulos palabra a palabra, boca sincronizada con la voz,
 parpadeo, entradas con rebote, música original y efectos sintetizados.
 Uso: python3 render.py <carpeta_produccion>   → salida/video.mp4"""
-import json, math, random, subprocess, sys, urllib.request, wave
+import json, math, random, re, subprocess, sys, urllib.request, wave
 from pathlib import Path
 from xml.sax.saxutils import escape
 import numpy as np
@@ -22,10 +22,21 @@ tmp = prod / "tmp"; tmp.mkdir(exist_ok=True)
 voz = g["voz"]
 
 
+# Palabras que la voz lee mal: se cambian SOLO en el audio (los subtítulos no cambian).
+PRONUNCIACION = {"déjà vu": "deyavú", "deja vu": "deyavú", "déjà-vu": "deyavú"}
+PRONUNCIACION.update(g.get("pronunciacion", {}))
+
+
+def para_voz(texto):
+    for k, v in PRONUNCIACION.items():
+        texto = re.sub(re.escape(k), v, texto, flags=re.I)
+    return texto
+
+
 def tts(texto, out):
     if out.exists():
         return
-    t = escape(texto)
+    t = escape(para_voz(texto))
     if voz.get("velocidad"):
         t = f"<prosody rate='{voz['velocidad']}'>{t}</prosody>"
     ssml = f"<speak version='1.0' xml:lang='{voz['idioma']}'><voice name='{voz['nombre']}'>{t}</voice></speak>"
