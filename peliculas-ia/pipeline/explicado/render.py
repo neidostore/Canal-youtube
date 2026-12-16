@@ -178,6 +178,7 @@ def frame(ctx, n):
         if ob["tipo"] == "coche": d.coche(ctx, ob["x"], ob["y"], tg, e, ob.get("color", "#4b8fd9"), ob.get("tapa", "derecha"), ob.get("resalta", False))
         if ob["tipo"] == "indicador": d.indicador(ctx, ob["x"], ob["y"], tg, e, ob.get("lado", "izquierda"), ob.get("resalta", True))
         if ob["tipo"] == "memo": d.memo(ctx, ob["x"], ob["y"], tg, e)
+        if ob["tipo"] == "cerebro": d.cerebro(ctx, ob["x"], ob["y"], tg, e, ob.get("brillo", True))
         if ob["tipo"] == "flecha" and ky > 0.5: d.flecha(ctx, *ob["de"], *ob["a"], tg)
     for j, ac in enumerate(pl.get("actores", [])):
         k = rebote((tl + 0.05 - j * 0.08) / 0.3)

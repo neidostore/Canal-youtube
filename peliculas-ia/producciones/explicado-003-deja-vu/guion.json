@@ -1,0 +1,46 @@
+{
+ "titulo": "¿Por qué sentimos que ya hemos vivido algo? El déjà vu",
+ "fuentes": [
+  "https://www.livescience.com/health/psychology/what-is-the-science-behind-deja-vu",
+  "https://kids.frontiersin.org/articles/10.3389/frym.2015.00001",
+  "https://newsmediarelations.colostate.edu/2012/05/23/spatial-configuration-can-spark-deja-vu-colorado-state-university-psychology-study-reveals/",
+  "https://www.scientificamerican.com/article/deja-vu-found-originate-similar-scenes/"
+ ],
+ "voz": {"nombre": "es-ES-AlvaroNeural", "idioma": "es-ES", "velocidad": "+12%"},
+ "reparto": {
+  "leo":  {"piel": "#f1c7a1", "ropa": "#f2b84b", "pelo": "tupe", "pelo_color": "#4a2e1f"},
+  "ana":  {"piel": "#f5d3b5", "ropa": "#8a62d9", "pelo": "melena", "pelo_color": "#7a4a26"},
+  "rizo": {"piel": "#e9b48c", "ropa": "#4b8fd9", "pelo": "rizos", "pelo_color": "#2e211b", "gafas": 1},
+  "cientifica": {"piel": "#c98f65", "ropa": "#ffffff", "pelo": "coleta", "pelo_color": "#1f1a17", "gafas": 1, "pantalon": "#2f3642"}
+ },
+ "planos": [
+  {"texto": "¿Te ha pasado? Estás haciendo algo normal... y de repente sientes que ya lo has vivido.", "fondo": "salon",
+   "actores": [{"quien": "ana", "x": 540, "y": 1880, "escala": 1.0, "expr": ["normal", "sorpresa"], "brazos": ["abajo", "cabeza"], "cambio": 0.55}],
+   "efecto": "burbujas"},
+  {"texto": "Se llama déjà vu. En francés significa: ya visto.", "fondo": "liso", "cartel": {"texto": "DÉJÀ VU = YA VISTO", "y": 380, "tam": 78},
+   "actores": [{"quien": "leo", "x": 540, "y": 1880, "escala": 1.0, "expr": "chulo", "brazos": ["jarra", "mano_up"], "habla": true}]},
+  {"texto": "Y tranquilo, no eres raro: a la mayoría de la gente le ha pasado alguna vez.", "fondo": "escenario",
+   "actores": [{"quien": "ana", "x": 200, "y": 1860, "escala": 0.62, "expr": "feliz", "brazos": ["jarra", "jarra"]},
+               {"quien": "rizo", "x": 540, "y": 1860, "escala": 0.62, "expr": "feliz", "brazos": ["abajo", "mano_up"]},
+               {"quien": "leo", "x": 880, "y": 1860, "escala": 0.62, "expr": "feliz", "brazos": ["jarra", "abajo"], "espejo": true}]},
+  {"texto": "Sobre todo a los jóvenes, entre los quince y los veinticinco años. Con la edad, pasa menos.", "fondo": "liso", "cartel": {"texto": "15 - 25 AÑOS", "y": 380},
+   "actores": [{"quien": "rizo", "x": 540, "y": 1880, "escala": 1.0, "expr": "sorpresa", "brazos": ["abajo", "señala"]}]},
+  {"texto": "¿Y por qué ocurre? La ciencia todavía no lo sabe del todo... pero hay una pista muy curiosa.", "fondo": "noche",
+   "objetos": [{"tipo": "cerebro", "x": 540, "y": 760, "escala": 1.1, "brillo": false}],
+   "actores": [{"quien": "leo", "x": 540, "y": 1900, "escala": 0.8, "expr": ["duda", "chulo"], "brazos": ["cabeza", "señala"]}]},
+  {"texto": "En dos mil doce, unos investigadores de la Universidad Estatal de Colorado hicieron un experimento con realidad virtual.", "fondo": "oficina", "cartel": {"texto": "2012", "y": 340},
+   "actores": [{"quien": "cientifica", "x": 400, "y": 1880, "escala": 0.95, "expr": "feliz", "brazos": ["abajo", "mano_up"]}],
+   "efecto": "bombilla", "efecto_x": 860, "efecto_y": 1000},
+  {"texto": "Enseñaron escenas creadas con el videojuego Los Sims. Algunas eran nuevas, pero tenían la misma forma que otras que ya habían visto.", "fondo": "salon",
+   "actores": [{"quien": "rizo", "x": 330, "y": 1880, "escala": 0.85, "expr": "duda", "brazos": ["jarra", "abajo"]}],
+   "efecto": "burbujas"},
+  {"texto": "Y en esas escenas, la gente sentía más déjà vu, aunque no recordaba la escena anterior.", "fondo": "salon",
+   "actores": [{"quien": "rizo", "x": 330, "y": 1880, "escala": 0.85, "expr": "sorpresa", "brazos": ["cabeza", "cabeza"], "tiembla": true}]},
+  {"texto": "La idea es esta: tu cerebro nota que algo le suena... pero no encuentra el recuerdo.", "fondo": "noche",
+   "objetos": [{"tipo": "cerebro", "x": 540, "y": 900, "escala": 1.3, "brillo": true}]},
+  {"texto": "Y esa sensación rara, de esto ya lo he vivido, es el déjà vu.", "fondo": "liso",
+   "actores": [{"quien": "ana", "x": 540, "y": 1880, "escala": 1.0, "expr": "feliz", "brazos": ["jarra", "señala"]}]},
+  {"texto": "¿Cuándo fue tu último déjà vu? Cuéntamelo en los comentarios.", "fondo": "salon",
+   "actores": [{"quien": "leo", "x": 540, "y": 1880, "escala": 1.0, "expr": "feliz", "brazos": ["abajo", "saluda"], "habla": true}]}
+ ]
+}

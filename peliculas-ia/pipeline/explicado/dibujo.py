@@ -547,3 +547,26 @@ def memo(ctx, cx, cy, t, escala=1.0):
     ctx.move_to(70, 200); ctx.line_to(115, 180); ctx.line_to(115, 225); ctx.line_to(70, 235)
     ctx.set_source_rgb(*hexa("#d9534f")); ctx.set_line_width(8); ctx.stroke()
     ctx.restore()
+
+
+# ---------- explicado-003: cerebro ----------
+def cerebro(ctx, cx, cy, t, escala=1.0, brillo=True):
+    """Cerebro rosa con circunvoluciones; late suavemente y puede tener un destello de 'familiaridad'."""
+    k = 1 + 0.03 * math.sin(t * 3)
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala * k, escala * k)
+    if brillo:
+        for r, a in ((330, 0.10), (280, 0.16)):
+            ctx.arc(0, 0, r, 0, 2 * math.pi); ctx.set_source_rgba(1, 0.85, 0.3, a * (0.6 + 0.4 * abs(math.sin(t * 2.5)))); ctx.fill()
+    ctx.move_to(-240, 40)
+    ctx.curve_to(-280, -120, -170, -230, -40, -215)
+    ctx.curve_to(60, -260, 230, -210, 250, -60)
+    ctx.curve_to(290, 40, 220, 150, 120, 150)
+    ctx.curve_to(80, 200, -20, 190, -60, 150)
+    ctx.curve_to(-170, 190, -260, 130, -240, 40); ctx.close_path()
+    rellena_y_traza(ctx, "#f4a7b9", 12)
+    ctx.move_to(0, -210); ctx.curve_to(-20, -120, 30, -40, 0, 150)
+    for pts in (((-200, -60), (-140, -120), (-90, -60)), ((-210, 60), (-150, 10), (-90, 80)),
+                ((60, -150), (120, -90), (180, -140)), ((70, 20), (140, -30), (210, 30)), ((-150, -170), (-100, -130), (-60, -175))):
+        ctx.move_to(*pts[0]); ctx.curve_to(*pts[1], *pts[1], *pts[2])
+    ctx.set_source_rgb(*hexa("#c76e86")); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.restore()
