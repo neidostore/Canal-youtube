@@ -4,6 +4,14 @@
 > revisión por **Telegram** (@NeidoStudioRevisionBot) y publicación tras su ✅.
 > Sustituye a la propuesta de 22 agentes (07-productora-agentes.md) para este formato. Desde el 17/12 las imágenes se generan con la GPU gratuita de Kaggle.
 
+> ⚠️ **AVISO PARA LA TAREA DE PRODUCCIÓN (17/12/2026, aprobado por el propietario):** desde el 18/12 todo vídeo nuevo se hace en
+> **estilo cine** y del **nicho «¿Qué pasa en tu cuerpo si…?»**. Si las instrucciones de la tarea programada dicen
+> «formato de explicado-003» o «dibujos nuevos en dibujo.py», están desfasadas: usa el formato de
+> `producciones/explicado-004-sin-dormir/guion.json` (con `"prota"` e `"imagenes"` en cada plano), genera las imágenes con
+> `python3 peliculas-ia/pipeline/explicado/imagenes.py <carpeta>` (Kaggle, ≈15 min; la clave la pone el proxy, no hace falta `~/.kaggle`)
+> y después `render.py`. Haz commit también de `img/`. Si falta Pillow: `pip install pillow`.
+> Si Kaggle falla dos veces, usa el estilo antiguo de dibujo como reserva y dilo en la nota de Telegram.
+
 ## Nicho (desde el 17/12/2026)
 **«¿Qué pasa en tu cuerpo si…?»**: cuerpo humano y mente, elegido con datos de canales nuevos que crecen (`explicado/nichos/`, `pipeline/explicado/nichos.py`).
 
