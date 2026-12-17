@@ -180,10 +180,14 @@ _imgs = {}
 
 def imagen(nombre):
     if nombre not in _imgs:
-        f = prod / "img" / f"{nombre}.png"
+        f = prod / "img" / f"{nombre}.jpg"
         if not f.exists():
             sys.exit(f"Falta {f}: ejecuta primero imagenes.py")
-        _imgs[nombre] = cairo.ImageSurface.create_from_png(str(f))
+        from PIL import Image
+        im = Image.open(f).convert("RGB"); w, h = im.size
+        datos = bytearray(Image.merge("RGBA", (*im.split()[::-1], Image.new("L", im.size, 255))).tobytes())  # BGRA
+        _imgs[nombre] = cairo.ImageSurface.create_for_data(datos, cairo.FORMAT_ARGB32, w, h, w * 4)
+        _imgs[nombre + "_buf"] = datos
     return _imgs[nombre]
 
 

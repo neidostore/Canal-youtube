@@ -1,6 +1,96 @@
 {
- "nota": "Lista de temas. Regla: intercalar tipos (mente → invento/negocio → objeto → misterio), nunca dos iguales seguidos si se puede evitar. La tarea de producción coge el primero 'pendiente', salvo que el Explorador vea algo claramente más viral ese día (lo hace y lo explica en la nota de Telegram); los temas virales que descubra se añaden respetando el intercalado. Todo dato se verifica antes; si no se puede confirmar, se salta.",
+ "nota": "Nicho elegido el 17/12/2026 con datos (explicado/nichos/2026-12-17.md): «¿Qué pasa en tu cuerpo si…?» — cuerpo humano + mente. Se intercalan cuerpo → mente; preguntas tipo «¿Qué pasa si…?». La tarea de producción coge el primero 'pendiente', salvo que el Explorador vea algo claramente más viral DEL MISMO NICHO ese día (lo explica en la nota de Telegram). Los temas antiguos quedan 'aparcado'. Todo dato se verifica antes; nada de consejos médicos; si no se puede confirmar, se salta.",
  "temas": [
+  {
+   "n": 20,
+   "tema": "¿Qué pasa en tu cuerpo si aguantas un estornudo?",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 21,
+   "tema": "¿Por qué sentimos que alguien nos mira aunque no lo veamos? (la ciencia no apoya un 'sexto sentido': visión periférica y sesgos)",
+   "tipo": "mente",
+   "estado": "pendiente"
+  },
+  {
+   "n": 22,
+   "tema": "¿Qué pasa si te tragas un chicle? (el mito de los 7 años)",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 23,
+   "tema": "¿Por qué sentimos que nos caemos justo al dormirnos? (sacudida hípnica)",
+   "tipo": "mente",
+   "estado": "pendiente"
+  },
+  {
+   "n": 24,
+   "tema": "¿Qué le pasa a tu cuerpo cuando te cae un rayo?",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 25,
+   "tema": "¿Qué pasa si te crujes los nudillos? (qué es el ruido y si da artritis)",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 26,
+   "tema": "¿Por qué creemos oír nuestro nombre cuando nadie nos llama?",
+   "tipo": "mente",
+   "estado": "pendiente"
+  },
+  {
+   "n": 27,
+   "tema": "¿Por qué se te duerme el pie? (el hormigueo)",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 28,
+   "tema": "¿Qué le pasa a tu cuerpo si comes muchísimo picante?",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 29,
+   "tema": "¿Por qué recordamos de repente algo vergonzoso de hace 15 años?",
+   "tipo": "mente",
+   "estado": "pendiente"
+  },
+  {
+   "n": 30,
+   "tema": "¿Qué le pasa a tu cuerpo en el espacio?",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 31,
+   "tema": "¿Por qué el bostezo se contagia?",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 32,
+   "tema": "¿Por qué entramos en una habitación y olvidamos a qué íbamos? (efecto puerta)",
+   "tipo": "mente",
+   "estado": "pendiente"
+  },
+  {
+   "n": 33,
+   "tema": "¿Por qué nos da hipo y cómo se quita de verdad?",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
+  {
+   "n": 34,
+   "tema": "¿Qué pasa en tu cuerpo cuando tienes muchísimo frío? (hipotermia, sin consejos médicos)",
+   "tipo": "cuerpo",
+   "estado": "pendiente"
+  },
   {
    "n": 1,
    "tema": "Para qué sirve el bolsillo pequeño de los vaqueros",
@@ -24,101 +114,101 @@
    "n": 3,
    "tema": "Play-Doh nació como limpiador de papel pintado",
    "tipo": "invento/negocio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 4,
    "tema": "El agujero del capuchón de los bolígrafos",
    "tipo": "objeto",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 16,
    "tema": "La señal «Wow!» de 1977: el mensaje del espacio que nunca se repitió",
    "tipo": "misterio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 11,
    "tema": "¿Por qué a veces sentimos que alguien nos mira aunque no lo veamos? (ojo: la ciencia no apoya un 'sexto sentido'; explicar visión periférica y sesgos)",
    "tipo": "mente",
-   "estado": "pendiente",
+   "estado": "aparcado",
    "idea_de": "propietario"
   },
   {
    "n": 5,
    "tema": "Los Post-it: un pegamento 'fallido' que se convirtió en éxito",
    "tipo": "invento/negocio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 6,
    "tema": "Por qué las ventanillas de los aviones son redondas",
    "tipo": "objeto",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 17,
    "tema": "Las piedras que se movían solas en el Valle de la Muerte (y cómo se resolvió)",
    "tipo": "misterio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 12,
    "tema": "¿Por qué sentimos que nos caemos justo al dormirnos? (sacudida hípnica)",
    "tipo": "mente",
-   "estado": "pendiente",
+   "estado": "aparcado",
    "idea_de": "propietario"
   },
   {
    "n": 7,
    "tema": "El microondas se inventó por accidente (una chocolatina derretida)",
    "tipo": "invento/negocio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 18,
    "tema": "El sonido «Bloop» del océano: ¿monstruo marino? (lo que dijo la NOAA)",
    "tipo": "misterio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 13,
    "tema": "¿Por qué creemos oír nuestro nombre cuando nadie nos llama?",
    "tipo": "mente",
-   "estado": "pendiente",
+   "estado": "aparcado",
    "idea_de": "propietario"
   },
   {
    "n": 8,
    "tema": "El plástico de burbujas iba a ser papel pintado",
    "tipo": "invento/negocio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 19,
    "tema": "El Triángulo de las Bermudas: qué hay de verdad",
    "tipo": "misterio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 14,
    "tema": "¿Por qué recordamos de repente algo vergonzoso de hace 15 años? (recuerdos involuntarios)",
    "tipo": "mente",
-   "estado": "pendiente",
+   "estado": "aparcado",
    "idea_de": "propietario"
   },
   {
    "n": 9,
    "tema": "El estudiante que vendió píxeles a 1 dólar (Million Dollar Homepage)",
    "tipo": "invento/negocio",
-   "estado": "pendiente"
+   "estado": "aparcado"
   },
   {
    "n": 15,
    "tema": "¿Por qué entramos en una habitación y olvidamos a qué íbamos? (efecto puerta)",
    "tipo": "mente",
-   "estado": "pendiente",
+   "estado": "aparcado",
    "idea_de": "propietario"
   }
  ]

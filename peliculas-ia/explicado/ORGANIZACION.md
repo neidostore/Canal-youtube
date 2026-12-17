@@ -2,11 +2,21 @@
 
 > Aprobado por el propietario el 12/12/2026: **3 vídeos por semana**, el **Explorador elige el tema**,
 > revisión por **Telegram** (@NeidoStudioRevisionBot) y publicación tras su ✅.
-> Sustituye a la propuesta de 22 agentes (07-productora-agentes.md) para este formato: aquí no hace falta GPU.
+> Sustituye a la propuesta de 22 agentes (07-productora-agentes.md) para este formato. Desde el 17/12 las imágenes se generan con la GPU gratuita de Kaggle.
 
-## Estilo
-- Vertical 1080x1920, 40-60 s. Dibujo vectorial propio hecho con código (`pipeline/explicado/dibujo.py`):
-  personajes de cuerpo de gominola, cabeza grande, contorno oscuro, acento amarillo.
+## Nicho (desde el 17/12/2026)
+**«¿Qué pasa en tu cuerpo si…?»**: cuerpo humano y mente, elegido con datos de canales nuevos que crecen (`explicado/nichos/`, `pipeline/explicado/nichos.py`).
+
+## Estilo «cine» (aprobado el 17/12/2026; sustituye al dibujo vectorial)
+- Vertical 1080x1920, 40-60 s. **Imágenes 3D tipo película de animación** generadas gratis en la GPU T4 de Kaggle (SDXL):
+  `python3 pipeline/explicado/imagenes.py producciones/<carpeta>` (≈30 s por imagen, ≈15 min por vídeo).
+- Cada plano de `guion.json` lleva `"imagenes": [prompt en inglés, ...]`: **una imagen distinta cada 2-3 s** (2 por plano normal, 3 si dura ≥7 s).
+  `{prota}` = descripción fija del protagonista en `"prota"` (misma ropa en todo el vídeo, para que se reconozca). Opcional `"tiembla": true` (tensión) y `"cartel"` (DÍA 1, cifras…).
+- Prompts: escena concreta y visual, emoción exagerada, nada de texto dentro de la imagen, nunca personas reales ni marcas ni logos.
+- Ejemplo de referencia: `producciones/explicado-004-sin-dormir/guion.json`.
+- El motor añade zoom/desplazamiento, destello y «whoosh» en cada corte y oscurece abajo para leer los subtítulos.
+- Control de calidad: mirar TODAS las imágenes (hoja con ffmpeg); si una sale deforme (manos, caras raras) o no encaja con lo que dice la voz, borrarla de `img/` (pNN_K.jpg), cambiar el prompt o `"semilla"` y volver a ejecutar `imagenes.py` (solo rehace las que faltan).
+- El estilo antiguo de dibujo vectorial (`dibujo.py`, planos sin `"imagenes"`) sigue funcionando solo como reserva si Kaggle falla; en ese caso se avisa al propietario.
 - Voz del narrador: **Azure es-ES-AlvaroNeural**, velocidad +12 % (elegida por el propietario).
 - Subtítulos grandes palabra a palabra (la palabra que suena, en amarillo). Música original (`pipeline/musica/curiosidad.py`) y efectos sintetizados.
 - Motor: `python3 pipeline/explicado/render.py producciones/<carpeta>` lee `guion.json` y deja `salida/video.mp4` (unos 20-40 s de cálculo).
@@ -17,7 +27,7 @@
 | 1 | **Explorador de tendencias** | Busca Shorts recientes (es + en) y ordena por visitas/día. Detecta temas, títulos y formatos que funcionan. Propone 3 historias no contadas aún por nosotros. | `pipeline/explicado/explorador.py` → `explicado/tendencias/` |
 | 2 | **Verificador** | Comprueba cada dato en ≥2 fuentes fiables (web oficial, enciclopedia, prensa seria). Lo que no se confirma, se quita. | búsqueda web |
 | 3 | **Guionista** | 40-60 s. Gancho en la primera frase (pregunta o dato chocante), frases cortas, final con pregunta para comentarios. Palabras propias, nunca copiadas. | `guion.json` |
-| 4 | **Animador** | Escenas, personajes, carteles y objetos. Si la historia necesita un fondo u objeto nuevo, lo dibuja en `dibujo.py`. | `render.py` |
+| 4 | **Animador** | Escribe los prompts de imagen de cada plano (estilo cine), genera las imágenes en Kaggle y monta el vídeo. | `imagenes.py` + `render.py` |
 | 5 | **SEO** | Título (≤70 car., con gancho), descripción con fuentes, etiquetas. Categoría 27 (Educación). | `datos.json` |
 | 6 | **Control de calidad** | Hoja de fotogramas: texto que no tape caras, carteles que no se pisen, sincronía voz-subtítulo, datos = fuentes. Si falla, se corrige antes de enviar. | ffmpeg |
 | 7 | **Propietario (director)** | Revisa en Telegram: ✅ aprobar · ✏️ cambios (texto o audio) · ❌ descartar. | Telegram |
@@ -25,7 +35,7 @@
 | 9 | **Analista** | (cuando haya vídeos publicados) mira visitas/retención de los nuestros y ajusta temas y ganchos. | API de YouTube |
 
 ## Orden de temas
-`explicado/temas.json`: los tipos se intercalan (mente → invento/negocio → objeto → misterio). Se produce el primer tema "pendiente" (y se marca "hecho"), salvo que el Explorador encuentre ese día algo claramente mejor; en ese caso se explica en la nota de Telegram y el tema de la lista espera. Los temas virales que encuentre el Explorador se añaden respetando el intercalado. El propietario puede cambiar el orden o añadir temas por Telegram (/idea).
+`explicado/temas.json`: se intercalan cuerpo → mente (nicho «¿Qué pasa en tu cuerpo si…?»). Se produce el primer tema "pendiente" (y se marca "hecho"), salvo que el Explorador encuentre ese día algo claramente mejor; en ese caso se explica en la nota de Telegram y el tema de la lista espera. Los temas virales que encuentre el Explorador se añaden respetando el intercalado. El propietario puede cambiar el orden o añadir temas por Telegram (/idea).
 
 ## Reglas fijas
 - **Nada se publica sin ✅ del propietario.** Nunca público directo: siempre privado + `publishAt`.

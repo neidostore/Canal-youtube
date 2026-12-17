@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Genera las imágenes de un vídeo «explicado» en estilo cine 3D con la GPU gratuita de Kaggle (SDXL, T4).
 Lee guion.json: cada plano puede tener "imagenes": [prompt, ...]. {prota} se sustituye por g["prota"],
-y a cada prompt se le añade g["estilo"]. Las imágenes van a <prod>/img/pNN_K.png (las que ya existen no se repiten;
+y a cada prompt se le añade g["estilo"]. Las imágenes van a <prod>/img/pNN_K.jpg (las que ya existen no se repiten;
 bórralas para regenerarlas).
 Uso: python3 imagenes.py <carpeta_produccion>"""
-import json, shutil, subprocess, sys, tempfile, time
+import json, sys, time, urllib.request
 from pathlib import Path
 
 ESTILO = ("Pixar style 3D animation render, expressive cartoon characters, vibrant saturated colors, cinematic lighting, "
@@ -29,11 +29,12 @@ for nombre, (prompt, neg, semilla) in P.items():
 '''
 
 
-def kaggle(*a):
-    r = subprocess.run(["kaggle", *a], capture_output=True, text=True)
-    if r.returncode:
-        sys.exit(f"kaggle {' '.join(a)} falló:\n{r.stdout}\n{r.stderr}")
-    return r.stdout
+def api(metodo, datos):
+    """API REST de Kaggle. La clave la pone el proxy del entorno (no está en el código ni en ningún archivo)."""
+    req = urllib.request.Request(f"https://api.kaggle.com/v1/kernels.KernelsApiService/{metodo}",
+                                 data=json.dumps(datos).encode(), headers={
+                                     "Content-Type": "application/json", "Authorization": "Bearer proxy-injected"})
+    return json.load(urllib.request.urlopen(req, timeout=120))
 
 
 def main():
@@ -45,34 +46,39 @@ def main():
     for i, pl in enumerate(g["planos"]):
         for k, p in enumerate(pl.get("imagenes", [])):
             nombre = f"p{i:02d}_{k}"
-            if not (dest / f"{nombre}.png").exists():
+            if not (dest / f"{nombre}.jpg").exists():
                 texto = p.replace("{prota}", g.get("prota", "a young man"))
                 pedir[nombre] = [f"{texto}, {estilo}", NEG, 1000 + i * 10 + k + g.get("semilla", 0)]
     if not pedir:
         print("Todas las imágenes ya existen."); return
     print(f"Pidiendo {len(pedir)} imágenes a Kaggle…", flush=True)
-    tmp = Path(tempfile.mkdtemp())
-    (tmp / f"{SLUG}.py").write_text(KERNEL.replace("__PROMPTS__", json.dumps(json.dumps(pedir))))
-    (tmp / "kernel-metadata.json").write_text(json.dumps({
-        "id": f"{USUARIO}/{SLUG}", "title": SLUG, "code_file": f"{SLUG}.py", "language": "python",
-        "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-        "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
-    kaggle("kernels", "push", "-p", str(tmp), "--accelerator", "NvidiaTeslaT4")
-    t0 = time.time()
+    r = api("SaveKernel", {"slug": f"{USUARIO}/{SLUG}", "newTitle": SLUG, "language": "python", "kernelType": "script",
+                           "text": KERNEL.replace("__PROMPTS__", json.dumps(json.dumps(pedir))), "isPrivate": True,
+                           "enableGpu": True, "enableInternet": True, "machineShape": "NvidiaTeslaT4"})
+    if r.get("error"): sys.exit(f"Kaggle no aceptó el trabajo: {r}")
+    t0 = time.time(); time.sleep(20)
     while True:
-        time.sleep(30)
-        st = kaggle("kernels", "status", f"{USUARIO}/{SLUG}").lower()
+        st = str(api("GetKernelSessionStatus", {"userName": USUARIO, "kernelSlug": SLUG}).get("status", "")).lower()
         if "complete" in st: break
         if "error" in st or "cancel" in st:
-            kaggle("kernels", "output", f"{USUARIO}/{SLUG}", "-p", str(tmp / "out"))
-            sys.exit(f"Kaggle falló: {st}. Registro en {tmp / 'out'}")
+            log = api("ListKernelSessionOutput", {"userName": USUARIO, "kernelSlug": SLUG}).get("log", "")
+            sys.exit(f"Kaggle falló ({st}). Final del registro:\n{str(log)[-1500:]}")
         if time.time() - t0 > 3600: sys.exit("Kaggle tarda más de 1 hora; revisa el kernel.")
-    kaggle("kernels", "output", f"{USUARIO}/{SLUG}", "-p", str(tmp / "out"))
-    n = 0
-    for f in (tmp / "out").rglob("*.png"):
-        shutil.copy(f, dest / f.name); n += 1
+        time.sleep(30)
+    n, tok = 0, None
+    while True:
+        out = api("ListKernelSessionOutput", {"userName": USUARIO, "kernelSlug": SLUG, "pageSize": 100, **({"pageToken": tok} if tok else {})})
+        for f in out.get("files", []):
+            nombre = Path(f["fileName"]).name
+            if nombre.endswith(".png") and nombre[:-4] in pedir:
+                from PIL import Image
+                import io
+                im = Image.open(io.BytesIO(urllib.request.urlopen(f["url"], timeout=120).read())).convert("RGB")
+                im.save(dest / (nombre[:-4] + ".jpg"), quality=90); n += 1
+        tok = out.get("nextPageToken")
+        if not tok: break
     print(f"{n} imágenes en {dest} · {(time.time() - t0) / 60:.1f} min")
-
+    if n < len(pedir): sys.exit(f"Faltan {len(pedir) - n} imágenes.")
 
 if __name__ == "__main__":
     main()
