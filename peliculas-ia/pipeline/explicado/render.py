@@ -184,6 +184,7 @@ def frame(ctx, n):
     ef = pl.get("efecto")
     if ef == "billetes": d.billetes(ctx, tg)
     if ef == "bombilla": d.bombilla(ctx, pl.get("efecto_x", 820), pl.get("efecto_y", 700), tg)
+    if ef == "alucinaciones": d.alucinaciones(ctx, tg)
     ky = rebote((tl - 0.1) / 0.35)
     for ob in pl.get("objetos", []):   # objetos grandes que entran con rebote
         e = ob.get("escala", 1.0) * (0.3 + 0.7 * ky)
@@ -192,6 +193,8 @@ def frame(ctx, n):
         if ob["tipo"] == "coche": d.coche(ctx, ob["x"], ob["y"], tg, e, ob.get("color", "#4b8fd9"), ob.get("tapa", "derecha"), ob.get("resalta", False))
         if ob["tipo"] == "indicador": d.indicador(ctx, ob["x"], ob["y"], tg, e, ob.get("lado", "izquierda"), ob.get("resalta", True))
         if ob["tipo"] == "memo": d.memo(ctx, ob["x"], ob["y"], tg, e)
+        if ob["tipo"] == "cama": d.cama(ctx, ob["x"], ob["y"], tg, e)
+        if ob["tipo"] == "hamburguesa": d.hamburguesa(ctx, ob["x"], ob["y"], tg, e)
         if ob["tipo"] == "cerebro": d.cerebro(ctx, ob["x"], ob["y"], tg, e, ob.get("brillo", True))
         if ob["tipo"] == "flecha" and ky > 0.5: d.flecha(ctx, *ob["de"], *ob["a"], tg)
     for j, ac in enumerate(pl.get("actores", [])):

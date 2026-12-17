@@ -570,3 +570,51 @@ def cerebro(ctx, cx, cy, t, escala=1.0, brillo=True):
         ctx.move_to(*pts[0]); ctx.curve_to(*pts[1], *pts[1], *pts[2])
     ctx.set_source_rgb(*hexa("#c76e86")); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
     ctx.restore()
+
+
+def cama(ctx, cx, cy, t, escala=1.0):
+    """Cama vista de lado, con almohada y edredón (cy = suelo)."""
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(escala, escala)
+    rect_redondo(ctx, -380, -420, 60, 420, 20); rellena_y_traza(ctx, "#8a5a3c", 10)   # cabecero
+    rect_redondo(ctx, -340, -200, 700, 120, 24); rellena_y_traza(ctx, "#a86e48", 10)  # estructura
+    for x in (-320, 320):
+        ctx.rectangle(x - 15, -90, 30, 90); rellena_y_traza(ctx, "#6e472f", 8)
+    rect_redondo(ctx, -320, -270, 660, 90, 30); rellena_y_traza(ctx, "#f4f1ea", 10)   # colchón
+    elipse(ctx, -220, -300, 95, 50); rellena_y_traza(ctx, "#ffffff", 10)               # almohada
+    rect_redondo(ctx, -110, -300, 450, 130, 40); rellena_y_traza(ctx, "#4b8fd9", 10)  # edredón
+    ctx.restore()
+
+
+def hamburguesa(ctx, cx, cy, t, escala=1.0):
+    """Hamburguesa que bota un poco."""
+    ctx.save(); ctx.translate(cx, cy + 12 * math.sin(t * 5)); ctx.scale(escala, escala)
+    ctx.move_to(-200, 70); ctx.line_to(200, 70); ctx.curve_to(200, 130, -200, 130, -200, 70); rellena_y_traza(ctx, "#e0a050", 10)
+    rect_redondo(ctx, -215, 20, 430, 50, 25); rellena_y_traza(ctx, "#6b3b22", 10)     # carne
+    ctx.move_to(-210, 20)
+    for i in range(9):
+        ctx.line_to(-210 + i * 52 + 26, 50); ctx.line_to(-210 + (i + 1) * 52, 20)
+    ctx.close_path(); rellena_y_traza(ctx, "#ffd23f", 8)                             # queso
+    ctx.move_to(-210, 10); ctx.curve_to(-120, -20, 120, -20, 210, 10); ctx.line_to(210, 25); ctx.line_to(-210, 25)
+    ctx.close_path(); rellena_y_traza(ctx, "#5cc46a", 8)                             # lechuga
+    ctx.move_to(-205, 5); ctx.curve_to(-200, -170, 200, -170, 205, 5); ctx.close_path(); rellena_y_traza(ctx, "#e8a04a", 10)
+    random.seed(5)
+    for _ in range(9):
+        elipse(ctx, -140 + random.random() * 280, -100 + random.random() * 70, 9, 5); ctx.set_source_rgb(1, 0.95, 0.8); ctx.fill()
+    ctx.restore()
+
+
+def alucinaciones(ctx, t, n=6):
+    """Figuras transparentes que flotan y ondulan: lo que 'ves' sin dormir."""
+    random.seed(11)
+    for i in range(n):
+        x0, y0 = 120 + random.random() * 840, 300 + random.random() * 900
+        x, y = x0 + 60 * math.sin(t * 0.9 + i), y0 + 40 * math.cos(t * 1.3 + i * 2)
+        a = 0.4 + 0.2 * math.sin(t * 2 + i)
+        ctx.save(); ctx.translate(x, y); ctx.scale(1 + 0.08 * math.sin(t * 3 + i), 1)
+        ctx.move_to(-70, 60); ctx.curve_to(-80, -110, 80, -110, 70, 60)
+        for k in range(4):
+            ctx.line_to(70 - (k + 0.5) * 35, 85 if k % 2 == 0 else 55)
+        ctx.close_path(); ctx.set_source_rgba(0.85, 0.8, 1, a); ctx.fill()
+        for ox in (-25, 25):
+            elipse(ctx, ox, -20, 11, 15); ctx.set_source_rgba(0.15, 0.1, 0.3, a * 2); ctx.fill()
+        ctx.restore()

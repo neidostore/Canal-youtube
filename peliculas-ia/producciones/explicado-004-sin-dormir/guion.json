@@ -1,0 +1,290 @@
+{
+ "titulo": "¿Qué le pasa a tu cuerpo si no duermes 3 días?",
+ "fuentes": [
+  "https://pubmed.ncbi.nlm.nih.gov/30042701/",
+  "https://sleep.hms.harvard.edu/education-training/public-education/sleep-and-health-education-program/sleep-health-education-89",
+  "https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html",
+  "https://www.sleepfoundation.org/sleep-deprivation/microsleep",
+  "https://health.clevelandclinic.org/what-you-should-know-about-microsleep",
+  "https://pubmed.ncbi.nlm.nih.gov/18564298/",
+  "https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "¿Qué le pasa a tu cuerpo si te pasas tres días sin dormir?",
+   "fondo": "noche",
+   "cartel": {
+    "texto": "3 DÍAS SIN DORMIR",
+    "y": 360,
+    "tam": 86
+   },
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 540,
+     "y": 1880,
+     "escala": 1.0,
+     "expr": [
+      "normal",
+      "sorpresa"
+     ],
+     "brazos": [
+      "abajo",
+      "cabeza"
+     ],
+     "cambio": 0.5
+    }
+   ]
+  },
+  {
+   "texto": "Día uno. Después de veinticuatro horas despierto, tu cerebro funciona casi como si hubieras bebido alcohol.",
+   "fondo": "liso",
+   "cartel": {
+    "texto": "DÍA 1",
+    "y": 340
+   },
+   "objetos": [
+    {
+     "tipo": "cerebro",
+     "x": 540,
+     "y": 820,
+     "escala": 0.9,
+     "brillo": false
+    }
+   ],
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 540,
+     "y": 1900,
+     "escala": 0.75,
+     "expr": "duda",
+     "brazos": [
+      "cabeza",
+      "abajo"
+     ],
+     "tiembla": true
+    }
+   ]
+  },
+  {
+   "texto": "Empiezas a tener microsueños: te duermes unos segundos... sin darte cuenta. Y si vas conduciendo, eso es muy peligroso.",
+   "fondo": "noche",
+   "objetos": [
+    {
+     "tipo": "coche",
+     "x": 540,
+     "y": 1500,
+     "escala": 1.3,
+     "color": "#e05555"
+    }
+   ],
+   "sub_y": 1750
+  },
+  {
+   "texto": "Y tienes más hambre: en un estudio, una sola noche sin dormir subió la hormona que te pide comer.",
+   "fondo": "salon",
+   "objetos": [
+    {
+     "tipo": "hamburguesa",
+     "x": 780,
+     "y": 720,
+     "escala": 1.6
+    }
+   ],
+   "actores": [
+    {
+     "quien": "ana",
+     "x": 330,
+     "y": 1880,
+     "escala": 0.9,
+     "expr": "feliz",
+     "brazos": [
+      "abajo",
+      "señala"
+     ],
+     "habla": true
+    }
+   ]
+  },
+  {
+   "texto": "Día dos. Estás irritable, nervioso... y las cosas a tu alrededor empiezan a verse raras.",
+   "fondo": "oficina",
+   "cartel": {
+    "texto": "DÍA 2",
+    "y": 340
+   },
+   "actores": [
+    {
+     "quien": "rizo",
+     "x": 540,
+     "y": 1880,
+     "escala": 1.0,
+     "expr": "enfadado",
+     "brazos": [
+      "cruzados",
+      "cruzados"
+     ],
+     "tiembla": true
+    }
+   ],
+   "efecto": "burbujas"
+  },
+  {
+   "texto": "Día tres. Aquí pueden aparecer alucinaciones: ves cosas que no están ahí.",
+   "fondo": "noche",
+   "cartel": {
+    "texto": "DÍA 3",
+    "y": 340
+   },
+   "efecto": "alucinaciones",
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 540,
+     "y": 1880,
+     "escala": 1.0,
+     "expr": "miedo",
+     "brazos": [
+      "cabeza",
+      "cabeza"
+     ],
+     "tiembla": true
+    }
+   ]
+  },
+  {
+   "texto": "E incluso puedes llegar a creerte cosas que no son reales.",
+   "fondo": "noche",
+   "efecto": "alucinaciones",
+   "objetos": [
+    {
+     "tipo": "cerebro",
+     "x": 540,
+     "y": 900,
+     "escala": 1.2,
+     "brillo": true
+    }
+   ]
+  },
+  {
+   "texto": "El récord más famoso es el de Randy Gardner: en mil novecientos sesenta y cuatro, con diecisiete años, aguantó once días despierto para una feria de ciencias.",
+   "fondo": "escenario",
+   "cartel": {
+    "texto": "11 DÍAS",
+    "y": 340
+   },
+   "actores": [
+    {
+     "quien": "rizo",
+     "x": 540,
+     "y": 1880,
+     "escala": 0.95,
+     "expr": "chulo",
+     "brazos": [
+      "jarra",
+      "mano_up"
+     ]
+    }
+   ],
+   "efecto": "bombilla",
+   "efecto_x": 860,
+   "efecto_y": 900
+  },
+  {
+   "texto": "Hoy el libro Guinness ya no acepta ese récord, porque es demasiado peligroso.",
+   "fondo": "liso",
+   "actores": [
+    {
+     "quien": "cientifica",
+     "x": 540,
+     "y": 1880,
+     "escala": 1.0,
+     "expr": "enfadado",
+     "brazos": [
+      "abajo",
+      "señala"
+     ],
+     "habla": true
+    }
+   ]
+  },
+  {
+   "texto": "La buena noticia: al volver a dormir, en la mayoría de los casos todo eso se pasa.",
+   "fondo": "salon",
+   "objetos": [
+    {
+     "tipo": "cama",
+     "x": 730,
+     "y": 1700,
+     "escala": 0.95
+    }
+   ],
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 180,
+     "y": 1880,
+     "escala": 0.7,
+     "expr": "feliz",
+     "brazos": [
+      "arriba",
+      "arriba"
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "¿Cuántas horas has aguantado tú sin dormir? Cuéntamelo en los comentarios.",
+   "fondo": "salon",
+   "actores": [
+    {
+     "quien": "leo",
+     "x": 540,
+     "y": 1880,
+     "escala": 1.0,
+     "expr": "feliz",
+     "brazos": [
+      "abajo",
+      "saluda"
+     ],
+     "habla": true
+    }
+   ]
+  }
+ ]
+}
