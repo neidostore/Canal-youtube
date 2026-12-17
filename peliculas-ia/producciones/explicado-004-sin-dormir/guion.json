@@ -46,245 +46,104 @@
  "planos": [
   {
    "texto": "¿Qué le pasa a tu cuerpo si te pasas tres días sin dormir?",
-   "fondo": "noche",
    "cartel": {
     "texto": "3 DÍAS SIN DORMIR",
     "y": 360,
     "tam": 86
    },
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": [
-      "normal",
-      "sorpresa"
-     ],
-     "brazos": [
-      "abajo",
-      "cabeza"
-     ],
-     "cambio": 0.5
-    }
+   "imagenes": [
+    "{prota} sitting on his bed at night holding a glowing phone, digital clock on the nightstand shows 3:00, dark bedroom lit by blue phone light, tired eyes",
+    "extreme close-up of {prota} face with huge red tired eyes and dark circles, staring at the camera, dark room"
    ]
   },
   {
    "texto": "Día uno. Después de veinticuatro horas despierto, tu cerebro funciona casi como si hubieras bebido alcohol.",
-   "fondo": "liso",
    "cartel": {
     "texto": "DÍA 1",
     "y": 340
    },
-   "objetos": [
-    {
-     "tipo": "cerebro",
-     "x": 540,
-     "y": 820,
-     "escala": 0.9,
-     "brillo": false
-    }
-   ],
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1900,
-     "escala": 0.75,
-     "expr": "duda",
-     "brazos": [
-      "cabeza",
-      "abajo"
-     ],
-     "tiembla": true
-    }
+   "imagenes": [
+    "inside the human brain, network of neurons firing pink and electric blue sparks, some neurons flickering and going dark from exhaustion, stylized 3D medical animation",
+    "{prota} dizzy and confused like he is drunk, swaying, with swirling stars around his head, messy living room at night"
    ]
   },
   {
    "texto": "Empiezas a tener microsueños: te duermes unos segundos... sin darte cuenta. Y si vas conduciendo, eso es muy peligroso.",
-   "fondo": "noche",
-   "objetos": [
-    {
-     "tipo": "coche",
-     "x": 540,
-     "y": 1500,
-     "escala": 1.3,
-     "color": "#e05555"
-    }
+   "imagenes": [
+    "{prota} driving a car at night with his eyelids closing, sleepy, headlights on a dark highway",
+    "a car drifting out of its lane on a dark highway at night, blinding headlights of a truck ahead, dramatic tension, motion blur"
    ],
-   "sub_y": 1750
+   "tiembla": false
   },
   {
    "texto": "Y tienes más hambre: en un estudio, una sola noche sin dormir subió la hormona que te pide comer.",
-   "fondo": "salon",
-   "objetos": [
-    {
-     "tipo": "hamburguesa",
-     "x": 780,
-     "y": 720,
-     "escala": 1.6
-    }
-   ],
-   "actores": [
-    {
-     "quien": "ana",
-     "x": 330,
-     "y": 1880,
-     "escala": 0.9,
-     "expr": "feliz",
-     "brazos": [
-      "abajo",
-      "señala"
-     ],
-     "habla": true
-    }
+   "imagenes": [
+    "{prota} with dark circles opening a glowing fridge at night in a dark kitchen, staring hungrily at burgers and pizza",
+    "{prota} eating a giant burger greedily at night in the kitchen, crumbs everywhere, funny"
    ]
   },
   {
    "texto": "Día dos. Estás irritable, nervioso... y las cosas a tu alrededor empiezan a verse raras.",
-   "fondo": "oficina",
    "cartel": {
     "texto": "DÍA 2",
     "y": 340
    },
-   "actores": [
-    {
-     "quien": "rizo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "enfadado",
-     "brazos": [
-      "cruzados",
-      "cruzados"
-     ],
-     "tiembla": true
-    }
-   ],
-   "efecto": "burbujas"
+   "imagenes": [
+    "{prota} angry and irritated at a messy office desk with coffee cups everywhere, steam coming out of his ears, cartoon",
+    "office walls slightly bending and melting, clock melting on the wall, surreal, strange perspective, eerie light"
+   ]
   },
   {
    "texto": "Día tres. Aquí pueden aparecer alucinaciones: ves cosas que no están ahí.",
-   "fondo": "noche",
    "cartel": {
     "texto": "DÍA 3",
     "y": 340
    },
-   "efecto": "alucinaciones",
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "miedo",
-     "brazos": [
-      "cabeza",
-      "cabeza"
-     ],
-     "tiembla": true
-    }
-   ]
+   "imagenes": [
+    "{prota} terrified in a dark bedroom, translucent glowing purple ghostly shapes floating around him",
+    "dark bedroom corner with a creepy shadow figure made of purple smoke, glowing eyes, surreal hallucination, eerie"
+   ],
+   "tiembla": true
   },
   {
    "texto": "E incluso puedes llegar a creerte cosas que no son reales.",
-   "fondo": "noche",
-   "efecto": "alucinaciones",
-   "objetos": [
-    {
-     "tipo": "cerebro",
-     "x": 540,
-     "y": 900,
-     "escala": 1.2,
-     "brillo": true
-    }
+   "imagenes": [
+    "{prota} talking to a lamp that has a cartoon face, surreal, purple light, confused expression",
+    "inside the human brain glowing purple and chaotic, tangled neurons sparking wildly, surreal, stylized 3D medical animation"
    ]
   },
   {
    "texto": "El récord más famoso es el de Randy Gardner: en mil novecientos sesenta y cuatro, con diecisiete años, aguantó once días despierto para una feria de ciencias.",
-   "fondo": "escenario",
    "cartel": {
     "texto": "11 DÍAS",
     "y": 340
    },
-   "actores": [
-    {
-     "quien": "rizo",
-     "x": 540,
-     "y": 1880,
-     "escala": 0.95,
-     "expr": "chulo",
-     "brazos": [
-      "jarra",
-      "mano_up"
-     ]
-    }
-   ],
-   "efecto": "bombilla",
-   "efecto_x": 860,
-   "efecto_y": 900
+   "imagenes": [
+    "a 1960s school science fair hall full of colorful posters and projects, retro style, cheerful",
+    "a wall calendar with eleven days crossed out with red marker, retro 1960s bedroom",
+    "a 1960s teenage boy with very tired eyes holding a first place blue ribbon, retro style, proud smile"
+   ]
   },
   {
    "texto": "Hoy el libro Guinness ya no acepta ese récord, porque es demasiado peligroso.",
-   "fondo": "liso",
-   "actores": [
-    {
-     "quien": "cientifica",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "enfadado",
-     "brazos": [
-      "abajo",
-      "señala"
-     ],
-     "habla": true
-    }
+   "imagenes": [
+    "a golden trophy on a pedestal with a big red prohibition sign floating in front of it, dramatic spotlight, dark background",
+    "a doctor in a white coat shaking her finger warningly, serious face, hospital background"
    ]
   },
   {
    "texto": "La buena noticia: al volver a dormir, en la mayoría de los casos todo eso se pasa.",
-   "fondo": "salon",
-   "objetos": [
-    {
-     "tipo": "cama",
-     "x": 730,
-     "y": 1700,
-     "escala": 0.95
-    }
-   ],
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 180,
-     "y": 1880,
-     "escala": 0.7,
-     "expr": "feliz",
-     "brazos": [
-      "arriba",
-      "arriba"
-     ]
-    }
+   "imagenes": [
+    "{prota} sleeping peacefully in a cozy bed under a fluffy blanket, warm moonlight, a cat sleeping at his feet",
+    "{prota} waking up happy and stretching in bed with warm morning sunlight through the window, birds outside"
    ]
   },
   {
    "texto": "¿Cuántas horas has aguantado tú sin dormir? Cuéntamelo en los comentarios.",
-   "fondo": "salon",
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "feliz",
-     "brazos": [
-      "abajo",
-      "saluda"
-     ],
-     "habla": true
-    }
+   "imagenes": [
+    "{prota} smiling and waving at the camera in a cozy bedroom in the morning, friendly"
    ]
   }
- ]
+ ],
+ "prota": "a young man with messy brown hair, big expressive eyes and a green hoodie"
 }

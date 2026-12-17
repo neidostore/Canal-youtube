@@ -114,6 +114,10 @@ for i, pl in enumerate(planos):
     k = int(max(0, pl["ini"] - 0.12) * SR); efectos[k:k + len(s)] += s[:len(efectos) - k]
     if pl.get("cartel"):
         s = sfx_pop(); k = int((pl["ini"] + 0.15) * SR); efectos[k:k + len(s)] += s * 0.8
+    ni = len(pl.get("imagenes", []))
+    for j in range(1, ni):   # cambio de imagen dentro del plano
+        s = sfx_whoosh(); k = int(max(0, pl["ini"] + (pl["fin"] - pl["ini"]) * j / ni - 0.1) * SR)
+        efectos[k:k + len(s)] += s[:len(efectos) - k] * 0.8
 mezcla = voz_total * 0.95 + efectos * 0.5
 pcm = (np.clip(mezcla, -1, 1) * 32767).astype(np.int16)
 with wave.open(str(tmp / "voz.wav"), "wb") as w:
@@ -155,7 +159,7 @@ def subtitulo(ctx, pl, tl):
     total = sum(anchos) + esp * (len(textos) - 1)
     esc = min(1.0, 960 / total)
     acs = pl.get("actores", [])
-    y = pl.get("sub_y", max(950, min(1500, min(a.get("y", 1850) - 430 * a.get("escala", 0.9) for a in acs))) if acs else 1600)
+    y = pl.get("sub_y", max(950, min(1500, min(a.get("y", 1850) - 430 * a.get("escala", 0.9) for a in acs))) if acs else (1480 if pl.get("imagenes") else 1600))
     ctx.save(); ctx.translate(540, y); ctx.scale(esc, esc)
     x = -total / 2
     for i, txt, an in zip(grupo, textos, anchos):
@@ -171,11 +175,55 @@ def subtitulo(ctx, pl, tl):
     ctx.restore()
 
 
+_imgs = {}
+
+
+def imagen(nombre):
+    if nombre not in _imgs:
+        f = prod / "img" / f"{nombre}.png"
+        if not f.exists():
+            sys.exit(f"Falta {f}: ejecuta primero imagenes.py")
+        _imgs[nombre] = cairo.ImageSurface.create_from_png(str(f))
+    return _imgs[nombre]
+
+
+def cine(ctx, pl, idx, tl, dur, tg):
+    """Plano con imágenes generadas: cortes cada pocos segundos, zoom/desplazamiento lento,
+    destello en cada corte, sacudida opcional y degradado abajo para leer los subtítulos."""
+    n = len(pl["imagenes"]); k = min(n - 1, int(tl / dur * n)) if dur > 0 else 0
+    ti = tl - dur * k / n; di = dur / n
+    sup_i = imagen(f"p{idx:02d}_{k}")
+    w, h = sup_i.get_width(), sup_i.get_height()
+    base = max(d.W / w, d.H / h)
+    u = min(1, max(0, ti / max(di, 0.1)))
+    var = (idx * 3 + k) % 4      # cada imagen se mueve distinto
+    z = (1.04 + 0.12 * u) if var in (0, 2) else (1.16 - 0.12 * u)
+    dx = (-1 if var in (1, 2) else 1) * 50 * (u - 0.5)
+    dy = (1 if var == 3 else -1) * 30 * (u - 0.5)
+    if pl.get("tiembla"):
+        dx += 9 * math.sin(tg * 47); dy += 7 * math.cos(tg * 39)
+    ctx.save(); ctx.translate(d.W / 2 + dx, d.H / 2 + dy); ctx.scale(base * z, base * z); ctx.translate(-w / 2, -h / 2)
+    ctx.set_source_surface(sup_i, 0, 0); ctx.get_source().set_filter(cairo.FILTER_GOOD); ctx.paint(); ctx.restore()
+    gr = cairo.LinearGradient(0, d.H * 0.55, 0, d.H)
+    gr.add_color_stop_rgba(0, 0, 0, 0, 0); gr.add_color_stop_rgba(1, 0, 0, 0, 0.55)
+    ctx.rectangle(0, 0, d.W, d.H); ctx.set_source(gr); ctx.fill()
+    destello = max(0, 1 - ti / 0.14) if (k > 0 or idx > 0) else 0
+    if destello > 0:
+        ctx.rectangle(0, 0, d.W, d.H); ctx.set_source_rgba(1, 1, 1, 0.55 * destello); ctx.fill()
+
+
 def frame(ctx, n):
     tg = n / FPS
     pl = next((p for p in planos if p["ini"] - (0.4 if p is planos[0] else 0) <= tg < p["fin"]), planos[-1])
     tl = tg - pl["ini"]
     dur = pl["fin"] - pl["ini"]
+    if pl.get("imagenes"):
+        cine(ctx, pl, planos.index(pl), max(0, tl), dur, tg)
+        if pl.get("cartel"):
+            c = pl["cartel"]; k = rebote((tl - 0.12) / 0.35)
+            if k > 0: d.cartel(ctx, c["texto"], 540, c.get("y", 340), k, c.get("tam", 130))
+        subtitulo(ctx, pl, tl)
+        return
     ctx.save()
     z = 1 + 0.045 * max(0, tl) / dur
     ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960)
