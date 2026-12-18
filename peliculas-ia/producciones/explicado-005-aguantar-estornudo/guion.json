@@ -11,20 +11,31 @@
   "https://www.healthline.com/health/holding-in-a-sneeze",
   "https://www.sciencealert.com/if-your-eyes-stayed-open-when-you-sneezed-would-they-pop-out"
  ],
- "voz": {"nombre": "es-ES-AlvaroNeural", "idioma": "es-ES", "velocidad": "+12%"},
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
  "prota": "a young woman with curly red hair, freckles and a teal sweater",
  "planos": [
   {
    "texto": "¿Qué le pasa a tu cuerpo si aguantas un estornudo?",
-   "cartel": {"texto": "AGUANTAR UN ESTORNUDO", "y": 360, "tam": 80},
+   "cartel": {
+    "texto": "AGUANTAR UN ESTORNUDO",
+    "y": 360,
+    "tam": 80
+   },
    "imagenes": [
     "{prota} about to sneeze, eyes squinting, nose wrinkled, mouth open, in a quiet library, funny tension",
-    "{prota} pinching her nose and pressing her lips shut with cheeks puffed up, holding a sneeze, red face, quiet library"
+    "{prota} pinching her nose with her fingers and keeping her mouth shut, cheeks puffed, holding in a sneeze, quiet library"
    ]
   },
   {
    "texto": "Un estornudo es una pequeña explosión: puede lanzar gotitas hasta a unos ocho metros.",
-   "cartel": {"texto": "HASTA 8 METROS", "y": 340},
+   "cartel": {
+    "texto": "HASTA 8 METROS",
+    "y": 340
+   },
    "imagenes": [
     "a huge cloud of tiny glowing droplets bursting out of a cartoon nose in slow motion, dramatic backlight, dark background",
     "a long hallway with a glowing cloud of tiny droplets flying far away, distance markers on the floor, dramatic"
@@ -33,17 +44,20 @@
   {
    "texto": "Si te tapas la nariz y cierras la boca, toda esa fuerza no tiene por dónde salir... y la presión se queda dentro.",
    "imagenes": [
-    "{prota} with cheeks extremely inflated like a balloon, eyes wide, pinching her nose, comic tension",
+    "{prota} with puffed cheeks and pressed lips, pinching her nose with her fingers, eyes wide and watering, holding in a sneeze, comic tension, quiet library",
     "stylized 3D medical animation of human throat and airways glowing red with pressure, arrows pushing outward, dark background"
    ],
    "tiembla": true
   },
   {
    "texto": "En dos mil dieciocho, un hombre de treinta y cuatro años en Inglaterra lo hizo... y se abrió un agujero en la garganta.",
-   "cartel": {"texto": "2018", "y": 340},
+   "cartel": {
+    "texto": "2018",
+    "y": 340
+   },
    "imagenes": [
     "a man in his thirties pinching his nose with a shocked expression, hand on his neck, cozy British living room",
-    "stylized 3D medical animation of a human throat with a small glowing red tear, dark background, dramatic"
+    "clean educational 3D medical illustration of a human neck seen from the side, transparent skin, the throat tube highlighted with a small glowing red spot, no face, soft blue background"
    ]
   },
   {
@@ -55,7 +69,10 @@
   },
   {
    "texto": "En dos mil veintitrés, en Escocia, otro hombre lo hizo mientras conducía... y se rasgó la tráquea, el tubo por el que respiras.",
-   "cartel": {"texto": "2023", "y": 340},
+   "cartel": {
+    "texto": "2023",
+    "y": 340
+   },
    "imagenes": [
     "a man in his thirties driving a car, both hands on the steering wheel, pinching nose holding a sneeze, cheeks puffed, daytime road",
     "stylized 3D medical animation of the human windpipe trachea glowing with a tiny tear, dark background"
@@ -70,7 +87,10 @@
   },
   {
    "texto": "¿Y eso de que se te salen los ojos? Es un mito: tus ojos están bien sujetos.",
-   "cartel": {"texto": "MITO", "y": 340},
+   "cartel": {
+    "texto": "MITO",
+    "y": 340
+   },
    "imagenes": [
     "{prota} sneezing with her eyes closed, funny expression, cartoon",
     "{prota} giving a thumbs up and winking, relieved smile, bright room"
