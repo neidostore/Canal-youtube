@@ -1,0 +1,93 @@
+{
+ "titulo": "¿Qué pasa en tu cuerpo si aguantas un estornudo?",
+ "fuentes": [
+  "https://news.mit.edu/2014/coughs-and-sneezes-float-farther-you-think",
+  "https://www.nationalgeographic.com/science/article/coronavirus-covid-sneeze-fluid-dynamics-in-photos",
+  "https://www.npr.org/sections/thetwo-way/2018/01/16/578410729/man-ruptures-his-throat-by-stifling-a-big-sneeze-prompting-doctors-warning",
+  "https://www.cbsnews.com/news/doctors-warn-why-you-should-never-stifle-your-sneeze",
+  "https://discovery.dundee.ac.uk/en/publications/spontaneous-tracheal-perforation-following-a-sneeze/",
+  "https://www.livescience.com/health/in-worlds-1st-known-case-man-tears-windpipe-from-holding-sneeze",
+  "https://health.clevelandclinic.org/dont-stifle-that-sneeze-you-could-get-hurt",
+  "https://www.healthline.com/health/holding-in-a-sneeze",
+  "https://www.sciencealert.com/if-your-eyes-stayed-open-when-you-sneezed-would-they-pop-out"
+ ],
+ "voz": {"nombre": "es-ES-AlvaroNeural", "idioma": "es-ES", "velocidad": "+12%"},
+ "prota": "a young woman with curly red hair, freckles and a teal sweater",
+ "planos": [
+  {
+   "texto": "¿Qué le pasa a tu cuerpo si aguantas un estornudo?",
+   "cartel": {"texto": "AGUANTAR UN ESTORNUDO", "y": 360, "tam": 80},
+   "imagenes": [
+    "{prota} about to sneeze, eyes squinting, nose wrinkled, mouth open, in a quiet library, funny tension",
+    "{prota} pinching her nose and pressing her lips shut with cheeks puffed up, holding a sneeze, red face, quiet library"
+   ]
+  },
+  {
+   "texto": "Un estornudo es una pequeña explosión: puede lanzar gotitas hasta a unos ocho metros.",
+   "cartel": {"texto": "HASTA 8 METROS", "y": 340},
+   "imagenes": [
+    "a huge cloud of tiny glowing droplets bursting out of a cartoon nose in slow motion, dramatic backlight, dark background",
+    "a long hallway with a glowing cloud of tiny droplets flying far away, distance markers on the floor, dramatic"
+   ]
+  },
+  {
+   "texto": "Si te tapas la nariz y cierras la boca, toda esa fuerza no tiene por dónde salir... y la presión se queda dentro.",
+   "imagenes": [
+    "{prota} with cheeks extremely inflated like a balloon, eyes wide, pinching her nose, comic tension",
+    "stylized 3D medical animation of human throat and airways glowing red with pressure, arrows pushing outward, dark background"
+   ],
+   "tiembla": true
+  },
+  {
+   "texto": "En dos mil dieciocho, un hombre de treinta y cuatro años en Inglaterra lo hizo... y se abrió un agujero en la garganta.",
+   "cartel": {"texto": "2018", "y": 340},
+   "imagenes": [
+    "a man in his thirties pinching his nose with a shocked expression, hand on his neck, cozy British living room",
+    "stylized 3D medical animation of a human throat with a small glowing red tear, dark background, dramatic"
+   ]
+  },
+  {
+   "texto": "Notó un chasquido en el cuello, casi no podía tragar, y pasó una semana en el hospital comiendo por un tubo.",
+   "imagenes": [
+    "a man in his thirties holding his neck in pain, wincing, sitting on a sofa",
+    "a man in his thirties resting in a hospital bed looking bored, a thin feeding tube in his nose, calm hospital room"
+   ]
+  },
+  {
+   "texto": "En dos mil veintitrés, en Escocia, otro hombre lo hizo mientras conducía... y se rasgó la tráquea, el tubo por el que respiras.",
+   "cartel": {"texto": "2023", "y": 340},
+   "imagenes": [
+    "a man in his thirties driving a car, both hands on the steering wheel, pinching nose holding a sneeze, cheeks puffed, daytime road",
+    "stylized 3D medical animation of the human windpipe trachea glowing with a tiny tear, dark background"
+   ]
+  },
+  {
+   "texto": "Esa presión también puede subir a los oídos y, en casos raros, romper el tímpano.",
+   "imagenes": [
+    "close-up of {prota} holding her ear with a pained face, small cartoon shock lines around her ear",
+    "stylized 3D medical animation inside the human ear, eardrum bulging with pressure, glowing, dark background"
+   ]
+  },
+  {
+   "texto": "¿Y eso de que se te salen los ojos? Es un mito: tus ojos están bien sujetos.",
+   "cartel": {"texto": "MITO", "y": 340},
+   "imagenes": [
+    "{prota} sneezing with her eyes closed, funny expression, cartoon",
+    "{prota} giving a thumbs up and winking, relieved smile, bright room"
+   ]
+  },
+  {
+   "texto": "Estos casos son muy raros. Pero los médicos lo tienen claro: mejor dejarlo salir... tapándote con el codo.",
+   "imagenes": [
+    "a friendly doctor in a white coat nodding with a smile, hospital corridor",
+    "{prota} sneezing into her elbow, polite, bright living room, cheerful"
+   ]
+  },
+  {
+   "texto": "¿Tú eres de los que aguantan los estornudos? Cuéntamelo en los comentarios.",
+   "imagenes": [
+    "{prota} smiling and waving at the camera in a cozy living room, friendly"
+   ]
+  }
+ ]
+}
