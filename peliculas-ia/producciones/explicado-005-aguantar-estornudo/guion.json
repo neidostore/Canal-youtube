@@ -23,7 +23,7 @@
    "cartel": {
     "texto": "AGUANTAR UN ESTORNUDO",
     "y": 360,
-    "tam": 80
+    "tam": 62
    },
    "imagenes": [
     "{prota} about to sneeze, eyes squinting, nose wrinkled, mouth open, in a quiet library, funny tension",
@@ -34,7 +34,8 @@
    "texto": "Un estornudo es una pequeña explosión: puede lanzar gotitas hasta a unos ocho metros.",
    "cartel": {
     "texto": "HASTA 8 METROS",
-    "y": 340
+    "y": 340,
+    "tam": 78
    },
    "imagenes": [
     "a huge cloud of tiny glowing droplets bursting out of a cartoon nose in slow motion, dramatic backlight, dark background",
@@ -109,5 +110,34 @@
     "{prota} smiling and waving at the camera in a cozy living room, friendly"
    ]
   }
- ]
+ ],
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ }
 }
