@@ -37,10 +37,8 @@ def main():
     logo_src, banner_src = sys.argv[1], sys.argv[2]
     # --- logo 800x800 (YouTube lo recorta en círculo) ---
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 800, 800); c = cairo.Context(s)
+    c.scale(1.12, 1.12); c.translate(-43, -10)   # un poco de zoom: cara y corazón llenan el círculo
     b = cubrir(c, M / "cine" / f"{logo_src}.jpg", 800, 800, 0.5, 0.35)
-    g = cairo.LinearGradient(0, 520, 0, 800); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.7)
-    c.rectangle(0, 0, 800, 800); c.set_source(g); c.fill()
-    texto(c, "NEIDO", 400, 690, 132, AMARILLO, 0.14)
     s.write_to_png(str(M / "logo.png"))
     # --- banner 2560x1440 (zona segura en todos los dispositivos: 1546x423 en el centro) ---
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, 2560, 1440); c = cairo.Context(s)
