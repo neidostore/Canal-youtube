@@ -20,7 +20,8 @@
   `python3 pipeline/explicado/imagenes.py producciones/<carpeta>` (≈30 s por imagen, ≈15 min por vídeo).
 - Cada plano de `guion.json` lleva `"imagenes": [prompt en inglés, ...]`: **una imagen distinta cada 2-3 s** (2 por plano normal, 3 si dura ≥7 s).
   `{prota}` = descripción fija del protagonista en `"prota"` (misma ropa en todo el vídeo, para que se reconozca). Opcional `"tiembla": true` (tensión) y `"cartel"` (DÍA 1, cifras…).
-- El `"prota"` NO puede parecerse a personajes famosos (p. ej. nada de chica pelirroja de pelo rizado = Mérida de «Brave», ni princesas, superhéroes o personajes de películas): rasgos corrientes y una prenda de color propia. Revisa las imágenes también con esto en mente.
+- Por defecto el `"prota"` es el protagonista del canal (el de la foto de perfil): "a young man with messy brown hair, big expressive green eyes and a green hoodie".
+- El `"prota"` NO puede parecerse a personajes famosos (p. ej. nada de chica pelirroja de pelo rizado = Mérida de «Brave», ni melena negra + gafas + jersey naranja/amarillo = Vilma de Scooby-Doo, ni princesas, superhéroes o personajes de películas): rasgos corrientes y una prenda de color propia. Revisa las imágenes también con esto en mente.
 - Prompts: escena concreta y visual, emoción exagerada, nada de texto dentro de la imagen, nunca personas reales ni marcas ni logos.
 - Ejemplo de referencia: `producciones/explicado-004-sin-dormir/guion.json`.
 - El motor añade zoom/desplazamiento, destello y «whoosh» en cada corte y oscurece abajo para leer los subtítulos.

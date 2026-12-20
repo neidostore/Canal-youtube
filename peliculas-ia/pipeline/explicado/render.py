@@ -118,6 +118,15 @@ for i, pl in enumerate(planos):
     for j in range(1, ni):   # cambio de imagen dentro del plano
         s = sfx_whoosh(); k = int(max(0, pl["ini"] + (pl["fin"] - pl["ini"]) * j / ni - 0.1) * SR)
         efectos[k:k + len(s)] += s[:len(efectos) - k] * 0.8
+for pl in planos:   # sonido de estornudo sintetizado (aire + chasquido)
+    ni = len(pl.get("imagenes", []))
+    for kk, ef in pl.get("efectos_img", {}).items():
+        if ef["tipo"] != "estornudo" or not ni: continue
+        t_e = pl["ini"] + (pl["fin"] - pl["ini"]) * int(kk) / ni + ef.get("t", 0.5)
+        n = int(0.45 * SR); tt = np.arange(n) / SR; rng = np.random.default_rng(3)
+        ruido = np.convolve(rng.standard_normal(n), np.ones(4) / 4, "same")
+        s_e = 0.55 * ruido * np.exp(-tt * 7) * np.clip(tt / 0.02, 0, 1)
+        k0 = int(t_e * SR); efectos[k0:k0 + n] += s_e[:len(efectos) - k0]
 mezcla = voz_total * 0.95 + efectos * 0.5
 pcm = (np.clip(mezcla, -1, 1) * 32767).astype(np.int16)
 with wave.open(str(tmp / "voz.wav"), "wb") as w:
@@ -191,6 +200,50 @@ def imagen(nombre):
     return _imgs[nombre]
 
 
+def efecto_img(ctx, ef, ti, tg):
+    """Efectos animados encima de una imagen: «estornudo» (chorro de gotitas + ¡ACHÍS!) y «presion» (pulso rojo + flechas)."""
+    x0, y0, t0 = ef.get("x", 540), ef.get("y", 860), ef.get("t", 0.5)
+    if ef["tipo"] == "estornudo":
+        u = ti - t0
+        if u < 0: return
+        rng = random.Random(7)
+        if u < 0.25:   # fogonazo blanco
+            ctx.rectangle(0, 0, d.W, d.H); ctx.set_source_rgba(1, 1, 1, 0.5 * (1 - u / 0.25)); ctx.fill()
+        for _ in range(220):
+            ang = rng.uniform(-math.pi * 0.95, -math.pi * 0.05) if rng.random() < 0.35 else rng.uniform(0, 2 * math.pi)
+            v = rng.uniform(500, 2200); r0 = rng.uniform(4, 16)
+            dist = v * (1 - math.exp(-2.2 * u)) / 2.2
+            x, y = x0 + math.cos(ang) * dist, y0 + math.sin(ang) * dist * 0.8 + 160 * u * u
+            r = r0 * (1 + 2.5 * u); a = max(0, 0.9 - 0.45 * u)
+            if a <= 0: continue
+            ctx.arc(x, y, r, 0, 2 * math.pi); ctx.set_source_rgba(0.85, 0.95, 1, a); ctx.fill_preserve()
+            ctx.set_source_rgba(1, 1, 1, a); ctx.set_line_width(2); ctx.stroke()
+        niebla = cairo.RadialGradient(x0, y0, 10, x0, y0, 200 + 700 * min(u, 1))
+        niebla.add_color_stop_rgba(0, 1, 1, 1, max(0, 0.55 - 0.4 * u)); niebla.add_color_stop_rgba(1, 1, 1, 1, 0)
+        ctx.rectangle(0, 0, d.W, d.H); ctx.set_source(niebla); ctx.fill()
+        k = rebote(u / 0.3)
+        if k > 0 and u < 1.6:
+            ctx.save(); ctx.translate(540, ef.get("texto_y", 640)); ctx.rotate(-0.08); ctx.scale(k, k)
+            ctx.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(190)
+            e = ctx.text_extents("¡ACHÍS!"); ctx.move_to(-e.x_advance / 2, 60); ctx.text_path("¡ACHÍS!")
+            ctx.set_source_rgb(*d.TINTA); ctx.set_line_width(26); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.stroke_preserve()
+            ctx.set_source_rgb(*d.hexa("#ffd23f")); ctx.fill(); ctx.restore()
+    elif ef["tipo"] == "presion":
+        pulso = 0.5 + 0.5 * math.sin(ti * 7)
+        g = cairo.RadialGradient(x0, y0, 30, x0, y0, 420 + 60 * pulso)
+        g.add_color_stop_rgba(0, 1, 0.15, 0.1, 0.55 * pulso + 0.15); g.add_color_stop_rgba(1, 1, 0, 0, 0)
+        ctx.rectangle(0, 0, d.W, d.H); ctx.set_source(g); ctx.fill()
+        for j in range(8):   # flechas que empujan hacia fuera
+            a = j * math.pi / 4 + 0.2
+            r1 = 230 + 50 * pulso + 25 * math.sin(ti * 7 + j); r2 = r1 + 180
+            ctx.save(); ctx.translate(x0, y0); ctx.rotate(a)
+            ctx.move_to(r1, 0); ctx.line_to(r2, 0)
+            ctx.move_to(r2 - 60, -48); ctx.line_to(r2, 0); ctx.line_to(r2 - 60, 48)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+            ctx.set_source_rgb(*d.TINTA); ctx.set_line_width(38); ctx.stroke_preserve()
+            ctx.set_source_rgb(1, 0.3, 0.25); ctx.set_line_width(22); ctx.stroke(); ctx.restore()
+
+
 def cine(ctx, pl, idx, tl, dur, tg):
     """Plano con imágenes generadas: cortes cada pocos segundos, zoom/desplazamiento lento,
     destello en cada corte, sacudida opcional y degradado abajo para leer los subtítulos."""
@@ -206,11 +259,16 @@ def cine(ctx, pl, idx, tl, dur, tg):
     dy = (1 if var == 3 else -1) * 30 * (u - 0.5)
     if pl.get("tiembla"):
         dx += 9 * math.sin(tg * 47); dy += 7 * math.cos(tg * 39)
+    ef0 = pl.get("efectos_img", {}).get(str(k))
+    if ef0 and ef0["tipo"] == "estornudo" and 0 <= ti - ef0.get("t", 0.5) < 0.5:
+        f = 1 - (ti - ef0.get("t", 0.5)) / 0.5; dx += 28 * f * math.sin(tg * 60); dy += 22 * f * math.cos(tg * 53)
     ctx.save(); ctx.translate(d.W / 2 + dx, d.H / 2 + dy); ctx.scale(base * z, base * z); ctx.translate(-w / 2, -h / 2)
     ctx.set_source_surface(sup_i, 0, 0); ctx.get_source().set_filter(cairo.FILTER_GOOD); ctx.paint(); ctx.restore()
     gr = cairo.LinearGradient(0, d.H * 0.55, 0, d.H)
     gr.add_color_stop_rgba(0, 0, 0, 0, 0); gr.add_color_stop_rgba(1, 0, 0, 0, 0.55)
     ctx.rectangle(0, 0, d.W, d.H); ctx.set_source(gr); ctx.fill()
+    ef = pl.get("efectos_img", {}).get(str(k))
+    if ef: efecto_img(ctx, ef, ti, tg)
     destello = max(0, 1 - ti / 0.14) if (k > 0 or idx > 0) else 0
     if destello > 0:
         ctx.rectangle(0, 0, d.W, d.H); ctx.set_source_rgba(1, 1, 1, 0.55 * destello); ctx.fill()

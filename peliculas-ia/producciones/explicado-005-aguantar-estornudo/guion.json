@@ -16,7 +16,7 @@
   "idioma": "es-ES",
   "velocidad": "+12%"
  },
- "prota": "a young woman with a short black bob haircut, brown eyes, round glasses and a yellow sweater",
+ "prota": "a young man with messy brown hair, big expressive green eyes and a green hoodie",
  "planos": [
   {
    "texto": "¿Qué le pasa a tu cuerpo si aguantas un estornudo?",
@@ -27,7 +27,7 @@
    },
    "imagenes": [
     "{prota} about to sneeze, eyes squinting, nose wrinkled, mouth open, in a quiet library, funny tension",
-    "{prota} pinching her nose with her fingers and keeping her mouth shut, cheeks puffed, holding in a sneeze, quiet library"
+    "{prota} pinching his nose with his fingers and keeping his mouth shut, cheeks puffed, holding in a sneeze, quiet library"
    ]
   },
   {
@@ -38,19 +38,33 @@
     "tam": 78
    },
    "imagenes": [
-    "{prota} sneezing explosively, eyes squeezed shut, head jerking forward, a big burst of tiny glowing droplets spraying from her nose and mouth, papers flying off the desk, funny, quiet library",
+    "(copia de p00_0) {prota} about to sneeze",
     "a huge cloud of tiny glowing droplets bursting out of a cartoon nose in slow motion, dramatic backlight, dark background",
     "a long hallway with a glowing cloud of tiny droplets flying far away, distance markers on the floor, dramatic"
-   ]
+   ],
+   "efectos_img": {
+    "0": {
+     "tipo": "estornudo",
+     "x": 540,
+     "y": 880,
+     "t": 0.35
+    }
+   }
   },
   {
    "texto": "Si te tapas la nariz y cierras la boca, toda esa fuerza no tiene por dónde salir... y la presión se queda dentro.",
    "imagenes": [
-    "{prota} with puffed cheeks and pressed lips, pinching her nose with her fingers, eyes wide and watering, holding in a sneeze, comic tension, quiet library",
-    "educational 3D medical cutaway cross-section of a human head and neck seen from the side, nasal cavity, mouth, throat and windpipe visible, nose and lips shut tight, a glowing red pressure wave of air rushing up the windpipe and getting trapped with nowhere to go, red arrows pushing against the throat walls and toward the ears, dark blue background",
-    "educational 3D medical animation of human lungs squeezing hard, a powerful glowing blast of air shooting up the windpipe toward a closed throat, motion lines, dramatic red and blue light, dark background"
+    "(copia de p00_1) {prota} holding in a sneeze",
+    "(copia de p02_2) human windpipe and lungs glowing red and blue"
    ],
-   "tiembla": true
+   "tiembla": true,
+   "efectos_img": {
+    "1": {
+     "tipo": "presion",
+     "x": 540,
+     "y": 760
+    }
+   }
   },
   {
    "texto": "En dos mil dieciocho, un hombre de treinta y cuatro años en Inglaterra lo hizo... y se abrió un agujero en la garganta.",
@@ -84,7 +98,7 @@
   {
    "texto": "Esa presión también puede subir a los oídos y, en casos raros, romper el tímpano.",
    "imagenes": [
-    "close-up of {prota} holding her ear with a pained face, small cartoon shock lines around her ear",
+    "close-up of {prota} holding his ear with a pained face, small cartoon shock lines around his ear",
     "stylized 3D medical animation inside the human ear, eardrum bulging with pressure, glowing, dark background"
    ]
   },
@@ -95,15 +109,13 @@
     "y": 340
    },
    "imagenes": [
-    "{prota} sneezing with her eyes closed, funny expression, cartoon",
     "{prota} giving a thumbs up and winking, relieved smile, bright room"
    ]
   },
   {
    "texto": "Estos casos son muy raros. Pero los médicos lo tienen claro: mejor dejarlo salir... tapándote con el codo.",
    "imagenes": [
-    "a friendly doctor in a white coat nodding with a smile, hospital corridor",
-    "{prota} sneezing into her elbow, polite, bright living room, cheerful"
+    "a friendly doctor in a white coat nodding with a smile, hospital corridor"
    ]
   },
   {
@@ -141,5 +153,6 @@
    "gafas": 1,
    "pantalon": "#2f3642"
   }
- }
+ },
+ "semilla": 50
 }
