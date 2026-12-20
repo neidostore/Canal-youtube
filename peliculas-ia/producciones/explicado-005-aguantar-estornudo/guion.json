@@ -38,6 +38,7 @@
     "tam": 78
    },
    "imagenes": [
+    "{prota} sneezing explosively, eyes squeezed shut, head jerking forward, a big burst of tiny glowing droplets spraying from her nose and mouth, papers flying off the desk, funny, quiet library",
     "a huge cloud of tiny glowing droplets bursting out of a cartoon nose in slow motion, dramatic backlight, dark background",
     "a long hallway with a glowing cloud of tiny droplets flying far away, distance markers on the floor, dramatic"
    ]
@@ -46,7 +47,8 @@
    "texto": "Si te tapas la nariz y cierras la boca, toda esa fuerza no tiene por dónde salir... y la presión se queda dentro.",
    "imagenes": [
     "{prota} with puffed cheeks and pressed lips, pinching her nose with her fingers, eyes wide and watering, holding in a sneeze, comic tension, quiet library",
-    "stylized 3D medical animation of human throat and airways glowing red with pressure, arrows pushing outward, dark background"
+    "educational 3D medical cutaway cross-section of a human head and neck seen from the side, nasal cavity, mouth, throat and windpipe visible, nose and lips shut tight, a glowing red pressure wave of air rushing up the windpipe and getting trapped with nowhere to go, red arrows pushing against the throat walls and toward the ears, dark blue background",
+    "educational 3D medical animation of human lungs squeezing hard, a powerful glowing blast of air shooting up the windpipe toward a closed throat, motion lines, dramatic red and blue light, dark background"
    ],
    "tiembla": true
   },
