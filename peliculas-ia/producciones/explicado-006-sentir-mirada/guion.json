@@ -1,0 +1,127 @@
+{
+ "titulo": "¿Por qué sientes que alguien te mira aunque no lo veas?",
+ "fuentes": [
+  "https://www.qmul.ac.uk/media/news/2013/se/are-people-really-staring-at-you.html",
+  "https://www.mrc-cbu.cam.ac.uk/blog/2013/05/are-people-really-staring-at-you/",
+  "https://pubmed.ncbi.nlm.nih.gov/18986070/",
+  "https://vhil.stanford.edu/publications/social-interaction/psychophysics-perceiving-eye-and-head-direction-peripheral-vision",
+  "https://theconversation.com/a-sixth-sense-how-we-can-tell-that-eyes-are-watching-us-65661",
+  "https://www.ndcn.ox.ac.uk/news/a-sixth-sense-how-we-can-tell-that-eyes-are-watching-us",
+  "https://www.iflscience.com/can-you-really-feel-when-youre-being-watched-76209",
+  "https://en.wikipedia.org/wiki/Psychic_staring_effect"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "prota": "a young man with messy brown hair, big expressive green eyes and a green hoodie",
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "¿Alguna vez has sentido que alguien te miraba... te has girado... y era verdad?",
+   "cartel": {
+    "texto": "¿TE ESTÁN MIRANDO?",
+    "y": 360,
+    "tam": 70
+   },
+   "imagenes": [
+    "{prota} sitting on a city bus looking straight ahead, uneasy expression, eyes glancing sideways, afternoon light",
+    "{prota} turning his head quickly over his shoulder on a city bus, surprised wide eyes, other passengers blurred in the background"
+   ]
+  },
+  {
+   "texto": "Mucha gente cree que es un sexto sentido. Pero la ciencia tiene otra explicación.",
+   "imagenes": [
+    "{prota} with a glowing mystical purple aura around his head, eyes closed, dramatic, magical sparkles",
+    "{prota} raising one eyebrow skeptically, a scientist's magnifying glass in his hand, bright laboratory"
+   ]
+  },
+  {
+   "texto": "Tu vista de reojo es mejor de lo que crees: en un estudio de dos mil ocho, la gente sabía hacia dónde giraba la cabeza otra persona aunque estuviera casi a su lado.",
+   "cartel": {
+    "texto": "VISIÓN DE REOJO",
+    "y": 340,
+    "tam": 72
+   },
+   "imagenes": [
+    "extreme close-up of a green cartoon eye looking sideways, reflection of a person in the corner of the eye, cinematic",
+    "{prota} looking straight at his phone while a blurry figure at the edge of the frame turns its head toward him, park bench, shallow depth of field",
+    "stylized 3D illustration of a human field of view as a wide glowing cone seen from above, a small figure at the far edge, dark background"
+   ]
+  },
+  {
+   "texto": "Tu cerebro lo capta sin que te des cuenta... y te llega como una sensación rara.",
+   "imagenes": [
+    "inside a stylized human brain, neurons lighting up in blue and gold sparks, an alert signal glowing, 3D medical animation, dark background",
+    "{prota} with goosebumps on his arm and a shiver, uneasy face, cozy cafe"
+   ]
+  },
+  {
+   "texto": "Y hay más: en un estudio de dos mil trece, cuando no se veían bien los ojos de una cara, la gente tendía a pensar que la miraban a ella.",
+   "cartel": {
+    "texto": "2013",
+    "y": 340
+   },
+   "imagenes": [
+    "a stranger wearing dark sunglasses standing in a dim street at night, face hard to read, mysterious, cinematic",
+    "{prota} at night on a dim street pointing at himself with a worried face, as if asking is he looking at me"
+   ]
+  },
+  {
+   "texto": "Los científicos creen que podría ser más seguro pensar que alguien te mira... por si acaso.",
+   "imagenes": [
+    "a cartoon caveman glancing nervously at glowing eyes in a dark prehistoric forest, tension, cinematic",
+    "{prota} looking around cautiously with a flashlight in a dark hallway, tense but funny"
+   ]
+  },
+  {
+   "texto": "Además, cuando te giras de golpe, la otra persona ve el movimiento... y te mira. ¡Y parece que acertaste!",
+   "imagenes": [
+    "{prota} spinning around suddenly in a library, books flying slightly, motion blur",
+    "a surprised woman with short black hair and a red scarf looking up from her book in a library, startled, eyes meeting the camera"
+   ]
+  },
+  {
+   "texto": "Y tu memoria guarda las veces que acertaste... y olvida todas las que no había nadie.",
+   "imagenes": [
+    "glowing memory bubbles floating, one bright bubble showing a person looking back, other bubbles fading into darkness, surreal",
+    "{prota} turning around in an empty hallway with nobody there, shrugging, funny"
+   ]
+  },
+  {
+   "texto": "¿A ti te ha pasado? Cuéntamelo en los comentarios.",
+   "imagenes": [
+    "{prota} smiling and pointing at the camera in a cozy living room, friendly"
+   ]
+  }
+ ]
+}
