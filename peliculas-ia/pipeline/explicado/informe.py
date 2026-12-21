@@ -2,7 +2,7 @@
 """Agente Analista: informe semanal del canal con datos reales de la API de YouTube.
 Guarda una foto en explicado/informes/AAAA-MM-DD.json y compara con la anterior.
 Uso: python3 informe.py [--enviar]   (sin --enviar solo imprime el texto)"""
-import datetime as dt, json, sys, urllib.request
+import datetime as dt, json, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -64,6 +64,22 @@ def main():
     prog = [h for h in hist if h.get("estado") == "programado" and h.get("youtube_id") in vids and vids[h["youtube_id"]]["estado"] != "public"]
     if prog:
         lin += ["", "📅 Programados: " + "; ".join(f"{h['tema'][:40]} ({h['publicar_en'][:10]})" for h in prog)]
+    # de dónde vienen las visitas (YouTube Analytics; llega con 2-3 días de retraso)
+    try:
+        q = urllib.parse.urlencode({"ids": "channel==MINE", "startDate": (dt.date.today() - dt.timedelta(days=7)).isoformat(),
+                                    "endDate": hoy, "metrics": "views", "dimensions": "insightTrafficSourceType"})
+        filas = json.load(urllib.request.urlopen(urllib.request.Request(
+            "https://youtubeanalytics.googleapis.com/v2/reports?" + q, headers={"Authorization": "Bearer " + tok}), timeout=30)).get("rows", [])
+        fuentes = {f: int(v) for f, v in filas}
+        nombres = {"SHORTS": "carrusel de Shorts", "YT_SEARCH": "buscador", "YT_CHANNEL": "página del canal",
+                   "EXT_URL": "webs externas", "NO_LINK_OTHER": "otros"}
+        lin += ["", f"📲 Visitas desde el carrusel de Shorts (7 días): {n(fuentes.get('SHORTS', 0))}  ← el número que importa"]
+        if fuentes:
+            lin.append("   Origen: " + ", ".join(f"{nombres.get(k, k.lower())} {n(v)}" for k, v in sorted(fuentes.items(), key=lambda kv: -kv[1])))
+        foto["fuentes_7d"] = fuentes
+        (carpeta / f"{hoy}.json").write_text(json.dumps(foto, ensure_ascii=False, indent=1))
+    except Exception as e:  # noqa: BLE001
+        lin += ["", f"(No se pudo leer el origen de las visitas: {e})"]
     if ant is None:
         lin += ["", "(Primer informe: desde la semana que viene verás cuánto sube cada dato.)"]
     texto = "\n".join(lin)

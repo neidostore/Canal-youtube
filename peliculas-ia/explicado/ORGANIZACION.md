@@ -1,6 +1,6 @@
 # Neido Studio · Organización del formato «explicado» (Shorts animados)
 
-> Aprobado por el propietario el 12/12/2026: **3 vídeos por semana**, el **Explorador elige el tema**,
+> Aprobado por el propietario el 12/12/2026: **3 vídeos por semana** (desde el 21/12: **1 al día**), el **Explorador elige el tema**,
 > revisión por **Telegram** (@NeidoStudioRevisionBot) y publicación tras su ✅.
 > Sustituye a la propuesta de 22 agentes (07-productora-agentes.md) para este formato. Desde el 17/12 las imágenes se generan con la GPU gratuita de Kaggle.
 
@@ -12,11 +12,17 @@
 > y después `render.py`. Haz commit también de `img/`. Si falta Pillow: `pip install pillow`.
 > Si Kaggle falla dos veces, usa el estilo antiguo de dibujo como reserva y dilo en la nota de Telegram.
 
+> ⚠️ **CAMBIOS DEL 21/12/2026 (aprobados por el propietario; mandan sobre cualquier instrucción anterior):**
+> - **Duración 25-35 s** (≈60-80 palabras, 6-8 planos). Nada de 50 s.
+> - **Gancho visual en el segundo 0:** el primer plano es la imagen MÁS impactante del vídeo (el momento clave: el estornudo, el rayo, la alucinación…) con un `"cartel"` grande de 2-4 palabras, y la primera frase ≤ 8 palabras que prometa algo («Esto pasa si aguantas un estornudo»). Nada de presentaciones.
+> - Usa efectos animados cuando la imagen no muestre la acción (`"efectos_img"`: «estornudo» = chorro de gotitas + ¡ACHÍS!, «presion» = pulso rojo con flechas; ver `producciones/explicado-005-aguantar-estornudo/guion.json`).
+> - **Un vídeo al día.** La fecha de publicación la calcula `python3 peliculas-ia/pipeline/explicado/hueco.py --reservar` según `explicado/publicacion.json` (por defecto cada día a las 20:00; si `inmediato_restantes` > 0, se publica a los 10 minutos como prueba).
+
 ## Nicho (desde el 17/12/2026)
 **«¿Qué pasa en tu cuerpo si…?»**: cuerpo humano y mente, elegido con datos de canales nuevos que crecen (`explicado/nichos/`, `pipeline/explicado/nichos.py`).
 
 ## Estilo «cine» (aprobado el 17/12/2026; sustituye al dibujo vectorial)
-- Vertical 1080x1920, 40-60 s. **Imágenes 3D tipo película de animación** generadas gratis en la GPU T4 de Kaggle (SDXL):
+- Vertical 1080x1920, 25-35 s. **Imágenes 3D tipo película de animación** generadas gratis en la GPU T4 de Kaggle (SDXL):
   `python3 pipeline/explicado/imagenes.py producciones/<carpeta>` (≈30 s por imagen, ≈15 min por vídeo).
 - Cada plano de `guion.json` lleva `"imagenes": [prompt en inglés, ...]`: **una imagen distinta cada 2-3 s** (2 por plano normal, 3 si dura ≥7 s).
   `{prota}` = descripción fija del protagonista en `"prota"` (misma ropa en todo el vídeo, para que se reconozca). Opcional `"tiembla": true` (tensión) y `"cartel"` (DÍA 1, cifras…).
@@ -36,7 +42,7 @@
 |---|---|---|---|
 | 1 | **Explorador de tendencias** | Busca Shorts recientes (es + en) y ordena por visitas/día. Detecta temas, títulos y formatos que funcionan. Propone 3 historias no contadas aún por nosotros. | `pipeline/explicado/explorador.py` → `explicado/tendencias/` |
 | 2 | **Verificador** | Comprueba cada dato en ≥2 fuentes fiables (web oficial, enciclopedia, prensa seria). Lo que no se confirma, se quita. | búsqueda web |
-| 3 | **Guionista** | 40-60 s. Gancho en la primera frase (pregunta o dato chocante), frases cortas, final con pregunta para comentarios. Palabras propias, nunca copiadas. | `guion.json` |
+| 3 | **Guionista** | 25-35 s. Gancho visual en el segundo 0 (la imagen más impactante + cartel) y primera frase ≤ 8 palabras, frases cortas, final con pregunta para comentarios. Palabras propias, nunca copiadas. | `guion.json` |
 | 4 | **Animador** | Escribe los prompts de imagen de cada plano (estilo cine), genera las imágenes en Kaggle y monta el vídeo. | `imagenes.py` + `render.py` |
 | 5 | **SEO** | Título (≤70 car., con gancho), descripción con fuentes, etiquetas. Categoría 27 (Educación). | `datos.json` |
 | 6 | **Control de calidad** | Hoja de fotogramas: texto que no tape caras, carteles que no se pisen, sincronía voz-subtítulo, datos = fuentes. Si falla, se corrige antes de enviar. | ffmpeg |
@@ -55,8 +61,8 @@
 - Evitar temas que dañen a personas reales, salud con consejos médicos, o «hazte rico rápido».
 
 ## Calendario
-- Producción: **lunes, miércoles y viernes** por la mañana (tarea programada) → el vídeo llega a Telegram.
-- Publicación: el mismo día a las **20:00 (hora de Madrid)** si se aprueba antes de las 18:00; si no, el siguiente hueco libre L/X/V 20:00.
+- Producción: **todos los días** a las 9:23 (tarea programada) → el vídeo llega a Telegram.
+- Publicación: la decide `pipeline/explicado/hueco.py` con `explicado/publicacion.json` (cada día a las **20:00, hora de Madrid**, en el siguiente hueco libre; o al momento si hay «inmediatos» de prueba).
 - Revisión de respuestas en Telegram: cada 2 horas de 9:00 a 23:00 (los cambios tardan como mucho ese tiempo).
 
 ## Entorno
