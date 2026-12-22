@@ -1,6 +1,14 @@
 {
  "hora": "20:00",
- "dias": [0, 1, 2, 3, 4, 5, 6],
- "inmediato_restantes": 1,
+ "dias": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "inmediato_restantes": 0,
  "nota": "21/12: un vídeo al día a las 20:00 (Madrid). inmediato_restantes = vídeos que se publican al momento (prueba para ver si el carrusel de Shorts los coge)."
 }
