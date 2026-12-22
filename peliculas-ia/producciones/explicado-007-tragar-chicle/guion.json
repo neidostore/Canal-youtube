@@ -52,28 +52,9 @@
     "y": 340,
     "tam": 84
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "stylized 3D medical animation inside a cartoon human stomach, a giant shiny pink bubble gum blob sitting alone in the middle, dramatic spotlight, cobwebs around it, funny and eerie",
     "{prota} with a shocked face and wide eyes, hand on his throat, having just swallowed a piece of gum, kitchen, dramatic lighting"
-   ],
-   "fondo": "salon",
-   "efecto": "burbujas",
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": [
-      "normal",
-      "sorpresa"
-     ],
-     "brazos": [
-      "abajo",
-      "cabeza"
-     ],
-     "cambio": 0.35
-    }
    ]
   },
   {
@@ -82,64 +63,16 @@
     "texto": "MITO",
     "y": 340
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} chewing gum and blowing a big pink bubble, relaxed, sunny park",
     "stylized 3D medical animation of a pink gum piece floating in stomach acid, food around it dissolving while the gum stays intact, glowing, dark background"
-   ],
-   "fondo": "liso",
-   "actores": [
-    {
-     "quien": "cientifica",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "chulo",
-     "brazos": [
-      "jarra",
-      "mano_up"
-     ],
-     "habla": true
-    }
    ]
   },
   {
    "texto": "...pero tampoco lo guarda: avanza por el intestino, como la comida.",
-   "imagenes_kaggle": [
+   "imagenes": [
     "stylized 3D medical animation of a small pink gum piece sliding through a winding cartoon intestine tunnel like a water slide, colorful, fun",
     "{prota} relieved, exhaling and smiling, hand on his belly, kitchen"
-   ],
-   "fondo": "liso",
-   "objetos": [
-    {
-     "tipo": "hamburguesa",
-     "x": 540,
-     "y": 620,
-     "escala": 0.9
-    },
-    {
-     "tipo": "flecha",
-     "de": [
-      300,
-      820
-     ],
-     "a": [
-      780,
-      820
-     ]
-    }
-   ],
-   "actores": [
-    {
-     "quien": "rizo",
-     "x": 540,
-     "y": 1900,
-     "escala": 0.8,
-     "expr": "feliz",
-     "brazos": [
-      "abajo",
-      "señala"
-     ]
-    }
    ]
   },
   {
@@ -148,32 +81,9 @@
     "texto": "UNOS DÍAS",
     "y": 340
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "a wall calendar with a few days crossed out with a green marker, cozy bedroom, morning light",
     "{prota} walking toward a bathroom door with a funny embarrassed grin, thumbs up, cozy house hallway"
-   ],
-   "fondo": "salon",
-   "objetos": [
-    {
-     "tipo": "reloj",
-     "x": 780,
-     "y": 950,
-     "escala": 0.8
-    }
-   ],
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 420,
-     "y": 1900,
-     "escala": 0.85,
-     "expr": "chulo",
-     "brazos": [
-      "jarra",
-      "mano_up"
-     ],
-     "habla": true
-    }
    ]
   },
   {
@@ -182,97 +92,22 @@
     "texto": "1998",
     "y": 340
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "a mountain of colorful chewing gum pieces piled on a kitchen table, dramatic lighting, slightly worrying",
     "a friendly doctor in a white coat looking seriously at an x-ray on a lightbox, hospital office"
-   ],
-   "fondo": "oficina",
-   "objetos": [
-    {
-     "tipo": "memo",
-     "x": 780,
-     "y": 760,
-     "escala": 0.8
-    }
-   ],
-   "actores": [
-    {
-     "quien": "cientifica",
-     "x": 380,
-     "y": 1900,
-     "escala": 0.85,
-     "expr": "duda",
-     "brazos": [
-      "abajo",
-      "señala"
-     ]
-    }
    ]
   },
   {
    "texto": "...y acabaron con un tapón en el aparato digestivo.",
-   "imagenes_kaggle": [
+   "imagenes": [
     "stylized 3D medical animation of a cartoon intestine tunnel blocked by a big lumpy ball of pink gum, red warning glow, dark background",
     "stylized 3D medical animation of a cartoon stomach and intestines glowing red with alarm, traffic jam of food behind a pink blob, funny"
-   ],
-   "fondo": "noche",
-   "actores": [
-    {
-     "quien": "rizo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "miedo",
-     "brazos": [
-      "cabeza",
-      "cabeza"
-     ],
-     "tiembla": true
-    }
    ]
   },
   {
    "texto": "¿Tú te has tragado alguno sin querer? Cuéntamelo en los comentarios.",
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} smiling and pointing at the camera, upper body close-up, cozy living room, warm light"
-   ],
-   "fondo": "escenario",
-   "actores": [
-    {
-     "quien": "ana",
-     "x": 200,
-     "y": 1860,
-     "escala": 0.62,
-     "expr": "feliz",
-     "brazos": [
-      "jarra",
-      "jarra"
-     ]
-    },
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1860,
-     "escala": 0.62,
-     "expr": "feliz",
-     "brazos": [
-      "abajo",
-      "saluda"
-     ],
-     "habla": true
-    },
-    {
-     "quien": "rizo",
-     "x": 880,
-     "y": 1860,
-     "escala": 0.62,
-     "expr": "feliz",
-     "brazos": [
-      "abajo",
-      "mano_up"
-     ],
-     "espejo": true
-    }
    ]
   }
  ]

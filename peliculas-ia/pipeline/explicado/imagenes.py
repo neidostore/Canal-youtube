@@ -4,7 +4,7 @@ Lee guion.json: cada plano puede tener "imagenes": [prompt, ...]. {prota} se sus
 y a cada prompt se le añade g["estilo"]. Las imágenes van a <prod>/img/pNN_K.jpg (las que ya existen no se repiten;
 bórralas para regenerarlas).
 Uso: python3 imagenes.py <carpeta_produccion>"""
-import json, sys, time, urllib.request
+import json, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 ESTILO = ("Pixar style 3D animation render, expressive cartoon characters, vibrant saturated colors, cinematic lighting, "
@@ -34,7 +34,15 @@ def api(metodo, datos):
     req = urllib.request.Request(f"https://api.kaggle.com/v1/kernels.KernelsApiService/{metodo}",
                                  data=json.dumps(datos).encode(), headers={
                                      "Content-Type": "application/json", "Authorization": "Bearer proxy-injected"})
-    return json.load(urllib.request.urlopen(req, timeout=120))
+    for intento in range(8):   # si Kaggle limita peticiones (429) o falla un momento, espera y reintenta (hasta ~30 min)
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=120))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or intento == 7: raise
+        except urllib.error.URLError:
+            if intento == 7: raise
+        espera = min(600, 30 * 2 ** intento)
+        print(f"Kaggle no responde bien; reintento en {espera} s…", flush=True); time.sleep(espera)
 
 
 def main():
