@@ -1,0 +1,115 @@
+{
+ "titulo": "¿Qué pasa si te tragas un chicle?",
+ "fuentes": [
+  "https://health.clevelandclinic.org/what-happens-when-you-swallow-gum/",
+  "https://www.livescience.com/health/does-gum-really-take-7-years-to-digest",
+  "https://www.scientificamerican.com/article/fact-or-fiction-chewing-gum-takes-seven-years-to-digest/",
+  "https://healthline.com/health/how-long-does-gum-take-to-digest",
+  "https://kidshealth.org/en/parents/swallowed-gum.html",
+  "https://pubmed.ncbi.nlm.nih.gov/9685468/",
+  "https://improbable.com/tag/bezoar/"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "prota": "a young man with messy brown hair, big expressive green eyes and a green hoodie",
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "¿Un chicle tragado se queda siete años?",
+   "cartel": {
+    "texto": "¿7 AÑOS DENTRO?",
+    "y": 340,
+    "tam": 84
+   },
+   "imagenes": [
+    "stylized 3D medical animation inside a cartoon human stomach, a giant shiny pink bubble gum blob sitting alone in the middle, dramatic spotlight, cobwebs around it, funny and eerie",
+    "{prota} with a shocked face and wide eyes, hand on his throat, having just swallowed a piece of gum, kitchen, dramatic lighting"
+   ]
+  },
+  {
+   "texto": "Es un mito. Tu cuerpo no puede digerir la goma del chicle...",
+   "cartel": {
+    "texto": "MITO",
+    "y": 340
+   },
+   "imagenes": [
+    "{prota} chewing gum and blowing a big pink bubble, relaxed, sunny park",
+    "stylized 3D medical animation of a pink gum piece floating in stomach acid, food around it dissolving while the gum stays intact, glowing, dark background"
+   ]
+  },
+  {
+   "texto": "...pero tampoco la guarda: va avanzando por el intestino, igual que la comida.",
+   "imagenes": [
+    "stylized 3D medical animation of a small pink gum piece sliding through a winding cartoon intestine tunnel like a water slide, colorful, fun",
+    "{prota} relieved, exhaling and smiling, hand on his belly, kitchen"
+   ]
+  },
+  {
+   "texto": "En unos días, sale por el otro lado. Ya sabes por dónde.",
+   "cartel": {
+    "texto": "UNOS DÍAS",
+    "y": 340
+   },
+   "imagenes": [
+    "a wall calendar with a few days crossed out with a green marker, cozy bedroom, morning light",
+    "{prota} walking toward a bathroom door with a funny embarrassed grin, thumbs up, cozy house hallway"
+   ]
+  },
+  {
+   "texto": "Eso sí: en mil novecientos noventa y ocho, unos médicos describieron a tres niños que tragaban muchísimos chicles cada día...",
+   "cartel": {
+    "texto": "1998",
+    "y": 340
+   },
+   "imagenes": [
+    "a mountain of colorful chewing gum pieces piled on a kitchen table, dramatic lighting, slightly worrying",
+    "a friendly doctor in a white coat looking seriously at an x-ray on a lightbox, hospital office"
+   ]
+  },
+  {
+   "texto": "...y se les formó un tapón que les bloqueaba el aparato digestivo.",
+   "imagenes": [
+    "stylized 3D medical animation of a cartoon intestine tunnel blocked by a big lumpy ball of pink gum, red warning glow, dark background",
+    "stylized 3D medical animation of a cartoon stomach and intestines glowing red with alarm, traffic jam of food behind a pink blob, funny"
+   ],
+   "tiembla": true
+  },
+  {
+   "texto": "¿Tú te has tragado alguno sin querer? Cuéntamelo en los comentarios.",
+   "imagenes": [
+    "{prota} smiling and pointing at the camera, upper body close-up, cozy living room, warm light"
+   ]
+  }
+ ]
+}
