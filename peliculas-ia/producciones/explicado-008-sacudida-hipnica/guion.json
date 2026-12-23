@@ -50,26 +50,11 @@
     "y": 340,
     "tam": 110
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} in pajamas falling backwards through a dark starry void, still lying in his bed which is tilting into the abyss, terrified face, arms flailing, dramatic blue moonlight, cinematic",
     "{prota} jolting awake in bed with a huge startled jump, blanket flying in the air, wide eyes, dark bedroom lit by moonlight"
    ],
-   "fondo": "noche",
-   "efecto": "burbujas",
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "miedo",
-     "brazos": [
-      "arriba",
-      "arriba"
-     ],
-     "tiembla": true
-    }
-   ]
+   "tiembla": true
   },
   {
    "texto": "Ese tirón tiene nombre: sacudida hípnica. Le pasa a siete de cada diez personas.",
@@ -78,76 +63,16 @@
     "y": 340,
     "tam": 90
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} sitting up in bed at night, confused, hand on his chest, cozy dark bedroom, soft moonlight",
     "view from above of a cartoon city at night with many lit apartment windows, in several windows people in bed jumping awake at the same moment, playful"
-   ],
-   "fondo": "escenario",
-   "actores": [
-    {
-     "quien": "ana",
-     "x": 200,
-     "y": 1860,
-     "escala": 0.62,
-     "expr": "sorpresa",
-     "brazos": [
-      "cabeza",
-      "abajo"
-     ]
-    },
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1860,
-     "escala": 0.62,
-     "expr": "sorpresa",
-     "brazos": [
-      "abajo",
-      "cabeza"
-     ],
-     "habla": true
-    },
-    {
-     "quien": "rizo",
-     "x": 880,
-     "y": 1860,
-     "escala": 0.62,
-     "expr": "sorpresa",
-     "brazos": [
-      "cabeza",
-      "abajo"
-     ],
-     "espejo": true
-    }
    ]
   },
   {
    "texto": "Ocurre al pasar de despierto a dormido, cuando tus músculos se relajan de golpe.",
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} lying in bed with heavy sleepy eyelids, almost asleep, warm lamp light, peaceful",
     "stylized 3D medical animation of a relaxed glowing human body lying down, muscles glowing soft blue and loosening, dark background"
-   ],
-   "fondo": "salon",
-   "objetos": [
-    {
-     "tipo": "cama",
-     "x": 540,
-     "y": 900,
-     "escala": 0.9
-    }
-   ],
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1900,
-     "escala": 0.8,
-     "expr": "normal",
-     "brazos": [
-      "abajo",
-      "abajo"
-     ]
-    }
    ]
   },
   {
@@ -157,34 +82,10 @@
     "y": 340,
     "tam": 90
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "stylized 3D cartoon human brain glowing red with alarm, little warning lights flashing, dark background, dramatic",
     "dreamlike scene: {prota} in pajamas tripping off the edge of a floating staircase in the night sky, surprised, soft clouds, cinematic",
     "{prota} in bed with his whole body twitching, arms and legs jerking, motion lines, comic dramatic"
-   ],
-   "fondo": "noche",
-   "objetos": [
-    {
-     "tipo": "cerebro",
-     "x": 540,
-     "y": 760,
-     "escala": 1.1,
-     "brillo": true
-    }
-   ],
-   "actores": [
-    {
-     "quien": "cientifica",
-     "x": 540,
-     "y": 1900,
-     "escala": 0.8,
-     "expr": "duda",
-     "brazos": [
-      "abajo",
-      "señala"
-     ],
-     "habla": true
-    }
    ]
   },
   {
@@ -194,80 +95,21 @@
     "y": 340,
     "tam": 84
    },
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} drinking a big cup of coffee late at night in a dark kitchen, wide awake twitchy eyes, clock on the wall showing midnight",
     "{prota} at a desk late at night surrounded by piles of papers, exhausted, dark circles under his eyes, laptop glow"
-   ],
-   "fondo": "oficina",
-   "objetos": [
-    {
-     "tipo": "reloj",
-     "x": 800,
-     "y": 900,
-     "escala": 0.8
-    }
-   ],
-   "actores": [
-    {
-     "quien": "rizo",
-     "x": 400,
-     "y": 1900,
-     "escala": 0.85,
-     "expr": "enfadado",
-     "brazos": [
-      "cabeza",
-      "abajo"
-     ]
-    }
    ]
   },
   {
    "texto": "Asusta, pero es normal y casi siempre inofensivo.",
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} sleeping peacefully in bed with a calm smile, soft moonlight, cozy warm bedroom"
-   ],
-   "fondo": "salon",
-   "objetos": [
-    {
-     "tipo": "cama",
-     "x": 540,
-     "y": 900,
-     "escala": 0.9
-    }
-   ],
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1900,
-     "escala": 0.8,
-     "expr": "feliz",
-     "brazos": [
-      "jarra",
-      "jarra"
-     ]
-    }
    ]
   },
   {
    "texto": "¿A ti te pasa mucho? Cuéntamelo en los comentarios.",
-   "imagenes_kaggle": [
+   "imagenes": [
     "{prota} sitting on his bed in pajamas, smiling and pointing at the camera, cozy bedroom, warm light"
-   ],
-   "fondo": "escenario",
-   "actores": [
-    {
-     "quien": "leo",
-     "x": 540,
-     "y": 1880,
-     "escala": 1.0,
-     "expr": "feliz",
-     "brazos": [
-      "abajo",
-      "saluda"
-     ],
-     "habla": true
-    }
    ]
   }
  ]

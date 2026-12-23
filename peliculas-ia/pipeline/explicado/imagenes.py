@@ -26,6 +26,8 @@ for nombre, (prompt, neg, semilla) in P.items():
     img = pipe(prompt, negative_prompt=neg, width=768, height=1344, num_inference_steps=30, guidance_scale=6.0,
                generator=torch.Generator("cpu").manual_seed(semilla)).images[0]
     img.save(f"{OUT}/{nombre}.png"); print(nombre, round(time.time() - t), "s", flush=True)
+import shutil
+shutil.make_archive("/kaggle/working/entrega", "zip", OUT)
 '''
 
 
@@ -43,6 +45,20 @@ def api(metodo, datos):
             if intento == 7: raise
         espera = min(600, 30 * 2 ** intento)
         print(f"Kaggle no responde bien; reintento en {espera} s…", flush=True); time.sleep(espera)
+
+
+def descargar(url):
+    """Baja un archivo de Kaggle. Si Kaggle limita las descargas (429), espera y reintenta hasta ~4 horas:
+    es mejor tardar que hacer el vídeo con los dibujos antiguos."""
+    t0 = time.time(); espera = 60
+    while True:
+        try:
+            return urllib.request.urlopen(url, timeout=300).read()
+        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+            codigo = getattr(e, "code", None)
+            if codigo not in (None, 429, 500, 502, 503, 504) or time.time() - t0 > 4 * 3600: raise
+            print(f"Descarga bloqueada ({codigo}); reintento en {espera} s…", flush=True)
+            time.sleep(espera); espera = min(900, espera * 2)
 
 
 def main():
@@ -73,18 +89,22 @@ def main():
             sys.exit(f"Kaggle falló ({st}). Final del registro:\n{str(log)[-1500:]}")
         if time.time() - t0 > 3600: sys.exit("Kaggle tarda más de 1 hora; revisa el kernel.")
         time.sleep(30)
-    n, tok = 0, None
-    while True:
-        out = api("ListKernelSessionOutput", {"userName": USUARIO, "kernelSlug": SLUG, "pageSize": 100, **({"pageToken": tok} if tok else {})})
-        for f in out.get("files", []):
-            nombre = Path(f["fileName"]).name
-            if nombre.endswith(".png") and nombre[:-4] in pedir:
-                from PIL import Image
-                import io
-                im = Image.open(io.BytesIO(urllib.request.urlopen(f["url"], timeout=120).read())).convert("RGB")
-                im.save(dest / (nombre[:-4] + ".jpg"), quality=90); n += 1
-        tok = out.get("nextPageToken")
-        if not tok: break
+    n = 0
+    salida = api("ListKernelSessionOutput", {"userName": USUARIO, "kernelSlug": SLUG, "pageSize": 200}).get("files", [])
+    zipf = next((f for f in salida if f["fileName"].endswith("entrega.zip")), None)
+    import io, zipfile
+    from PIL import Image
+    if zipf:
+        z = zipfile.ZipFile(io.BytesIO(descargar(zipf["url"])))
+        for nombre in z.namelist():
+            base = Path(nombre).name
+            if base.endswith(".png") and base[:-4] in pedir:
+                Image.open(io.BytesIO(z.read(nombre))).convert("RGB").save(dest / (base[:-4] + ".jpg"), quality=90); n += 1
+    else:
+        for f in salida:
+            base = Path(f["fileName"]).name
+            if base.endswith(".png") and base[:-4] in pedir:
+                Image.open(io.BytesIO(descargar(f["url"]))).convert("RGB").save(dest / (base[:-4] + ".jpg"), quality=90); n += 1
     print(f"{n} imágenes en {dest} · {(time.time() - t0) / 60:.1f} min")
     if n < len(pedir): sys.exit(f"Faltan {len(pedir) - n} imágenes.")
 

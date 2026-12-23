@@ -10,7 +10,7 @@
 > `producciones/explicado-004-sin-dormir/guion.json` (con `"prota"` e `"imagenes"` en cada plano), genera las imágenes con
 > `python3 peliculas-ia/pipeline/explicado/imagenes.py <carpeta>` (Kaggle, ≈15 min; la clave la pone el proxy, no hace falta `~/.kaggle`)
 > y después `render.py`. Haz commit también de `img/`. Si falta Pillow: `pip install pillow`.
-> Si Kaggle falla dos veces, usa el estilo antiguo de dibujo como reserva y dilo en la nota de Telegram.
+> **NUNCA hagas el vídeo con el estilo antiguo de dibujo** (el propietario lo rechaza). `imagenes.py` ya espera y reintenta solo si Kaggle se bloquea (hasta ~4 h). Si aun así falla, vuelve a ejecutarlo (solo rehace lo que falta) y, si sigue sin ir, avisa al propietario con `cliente.py mensaje` y no envíes vídeo ese día.
 
 > ⚠️ **CAMBIOS DEL 21/12/2026 (aprobados por el propietario; mandan sobre cualquier instrucción anterior):**
 > - **Duración 25-35 s** (≈60-80 palabras, 6-8 planos). Nada de 50 s.
@@ -32,7 +32,7 @@
 - Ejemplo de referencia: `producciones/explicado-004-sin-dormir/guion.json`.
 - El motor añade zoom/desplazamiento, destello y «whoosh» en cada corte y oscurece abajo para leer los subtítulos.
 - Control de calidad: mirar TODAS las imágenes (hoja con ffmpeg); si una sale deforme (manos, caras raras) o no encaja con lo que dice la voz, borrarla de `img/` (pNN_K.jpg), cambiar el prompt o `"semilla"` y volver a ejecutar `imagenes.py` (solo rehace las que faltan).
-- El estilo antiguo de dibujo vectorial (`dibujo.py`, planos sin `"imagenes"`) sigue funcionando solo como reserva si Kaggle falla; en ese caso se avisa al propietario.
+- El estilo antiguo de dibujo vectorial (`dibujo.py`) ya NO se usa para vídeos nuevos (rechazado por el propietario el 22-23/12).
 - Voz del narrador: **Azure es-ES-AlvaroNeural**, velocidad +12 % (elegida por el propietario).
 - Subtítulos grandes palabra a palabra (la palabra que suena, en amarillo). Música original (`pipeline/musica/curiosidad.py`) y efectos sintetizados.
 - Motor: `python3 pipeline/explicado/render.py producciones/<carpeta>` lee `guion.json` y deja `salida/video.mp4` (unos 20-40 s de cálculo).
