@@ -1,0 +1,121 @@
+{
+ "titulo": "¿Qué le pasa a tu cuerpo si te cae un rayo?",
+ "fuentes": [
+  "https://www.weather.gov/safety/lightning-odds",
+  "https://www.cdc.gov/lightning/faq/",
+  "https://www.weather.gov/safety/lightning-temperature",
+  "https://scijinks.gov/review/lightning/stepped-leader",
+  "https://www.weather.gov/safety/lightning-struck",
+  "https://www.msdmanuals.com/professional/injuries-poisoning/electrical-and-lightning-injuries/lightning-injuries",
+  "https://www.cmaj.ca/content/cmaj/191/9/E260.full.pdf",
+  "https://en.wikipedia.org/wiki/Lichtenberg_figure"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "prota": "a young man with messy brown hair, big expressive green eyes and a green hoodie",
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "Esto pasa si te cae un rayo.",
+   "cartel": {
+    "texto": "¡RAYO!",
+    "y": 1200,
+    "tam": 120
+   },
+   "tiembla": true,
+   "imagenes": [
+    "{prota} on a grassy hill during a dark storm, a giant bright lightning bolt crashing into the ground right next to him, blue electric sparks crawling over his hoodie and hair standing up, shocked face, cinematic, dramatic",
+    "close up of {prota} with his messy hair standing straight up full of static electricity, tiny blue sparks around him, wide shocked eyes, stormy sky"
+   ]
+  },
+  {
+   "texto": "Un rayo calienta el aire a treinta mil grados: cinco veces la superficie del Sol.",
+   "cartel": {
+    "texto": "30.000 °C",
+    "y": 340,
+    "tam": 100
+   },
+   "imagenes": [
+    "a gigantic glowing white-hot lightning bolt splitting a night sky, the air around it glowing orange from heat, epic cinematic",
+    "a stylized split screen: a huge blazing sun on one side and a brighter, hotter glowing lightning bolt on the other, cosmic background, dramatic"
+   ]
+  },
+  {
+   "texto": "Casi nunca da de lleno: suele llegar por el suelo.",
+   "cartel": {
+    "texto": "POR EL SUELO",
+    "y": 340,
+    "tam": 90
+   },
+   "imagenes": [
+    "lightning hitting a lone tree in a field, glowing blue electric currents spreading through the wet ground like roots, night storm, cinematic",
+    "{prota} standing in a field, glowing blue electricity rising from the ground into his sneakers, surprised face, storm in background"
+   ]
+  },
+  {
+   "texto": "La descarga puede parar el corazón.",
+   "imagenes": [
+    "stylized 3D medical animation of a cartoon human heart glowing with blue electric sparks, freezing mid-beat, dark background, dramatic",
+    "stylized 3D medical animation of a heart monitor screen showing a flat line, dramatic blue light, dark room"
+   ],
+   "tiembla": true
+  },
+  {
+   "texto": "Aun así, nueve de cada diez personas sobreviven.",
+   "cartel": {
+    "texto": "9 DE CADA 10",
+    "y": 340,
+    "tam": 90
+   },
+   "imagenes": [
+    "{prota} sitting up on a hospital bed, relieved smile, giving a thumbs up, bright window light",
+    "a group of ten cartoon people standing in a row after a storm under a rainbow, nine of them waving happily, warm light"
+   ]
+  },
+  {
+   "texto": "Y a algunas les salen en la piel dibujos de helecho, que se borran en uno o dos días.",
+   "imagenes": [
+    "close up of a cartoon forearm with a beautiful reddish fern-like branching pattern on the skin, like a tree drawing, soft lighting, stylized 3D animation",
+    "{prota} in a hospital gown looking amazed at a branching fern-shaped red pattern on his arm, curious face, soft light",
+    "the same branching fern pattern on a cartoon arm fading away gently, sparkles, calm light"
+   ]
+  },
+  {
+   "texto": "¿Sabías que un rayo quema más que el Sol? Cuéntamelo en comentarios.",
+   "imagenes": [
+    "{prota} at a window watching a distant thunderstorm with lightning, smiling and pointing at the camera, cozy room, warm light"
+   ]
+  }
+ ]
+}
