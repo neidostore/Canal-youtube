@@ -84,7 +84,9 @@
   "carpeta": "producciones/explicado-009-rayo",
   "tema": "¿Qué le pasa a tu cuerpo cuando te cae un rayo?",
   "fecha": "2026-12-24",
-  "estado": "en revisión",
-  "revision_id": 11
+  "estado": "programado",
+  "revision_id": 11,
+  "youtube_id": "ov9xdDc820s",
+  "publicar_en": "2026-12-26T20:00:00+01:00"
  }
 ]
