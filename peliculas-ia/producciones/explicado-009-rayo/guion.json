@@ -8,7 +8,8 @@
   "https://www.weather.gov/safety/lightning-struck",
   "https://www.msdmanuals.com/professional/injuries-poisoning/electrical-and-lightning-injuries/lightning-injuries",
   "https://www.cmaj.ca/content/cmaj/191/9/E260.full.pdf",
-  "https://en.wikipedia.org/wiki/Lichtenberg_figure"
+  "https://en.wikipedia.org/wiki/Lichtenberg_figure",
+  "https://www.weather.gov/safety/lightning-medical"
  ],
  "voz": {
   "nombre": "es-ES-AlvaroNeural",
@@ -92,7 +93,7 @@
    "tiembla": true
   },
   {
-   "texto": "Aun así, nueve de cada diez personas sobreviven.",
+   "texto": "Aun así, nueve de cada diez personas sobreviven, aunque muchas quedan con secuelas, como problemas de memoria o de sueño.",
    "cartel": {
     "texto": "9 DE CADA 10",
     "y": 340,
@@ -112,7 +113,7 @@
    ]
   },
   {
-   "texto": "¿Sabías que un rayo quema más que el Sol? Cuéntamelo en comentarios.",
+   "texto": "¿Sabías que un rayo quema más que el Sol? Cuéntamelo en los comentarios.",
    "imagenes": [
     "{prota} at a window watching a distant thunderstorm with lightning, smiling and pointing at the camera, cozy room, warm light"
    ]
