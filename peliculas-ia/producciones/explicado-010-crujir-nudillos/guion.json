@@ -1,0 +1,121 @@
+{
+ "titulo": "¿Qué pasa si te crujes los nudillos?",
+ "fuentes": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549",
+  "https://www.npr.org/sections/health-shots/2015/04/15/399636388/why-knuckles-crack",
+  "https://www.cedars-sinai.org/stories-and-insights/expert-advice/ask-a-doc-is-knuckle-cracking-bad",
+  "https://www.livescience.com/9729-knuckle-cracking-ig-nobel-prize.html",
+  "https://www.scientificamerican.com/article/crack-research/",
+  "https://en.wikipedia.org/wiki/Joint_cracking"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "prota": "a young man with messy brown hair, big expressive green eyes and a green hoodie",
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "¿Crujirte los dedos da artritis?",
+   "cartel": {
+    "texto": "¡CRAC!",
+    "y": 1200,
+    "tam": 130
+   },
+   "imagenes": [
+    "extreme close up of {prota} interlocking his fingers and cracking his knuckles, a dramatic glowing shockwave bursting from his knuckles, intense face, cinematic lighting",
+    "{prota} wincing with one eye closed while cracking his knuckles, his friend next to him covering her ears in horror, living room, comic dramatic"
+   ]
+  },
+  {
+   "texto": "El ruido viene de una burbuja de gas en el líquido que lubrica tus articulaciones.",
+   "cartel": {
+    "texto": "BURBUJA DE GAS",
+    "y": 340,
+    "tam": 84
+   },
+   "imagenes": [
+    "stylized 3D medical animation of a cartoon finger joint seen from inside, two rounded bone ends separating and a big shiny gas bubble appearing in glowing blue fluid between them, dark background",
+    "stylized 3D medical animation close up of a glowing bubble popping inside clear blue joint fluid, sparkles, dramatic dark background"
+   ]
+  },
+  {
+   "texto": "Por eso no puedes repetir con el mismo dedo hasta unos veinte minutos después.",
+   "cartel": {
+    "texto": "20 MINUTOS",
+    "y": 340,
+    "tam": 96
+   },
+   "imagenes": [
+    "{prota} frowning and pulling on his finger that will not crack, frustrated, sitting on a sofa, warm light",
+    "{prota} staring impatiently at a big wall clock, tapping his fingers on a table, comic waiting pose, warm room"
+   ]
+  },
+  {
+   "texto": "¿Y la artritis? Un médico se crujió los dedos de una sola mano durante más de cincuenta años.",
+   "cartel": {
+    "texto": "+50 AÑOS",
+    "y": 340,
+    "tam": 100
+   },
+   "imagenes": [
+    "a friendly cartoon elderly doctor with a white coat and grey hair sitting at a desk, cracking the knuckles of only his left hand, his right hand resting untouched on the table, cozy old office, stylized 3D animation",
+    "a calendar with pages flying away over many years, an old desk clock, nostalgic warm light, stylized 3D animation",
+    "the same cartoon elderly doctor now very old, smiling, holding up both hands side by side to compare them, warm office light, stylized 3D animation"
+   ]
+  },
+  {
+   "texto": "Al final, comparó las dos manos: ninguna tenía artritis.",
+   "cartel": {
+    "texto": "0 ARTRITIS",
+    "y": 340,
+    "tam": 96
+   },
+   "imagenes": [
+    "stylized 3D medical animation of two healthy glowing cartoon hand x-rays side by side, both identical and healthy, green check glow, dark background",
+    "the cartoon elderly doctor laughing and giving a thumbs up with both hands, warm office, stylized 3D animation"
+   ]
+  },
+  {
+   "texto": "Otros estudios con más gente tampoco encuentran relación.",
+   "imagenes": [
+    "a group of diverse cartoon people of all ages in a bright room, all cracking their knuckles together and smiling, playful, stylized 3D animation"
+   ]
+  },
+  {
+   "texto": "¿Tú te crujes los dedos? Cuéntamelo en los comentarios.",
+   "imagenes": [
+    "{prota} smiling and stretching his interlocked fingers toward the camera, cozy bedroom, warm light"
+   ]
+  }
+ ]
+}
