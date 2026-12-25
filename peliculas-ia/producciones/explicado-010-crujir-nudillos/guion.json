@@ -72,7 +72,7 @@
    "texto": "Por eso no puedes repetir con el mismo dedo hasta unos veinte minutos después.",
    "cartel": {
     "texto": "20 MINUTOS",
-    "y": 340,
+    "y": 1150,
     "tam": 96
    },
    "imagenes": [
@@ -84,7 +84,7 @@
    "texto": "¿Y la artritis? Un médico se crujió los dedos de una sola mano durante más de cincuenta años.",
    "cartel": {
     "texto": "+50 AÑOS",
-    "y": 340,
+    "y": 1150,
     "tam": 100
    },
    "imagenes": [
