@@ -1,0 +1,116 @@
+{
+ "titulo": "¿Por qué oyes tu nombre cuando nadie te llama?",
+ "fuentes": [
+  "https://www.livescience.com/health/neuroscience/why-do-people-hear-their-names-being-called-in-the-woods",
+  "https://www.popsci.com/science/hear-words-in-noise/",
+  "https://en.wikipedia.org/wiki/Cocktail_party_effect",
+  "https://link.springer.com/article/10.3758/BF03196169",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8908911"
+ ],
+ "voz": {
+  "nombre": "es-ES-AlvaroNeural",
+  "idioma": "es-ES",
+  "velocidad": "+12%"
+ },
+ "prota": "a young man with messy brown hair, big expressive green eyes and a green hoodie",
+ "reparto": {
+  "leo": {
+   "piel": "#f1c7a1",
+   "ropa": "#f2b84b",
+   "pelo": "tupe",
+   "pelo_color": "#4a2e1f"
+  },
+  "ana": {
+   "piel": "#f5d3b5",
+   "ropa": "#8a62d9",
+   "pelo": "melena",
+   "pelo_color": "#7a4a26"
+  },
+  "rizo": {
+   "piel": "#e9b48c",
+   "ropa": "#4b8fd9",
+   "pelo": "rizos",
+   "pelo_color": "#2e211b",
+   "gafas": 1
+  },
+  "cientifica": {
+   "piel": "#c98f65",
+   "ropa": "#ffffff",
+   "pelo": "coleta",
+   "pelo_color": "#1f1a17",
+   "gafas": 1,
+   "pantalon": "#2f3642"
+  }
+ },
+ "planos": [
+  {
+   "texto": "¿Has oído tu nombre... y no había nadie?",
+   "cartel": {
+    "texto": "¿ME LLAMAN?",
+    "y": 1200,
+    "tam": 110
+   },
+   "tiembla": true,
+   "imagenes": [
+    "{prota} alone in a dark empty hallway at night, turning around suddenly with wide startled eyes, ghostly glowing sound waves floating in the air behind him, eerie blue light, cinematic",
+    "{prota} in his kitchen at night freezing mid-step and looking over his shoulder at an empty doorway, suspicious face, moody light"
+   ]
+  },
+  {
+   "texto": "Tiene nombre: pareidolia auditiva.",
+   "cartel": {
+    "texto": "PAREIDOLIA",
+    "y": 340,
+    "tam": 100
+   },
+   "imagenes": [
+    "stylized 3D cartoon human ear glowing, colorful sound waves entering it and turning into floating letters, dark background, magical",
+    "{prota} with a curious face holding a hand behind his ear, listening carefully, soft light, cozy room"
+   ]
+  },
+  {
+   "texto": "Tu cerebro busca patrones sin parar, y en ruidos como un ventilador o el agua, a veces encuentra palabras.",
+   "imagenes": [
+    "stylized 3D cartoon human brain glowing and scanning with searchlights, surrounded by swirling noise waves, dark background",
+    "a spinning electric fan in a dim bedroom with glowing wavy sound lines coming out that form vague letters in the air, dreamy",
+    "water running from a shower with glowing sound waves rising from it forming the shape of letters, steamy bathroom, dreamy light"
+   ]
+  },
+  {
+   "texto": "Y tu nombre es su palabra favorita: la tiene en alerta máxima.",
+   "cartel": {
+    "texto": "ALERTA MÁXIMA",
+    "y": 340,
+    "tam": 90
+   },
+   "imagenes": [
+    "stylized 3D cartoon brain with a flashing red alarm siren on top and a glowing name tag with no letters, dramatic red light, dark background",
+    "{prota} at a crowded noisy party suddenly turning his head sharply, alert face, everyone else blurred around him, warm lights"
+   ]
+  },
+  {
+   "texto": "En un experimento de 1959, un tercio de las personas oyó su nombre en una conversación que estaba ignorando.",
+   "cartel": {
+    "texto": "1 DE CADA 3",
+    "y": 340,
+    "tam": 96
+   },
+   "imagenes": [
+    "a vintage 1950s laboratory with a young volunteer wearing big headphones at a desk, a scientist taking notes behind, retro warm light, stylized 3D animation",
+    "three cartoon volunteers wearing big headphones sitting in a row, one of them looking up surprised with a glowing exclamation mark, the other two focused, retro lab, stylized 3D animation"
+   ]
+  },
+  {
+   "texto": "Por eso, con un ruido que se le parezca un poco, salta la alarma.",
+   "imagenes": [
+    "{prota} lying on the sofa jumping up startled when a kettle whistles in the background, comic dramatic, cozy living room"
+   ]
+  },
+  {
+   "texto": "¿A ti te ha pasado? Cuéntamelo en los comentarios.",
+   "imagenes": [
+    "{prota} sitting on his bed smiling and pointing at the camera, headphones around his neck, cozy bedroom, warm light"
+   ]
+  }
+ ]
+}
