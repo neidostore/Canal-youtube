@@ -79,7 +79,9 @@ def main():
     r = api("SaveKernel", {"slug": f"{USUARIO}/{SLUG}", "newTitle": SLUG, "language": "python", "kernelType": "script",
                            "text": KERNEL.replace("__PROMPTS__", json.dumps(json.dumps(pedir))), "isPrivate": True,
                            "enableGpu": True, "enableInternet": True, "machineShape": "NvidiaTeslaT4"})
-    if r.get("error"): sys.exit(f"Kaggle no aceptó el trabajo: {r}")
+    print(f"Respuesta de Kaggle: {r}", flush=True)
+    if r.get("error") or r.get("errorMessage") or not (r.get("versionNumber") or r.get("ref") or r.get("url")):
+        sys.exit(f"Kaggle no aceptó el trabajo: {r}")
     t0 = time.time(); time.sleep(20)
     while True:
         st = str(api("GetKernelSessionStatus", {"userName": USUARIO, "kernelSlug": SLUG}).get("status", "")).lower()
