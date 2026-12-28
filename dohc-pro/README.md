@@ -1,0 +1,17 @@
+# DOHC PRO · MÁQUINAS. POTENCIA. ADRENALINA.
+
+Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **Independiente de Shock Mental**: no comparte archivos, agentes ni automatizaciones con él.
+
+## Estado (28/12/2026)
+- Fase 1 (auditoría y plan): hecha y aprobada.
+- Neido Studio: 12 vídeos antiguos **borrados** de YouTube con autorización del propietario. Tareas automáticas de Neido **pausadas**.
+- Fase 2 (identidad): 4 propuestas de logo en `marca/propuestas/` (`python3 dohc-pro/marca/logos.py`). Pendiente de elección.
+- Gemini: módulo `pipeline/gemini_img.py` listo pero **desactivado** (sin nivel gratuito para imágenes; ver `pipeline/gemini_config.json`). Pendiente: decisión de gasto + clave como network secret (cabecera `x-goog-api-key`, host `generativelanguage.googleapis.com`).
+
+## Reglas
+- No publicar nada sin ✅ del propietario. No borrar sin autorización.
+- No inventar datos técnicos: cada dato con 2 fuentes.
+- Sin material audiovisual sin licencia clara (licencia y autor registrados por clip).
+- Imágenes IA: nunca presentadas como fotos reales; sin logotipos de fabricantes inventados; si un modelo concreto sale mal, usar foto/vídeo real con licencia.
+- Tipografías: Google Fonts (licencia OFL) en `marca/fuentes/`.
+- Colores: negro #0A0A0C, rojo #E1121E, blanco metálico #EEF0F3, gris titanio #80848A.
