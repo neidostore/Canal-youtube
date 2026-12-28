@@ -5,7 +5,7 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 ## Estado (28/12/2026)
 - Fase 1 (auditoría y plan): hecha y aprobada.
 - Neido Studio: 12 vídeos antiguos **borrados** de YouTube con autorización del propietario. Tareas automáticas de Neido **pausadas**.
-- Fase 2 (identidad): **logo CERRADO = F** (racing: DOHC rojo biselado + tacómetro + franja de cuadros con PRO; inspirado en una referencia del propietario, sin copiarla). `marca/final/logo_dohc_pro.png`, foto de perfil `marca/final/perfil_800.png` (`python3 dohc-pro/marca/perfil.py`). Pendiente: banner, marca de agua, miniaturas, intro/outro.
+- Fase 2 (identidad): **logo CERRADO = F** (racing: DOHC rojo biselado + tacómetro + franja de cuadros con PRO; inspirado en una referencia del propietario, sin copiarla). `marca/final/logo_dohc_pro.png`, foto de perfil `marca/final/perfil_800.png` = versión mejorada por el propietario (`perfil_original_propietario.jpg`, 28/12; la v1 generada por programa queda en `perfil_800_v1.png`). Pendiente: banner, marca de agua, miniaturas, intro/outro.
 - Gemini: módulo `pipeline/gemini_img.py` listo pero **desactivado** (sin nivel gratuito para imágenes; ver `pipeline/gemini_config.json`). Pendiente: decisión de gasto + clave como network secret (cabecera `x-goog-api-key`, host `generativelanguage.googleapis.com`).
 
 ## Reglas
