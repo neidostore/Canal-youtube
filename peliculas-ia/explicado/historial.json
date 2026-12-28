@@ -104,7 +104,9 @@
     "carpeta": "producciones/explicado-011-oir-tu-nombre",
     "tema": "¿Por qué creemos oír nuestro nombre cuando nadie nos llama?",
     "fecha": "2026-12-28",
-    "estado": "en revisión",
-    "revision_id": 13
+    "estado": "programado",
+    "revision_id": 13,
+    "youtube_id": "MCE9NGdUkYI",
+    "publicar_en": "2026-12-28T20:00:00+01:00"
   }
 ]
