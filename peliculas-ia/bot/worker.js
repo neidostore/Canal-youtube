@@ -360,6 +360,26 @@ async function api(url, req, env) {
     return json({ access_token: t.access_token, expires_in: t.expires_in, error: t.error });
   }
 
+  // DOHC PRO · búsqueda de vídeo real con licencia (la clave de Pixabay vive en el secreto PIXABAY_KEY)
+  if (ruta === "buscar-clips") {
+    const q = url.searchParams.get("q") || "", fuente = url.searchParams.get("fuente") || "pixabay";
+    if (fuente === "pixabay") {
+      if (!env.PIXABAY_KEY) return json({ error: "falta PIXABAY_KEY" }, 409);
+      const p = new URLSearchParams({ key: env.PIXABAY_KEY, q, per_page: url.searchParams.get("n") || "50",
+        page: url.searchParams.get("pagina") || "1", safesearch: "true", order: url.searchParams.get("orden") || "popular" });
+      const r = await fetch("https://pixabay.com/api/videos/?" + p, { cf: { cacheTtl: 86400, cacheEverything: true } });
+      return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
+    }
+    if (fuente === "commons") {
+      const p = new URLSearchParams({ action: "query", format: "json", generator: "search", gsrnamespace: "6",
+        gsrlimit: url.searchParams.get("n") || "50", gsrsearch: "filetype:video " + q, prop: "imageinfo",
+        iiprop: "url|size|mime|extmetadata", iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription" });
+      const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p, { headers: { "User-Agent": "DOHCPRO-clips/1.0 (Cloudflare Worker; low volume)" } });
+      return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
+    }
+    return json({ error: "fuente desconocida" }, 400);
+  }
+
   return json({ error: "ruta desconocida" }, 404);
 }
 
