@@ -118,5 +118,12 @@
   "https://www.whichcar.com.au/advice/what-does-dohc-mean",
   "https://en.wikipedia.org/wiki/Ernest_Henry_(engineer)",
   "https://www.motorsportmagazine.com/articles/history/genesis-of-the-modern-combustion-engine-peugeots-1912-14-grand-prix-cars"
- ]
+ ],
+ "sonido_inicio": {
+  "archivo": "commons-28da72a15d.opus",
+  "desde": 27.7,
+  "dur": 3.0,
+  "volumen": 0.75,
+  "solo": 1.1
+ }
 }

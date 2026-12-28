@@ -51,7 +51,7 @@ def silabas(p):
 
 
 planos = g["planos"]
-pistas, t = [], 0.25
+pistas, t = [], 0.25 + (g.get("sonido_inicio") or {}).get("solo", 0)  # el acelerón suena solo antes de la voz
 for i, pl in enumerate(planos):
     clave = hashlib.md5(json.dumps([voz, pl["texto"]]).encode()).hexdigest()[:8]
     f = prod / "audio" / f"p{i:02d}_{clave}.wav"
@@ -91,14 +91,19 @@ def pasa_bajos(x, fc):
     X = rfft(x); fr = np.fft.rfftfreq(len(x), 1 / SR); X[fr > fc] = 0; return irfft(X, len(x))
 musica = 0.55 * bombo + 0.5 * pasa_bajos(bajo, 400) + 0.35 * np.diff(np.concatenate([[0], charles]))
 musica *= np.clip(tt / 1.5, 0, 1) * np.clip((TOTAL - tt) / 1.5, 0, 1)
-# acelerón de motor al inicio (dientes de sierra con frecuencia que sube) y "whoosh" en cada cambio de plano
+# acelerón de motor REAL al inicio (grabación con licencia de la biblioteca) y "whoosh" en cada cambio de plano
 efectos = np.zeros(n, np.float32)
-L = int(1.4 * SR); te = np.arange(L) / SR
-fr = 38 + 95 * (1 - np.exp(-te * 2.2))
-ph = 2 * np.pi * np.cumsum(fr) / SR
-motor = (((ph / (2 * np.pi)) % 1) * 2 - 1) * 0.5 + 0.3 * np.sin(2 * ph)
-motor = pasa_bajos(motor, 1800) * np.minimum(1, te * 6) * np.exp(-np.maximum(0, te - 0.9) * 5)
-efectos[:L] += motor * 0.55
+si = json.loads((prod / "guion.json").read_text()).get("sonido_inicio")
+if si:
+    crudo = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(si["desde"]), "-t", str(si["dur"]), "-i",
+                            str(RAIZ / "biblioteca" / "clips" / si["archivo"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                           capture_output=True).stdout
+    m = np.frombuffer(crudo, np.int16).astype(np.float32) / 32768
+    m = m / (np.abs(m).max() + 1e-9) * si.get("volumen", 0.8)
+    m *= np.minimum(1, np.arange(len(m)) / (0.03 * SR)) * np.minimum(1, (len(m) - np.arange(len(m))) / (0.5 * SR))
+    solo = si.get("solo", 0); tm = np.arange(len(m)) / SR
+    m *= np.where(tm < solo, 1.0, 0.3 + 0.7 * np.exp(-(tm - solo) * 6))  # baja cuando entra la voz
+    L = min(len(m), n); efectos[:L] += m[:L]
 for pl in planos[1:]:
     s = int(pl["v_ini"] * SR); Lw = int(0.35 * SR)
     if s + Lw < n:

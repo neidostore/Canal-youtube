@@ -35,11 +35,18 @@ def es_real(c):
     return not NO_REAL.search(c.get("descripcion", ""))
 
 
-def _api(fuente, q, n=50, pagina=1, ident=None):
+AUDIO = (".opus", ".ogg", ".oga", ".wav", ".mp3", ".flac")
+
+
+def _api(fuente, q, n=50, pagina=1, ident=None, audio=False):
     ruta = f"buscar-clips?fuente={fuente}&q={urllib.parse.quote(q)}&n={n}&pagina={pagina}" + (f"&id={ident}" if ident else "")
+    if audio or q.lower().endswith(AUDIO): ruta += "&tipo=audio"
     for intento in range(4):
         try:
-            return json.loads(cliente.peticion(ruta, crudo=True))
+            d = json.loads(cliente.peticion(ruta, crudo=True))
+            if "too-busy" in str(d.get("error", "")):  # el buscador de Commons a veces está saturado
+                time.sleep(10 * (intento + 1)); continue
+            return d
         except urllib.error.HTTPError as e:
             if e.code != 429: raise
             time.sleep(15 * (intento + 1))
@@ -50,8 +57,8 @@ def _limpia(html):
     return re.sub(r"<[^>]+>", "", html or "").strip()
 
 
-def candidatos(fuente, q, n=50, ident=None):
-    d, out = _api(fuente, q, n, ident=ident), []
+def candidatos(fuente, q, n=50, ident=None, audio=False):
+    d, out = _api(fuente, q, n, ident=ident, audio=audio), []
     if fuente == "pixabay":
         for h in d.get("hits", []):
             vs = [x for x in h["videos"].values() if x.get("size", 0) > 0]
@@ -80,7 +87,11 @@ def traer(fuente, ident, etiquetas):
     ya = {(r["fuente"], r["id"]) for r in registro()}
     if (fuente, ident) in ya:  # incluye los rechazados: no se vuelven a bajar
         return print("ya está en la biblioteca")
-    lista = candidatos(fuente, ident, 50) if fuente == "commons" else candidatos(fuente, "", 3, ident=ident)
+    if fuente == "commons":  # el buscador de Commons falla con paréntesis: buscamos por las palabras del título
+        palabras = re.sub(r"\(.*?\)|^File:|\.\w+$", " ", ident); palabras = re.sub(r"[^\w ]", " ", palabras)
+        lista = candidatos(fuente, " ".join(palabras.split()), 50, audio=ident.lower().endswith(AUDIO))
+    else:
+        lista = candidatos(fuente, "", 3, ident=ident)
     c = next((x for x in lista if x["id"] == ident), None)
     if not c: raise SystemExit("No encontrado o no es vídeo real")
     if c["licencia"] not in LICENCIAS_OK:
@@ -94,6 +105,8 @@ def traer(fuente, ident, etiquetas):
               "atribucion": _atribucion(c), "estado": "pendiente",  # pendiente → aprobado | rechazado (revisión visual)
               "revision": "", "monetizable": True})
     with REG.open("a") as f: f.write(json.dumps(c, ensure_ascii=False) + "\n")
+    if ext in AUDIO:
+        return print("OK (audio)", nombre, c["licencia"], c["autor"])
     hoja = RAIZ / "hojas" / (Path(nombre).stem + ".jpg"); hoja.parent.mkdir(exist_ok=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(CLIPS / nombre), "-vf",
                     f"fps={6 / max(c['duracion'], 1):.3f},scale=480:-1,tile=3x2", "-frames:v", "1", str(hoja)])
@@ -123,8 +136,8 @@ def _atribucion(c):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[:1] == ["buscar"]:
-        for c in candidatos(a[1], a[2], int(a[3]) if len(a) > 3 else 30):
+    if a[:1] in (["buscar"], ["buscar-audio"]):
+        for c in candidatos(a[1], a[2], int(a[3]) if len(a) > 3 else 30, audio=a[0] == "buscar-audio"):
             print(f"{c['id'][:48]:48} {c['duracion']:>3}s {c['ancho']}x{c['alto']}  {c['licencia'][:22]:22} {c['autor'][:20]:20} {c['descripcion'][:60]}")
     elif a[:1] == ["traer"]:
         traer(a[1], a[2], a[3:])

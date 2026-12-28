@@ -373,7 +373,7 @@ async function api(url, req, env) {
     }
     if (fuente === "commons") {
       const p = new URLSearchParams({ action: "query", format: "json", generator: "search", gsrnamespace: "6",
-        gsrlimit: url.searchParams.get("n") || "50", gsrsearch: "filetype:video " + q, prop: "imageinfo",
+        gsrlimit: url.searchParams.get("n") || "50", gsrsearch: "filetype:" + (url.searchParams.get("tipo") === "audio" ? "audio " : "video ") + q, prop: "imageinfo",
         iiprop: "url|size|mime|extmetadata", iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription" });
       const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p, { headers: { "User-Agent": "DOHCPRO-clips/1.0 (Cloudflare Worker; low volume)" } });
       return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
