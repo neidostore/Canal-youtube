@@ -1,0 +1,50 @@
+{
+ "coche_0": {
+  "prompt": "professional automotive photo of a sleek modern mid-engine hypercar, three-quarter front view, car facing right, parked on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, glossy black paint with red accents, sharp details, perfectly round wheels, no badges, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 11
+ },
+ "moto_0": {
+  "prompt": "professional motorsport photo of a modern sport superbike, side three-quarter view, motorcycle facing left, on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, white red and black fairings, no logos, perfectly round wheels, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 111
+ },
+ "coche_1": {
+  "prompt": "professional automotive photo of a sleek modern mid-engine hypercar, three-quarter front view, car facing right, parked on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, glossy black paint with red accents, sharp details, perfectly round wheels, no badges, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 22
+ },
+ "moto_1": {
+  "prompt": "professional motorsport photo of a modern sport superbike, side three-quarter view, motorcycle facing left, on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, white red and black fairings, no logos, perfectly round wheels, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 122
+ },
+ "coche_2": {
+  "prompt": "professional automotive photo of a sleek modern mid-engine hypercar, three-quarter front view, car facing right, parked on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, glossy black paint with red accents, sharp details, perfectly round wheels, no badges, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 33
+ },
+ "moto_2": {
+  "prompt": "professional motorsport photo of a modern sport superbike, side three-quarter view, motorcycle facing left, on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, white red and black fairings, no logos, perfectly round wheels, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 133
+ },
+ "coche_3": {
+  "prompt": "professional automotive photo of a sleek modern mid-engine hypercar, three-quarter front view, car facing right, parked on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, glossy black paint with red accents, sharp details, perfectly round wheels, no badges, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 44
+ },
+ "moto_3": {
+  "prompt": "professional motorsport photo of a modern sport superbike, side three-quarter view, motorcycle facing left, on wet black asphalt in a dark studio, dramatic red rim light and backlight, light haze, deep black background, white red and black fairings, no logos, perfectly round wheels, cinematic, 85mm, high contrast, photorealistic, 8k",
+  "semilla": 144
+ },
+ "taco_0": {
+  "prompt": "macro photo of a glowing car tachometer, needle at the red line, red backlight, carbon fiber dashboard, shallow depth of field, dark, cinematic, photorealistic",
+  "semilla": 7
+ },
+ "taco_1": {
+  "prompt": "macro photo of a glowing car tachometer, needle at the red line, red backlight, carbon fiber dashboard, shallow depth of field, dark, cinematic, photorealistic",
+  "semilla": 8
+ },
+ "motor_0": {
+  "prompt": "close-up photo of a polished high performance car engine with twin camshaft covers, red and carbon fiber details, dark studio, dramatic lighting, photorealistic",
+  "semilla": 9
+ },
+ "motor_1": {
+  "prompt": "close-up photo of a polished high performance car engine with twin camshaft covers, red and carbon fiber details, dark studio, dramatic lighting, photorealistic",
+  "semilla": 10
+ }
+}

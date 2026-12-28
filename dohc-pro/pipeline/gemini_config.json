@@ -1,16 +1,33 @@
 {
   "activado": false,
-  "nota": "Desactivado hasta que el propietario autorice el gasto: según la documentación oficial (28/12/2026) ningún modelo de imagen de Gemini tiene nivel gratuito en la API. Requiere facturación + prepago mínimo (normalmente 5 USD).",
+  "nota": "Desactivado por decisión del propietario (28/12/2026): todo GRATIS. Ningún modelo de imagen de Gemini tiene nivel gratuito en la API. Motor de imágenes: kaggle_img.py (Kaggle, gratis). No activar sin autorización expresa.",
   "api_revision": "2026-05-20",
   "modelo_por_defecto": "gemini-nano-banana-2.1",
   "tam_por_defecto": "1K",
   "limite_imagenes_dia": 40,
   "limite_usd_mes": 5.0,
   "precios_usd": {
-    "gemini-nano-banana-3": {"1K": 0.0336, "2K": 0.0504, "4K": 0.113},
-    "gemini-nano-banana-2.1": {"1K": 0.0336, "2K": 0.0504, "4K": 0.113},
-    "gemini-3.1-flash-lite-image": {"1K": 0.0336},
-    "gemini-3.1-flash-image": {"1K": 0.067, "2K": 0.101, "4K": 0.151},
-    "gemini-3-pro-image": {"2K": 0.134, "4K": 0.24}
+    "gemini-nano-banana-3": {
+      "1K": 0.0336,
+      "2K": 0.0504,
+      "4K": 0.113
+    },
+    "gemini-nano-banana-2.1": {
+      "1K": 0.0336,
+      "2K": 0.0504,
+      "4K": 0.113
+    },
+    "gemini-3.1-flash-lite-image": {
+      "1K": 0.0336
+    },
+    "gemini-3.1-flash-image": {
+      "1K": 0.067,
+      "2K": 0.101,
+      "4K": 0.151
+    },
+    "gemini-3-pro-image": {
+      "2K": 0.134,
+      "4K": 0.24
+    }
   }
 }
