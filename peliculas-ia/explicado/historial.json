@@ -1,102 +1,110 @@
 [
- {
-  "n": 1,
-  "carpeta": "producciones/explicado-001-bolsillo-vaqueros",
-  "tema": "Para qué sirve el bolsillo pequeño de los vaqueros (Levi's, reloj de bolsillo)",
-  "fecha": "2026-12-12",
-  "estado": "programado",
-  "revision_id": 3,
-  "youtube_id": "z1Ut_Mz9HfE",
-  "publicar_en": "2026-12-14T20:00:00+01:00"
- },
- {
-  "n": 2,
-  "carpeta": "producciones/explicado-002-flecha-gasolina",
-  "tema": "La flechita junto al icono de la gasolina indica el lado del depósito (Jim Moylan, Ford, 1986)",
-  "fecha": "2026-12-14",
-  "estado": "programado",
-  "revision_id": 4,
-  "youtube_id": "DVK78Cq8MM8",
-  "publicar_en": "2026-12-16T20:00:00+01:00"
- },
- {
-  "n": 3,
-  "carpeta": "producciones/explicado-003-deja-vu",
-  "tema": "El déjà vu: por qué sentimos que ya hemos vivido algo",
-  "fecha": "2026-12-16",
-  "estado": "programado",
-  "revision_id": 5,
-  "youtube_id": "Ynglv3RC-rY",
-  "publicar_en": "2026-12-18T20:00:00+01:00"
- },
- {
-  "n": 4,
-  "carpeta": "producciones/explicado-004-sin-dormir",
-  "tema": "¿Qué le pasa a tu cuerpo si no duermes 3 días? (prueba nicho cuerpo humano)",
-  "fecha": "2026-12-17",
-  "estado": "programado",
-  "revision_id": 6,
-  "youtube_id": "b6ozI0tbg6o",
-  "publicar_en": "2026-12-21T20:00:00+01:00"
- },
- {
-  "n": 5,
-  "carpeta": "producciones/explicado-005-aguantar-estornudo",
-  "tema": "¿Qué pasa en tu cuerpo si aguantas un estornudo? (casos 2018 y 2023, tímpano, mito de los ojos)",
-  "fecha": "2026-12-18",
-  "estado": "programado",
-  "revision_id": 7,
-  "youtube_id": "u6fcqvTXPfA",
-  "publicar_en": "2026-12-23T20:00:00+01:00"
- },
- {
-  "n": 6,
-  "carpeta": "producciones/explicado-006-sentir-mirada",
-  "tema": "¿Por qué sientes que alguien te mira aunque no lo veas? (visión de reojo, sesgo de mirada, memoria selectiva)",
-  "fecha": "2026-12-21",
-  "estado": "programado",
-  "revision_id": 8,
-  "youtube_id": "nOchc1tpLdE",
-  "publicar_en": "2026-12-25T20:00:00+01:00"
- },
- {
-  "n": 7,
-  "carpeta": "producciones/explicado-007-tragar-chicle",
-  "tema": "¿Qué pasa si te tragas un chicle? (mito de los 7 años, caso 1998)",
-  "fecha": "2026-12-22",
-  "estado": "programado",
-  "revision_id": 9,
-  "youtube_id": "XkmzdPRR_Tk",
-  "publicar_en": "2026-12-22T15:52:00+01:00"
- },
- {
-  "n": 8,
-  "carpeta": "producciones/explicado-008-sacudida-hipnica",
-  "tema": "¿Por qué sentimos que nos caemos al dormirnos? (sacudida hípnica)",
-  "fecha": "2026-12-23",
-  "estado": "programado",
-  "revision_id": 10,
-  "youtube_id": "MzPLAXVa6Y4",
-  "publicar_en": "2026-12-24T20:00:00+01:00"
- },
- {
-  "n": 9,
-  "carpeta": "producciones/explicado-009-rayo",
-  "tema": "¿Qué le pasa a tu cuerpo cuando te cae un rayo?",
-  "fecha": "2026-12-24",
-  "estado": "programado",
-  "revision_id": 11,
-  "youtube_id": "ov9xdDc820s",
-  "publicar_en": "2026-12-26T20:00:00+01:00"
- },
- {
-  "n": 10,
-  "carpeta": "producciones/explicado-010-crujir-nudillos",
-  "tema": "¿Qué pasa si te crujes los nudillos? (ruido y artritis)",
-  "fecha": "2026-12-25",
-  "estado": "programado",
-  "revision_id": 12,
-  "youtube_id": "msRZWUh9DzM",
-  "publicar_en": "2026-12-27T20:00:00+01:00"
- }
+  {
+    "n": 1,
+    "carpeta": "producciones/explicado-001-bolsillo-vaqueros",
+    "tema": "Para qué sirve el bolsillo pequeño de los vaqueros (Levi's, reloj de bolsillo)",
+    "fecha": "2026-12-12",
+    "estado": "programado",
+    "revision_id": 3,
+    "youtube_id": "z1Ut_Mz9HfE",
+    "publicar_en": "2026-12-14T20:00:00+01:00"
+  },
+  {
+    "n": 2,
+    "carpeta": "producciones/explicado-002-flecha-gasolina",
+    "tema": "La flechita junto al icono de la gasolina indica el lado del depósito (Jim Moylan, Ford, 1986)",
+    "fecha": "2026-12-14",
+    "estado": "programado",
+    "revision_id": 4,
+    "youtube_id": "DVK78Cq8MM8",
+    "publicar_en": "2026-12-16T20:00:00+01:00"
+  },
+  {
+    "n": 3,
+    "carpeta": "producciones/explicado-003-deja-vu",
+    "tema": "El déjà vu: por qué sentimos que ya hemos vivido algo",
+    "fecha": "2026-12-16",
+    "estado": "programado",
+    "revision_id": 5,
+    "youtube_id": "Ynglv3RC-rY",
+    "publicar_en": "2026-12-18T20:00:00+01:00"
+  },
+  {
+    "n": 4,
+    "carpeta": "producciones/explicado-004-sin-dormir",
+    "tema": "¿Qué le pasa a tu cuerpo si no duermes 3 días? (prueba nicho cuerpo humano)",
+    "fecha": "2026-12-17",
+    "estado": "programado",
+    "revision_id": 6,
+    "youtube_id": "b6ozI0tbg6o",
+    "publicar_en": "2026-12-21T20:00:00+01:00"
+  },
+  {
+    "n": 5,
+    "carpeta": "producciones/explicado-005-aguantar-estornudo",
+    "tema": "¿Qué pasa en tu cuerpo si aguantas un estornudo? (casos 2018 y 2023, tímpano, mito de los ojos)",
+    "fecha": "2026-12-18",
+    "estado": "programado",
+    "revision_id": 7,
+    "youtube_id": "u6fcqvTXPfA",
+    "publicar_en": "2026-12-23T20:00:00+01:00"
+  },
+  {
+    "n": 6,
+    "carpeta": "producciones/explicado-006-sentir-mirada",
+    "tema": "¿Por qué sientes que alguien te mira aunque no lo veas? (visión de reojo, sesgo de mirada, memoria selectiva)",
+    "fecha": "2026-12-21",
+    "estado": "programado",
+    "revision_id": 8,
+    "youtube_id": "nOchc1tpLdE",
+    "publicar_en": "2026-12-25T20:00:00+01:00"
+  },
+  {
+    "n": 7,
+    "carpeta": "producciones/explicado-007-tragar-chicle",
+    "tema": "¿Qué pasa si te tragas un chicle? (mito de los 7 años, caso 1998)",
+    "fecha": "2026-12-22",
+    "estado": "programado",
+    "revision_id": 9,
+    "youtube_id": "XkmzdPRR_Tk",
+    "publicar_en": "2026-12-22T15:52:00+01:00"
+  },
+  {
+    "n": 8,
+    "carpeta": "producciones/explicado-008-sacudida-hipnica",
+    "tema": "¿Por qué sentimos que nos caemos al dormirnos? (sacudida hípnica)",
+    "fecha": "2026-12-23",
+    "estado": "programado",
+    "revision_id": 10,
+    "youtube_id": "MzPLAXVa6Y4",
+    "publicar_en": "2026-12-24T20:00:00+01:00"
+  },
+  {
+    "n": 9,
+    "carpeta": "producciones/explicado-009-rayo",
+    "tema": "¿Qué le pasa a tu cuerpo cuando te cae un rayo?",
+    "fecha": "2026-12-24",
+    "estado": "programado",
+    "revision_id": 11,
+    "youtube_id": "ov9xdDc820s",
+    "publicar_en": "2026-12-26T20:00:00+01:00"
+  },
+  {
+    "n": 10,
+    "carpeta": "producciones/explicado-010-crujir-nudillos",
+    "tema": "¿Qué pasa si te crujes los nudillos? (ruido y artritis)",
+    "fecha": "2026-12-25",
+    "estado": "programado",
+    "revision_id": 12,
+    "youtube_id": "msRZWUh9DzM",
+    "publicar_en": "2026-12-27T20:00:00+01:00"
+  },
+  {
+    "n": 11,
+    "carpeta": "producciones/explicado-011-oir-tu-nombre",
+    "tema": "¿Por qué creemos oír nuestro nombre cuando nadie nos llama?",
+    "fecha": "2026-12-28",
+    "estado": "en revisión",
+    "revision_id": 13
+  }
 ]
