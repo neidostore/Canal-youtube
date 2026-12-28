@@ -7,14 +7,33 @@
  },
  "planos": [
   {
-   "tipo": "imagen",
-   "img": "motor.jpg",
+   "tipo": "clip",
    "cartel": "4 LETRAS",
-   "texto": "Cuatro letras esconden el secreto de los motores más deportivos."
+   "texto": "Cuatro letras esconden el secreto de los motores más deportivos.",
+   "clips": [
+    {
+     "archivo": "pixabay-20dc93cf7e.mp4",
+     "desde": 1,
+     "x": 0.55
+    },
+    {
+     "archivo": "pixabay-d4c46cea17.mp4",
+     "desde": 2,
+     "x": 0.5
+    }
+   ]
   },
   {
    "tipo": "letras",
-   "texto": "D, O, H, C. Double Overhead Camshaft. En español: doble árbol de levas en cabeza."
+   "texto": "D, O, H, C. Double Overhead Camshaft. En español: doble árbol de levas en cabeza.",
+   "clips": [
+    {
+     "archivo": "pixabay-4a71afd8d2.mp4",
+     "desde": 0,
+     "x": 0.5
+    }
+   ],
+   "oscuro": 0.68
   },
   {
    "tipo": "culata",
@@ -28,19 +47,69 @@
   },
   {
    "tipo": "valvulas",
-   "texto": "Así caben cuatro válvulas por cilindro, en vez de dos. El motor respira mucho mejor."
+   "texto": "Así caben cuatro válvulas por cilindro, en vez de dos. El motor respira mucho mejor.",
+   "clips": [
+    {
+     "archivo": "pixabay-20dc93cf7e.mp4",
+     "desde": 8,
+     "x": 0.6
+    }
+   ],
+   "oscuro": 0.6
   },
   {
-   "tipo": "taco",
-   "texto": "Por eso puede subir más de vueltas y sacar más potencia."
+   "tipo": "clip",
+   "cartel": "+ RPM",
+   "texto": "Por eso puede subir más de vueltas y sacar más potencia.",
+   "clips": [
+    {
+     "archivo": "pixabay-0539db8ed8.mp4",
+     "desde": 2,
+     "x": 0.45
+    },
+    {
+     "archivo": "pixabay-2d261a6e0c.mp4",
+     "desde": 4,
+     "x": 0.55
+    }
+   ]
   },
   {
    "tipo": "anio",
    "texto": "Y no es nuevo: en 1912, el Peugeot L76 de carreras ya combinaba doble árbol de levas y cuatro válvulas por cilindro."
   },
   {
+   "tipo": "clip",
+   "texto": "Hoy lo llevan desde utilitarios hasta superdeportivos y motos de carreras.",
+   "clips": [
+    {
+     "archivo": "pixabay-dc87c13749.mp4",
+     "desde": 0,
+     "x": 0.3
+    },
+    {
+     "archivo": "pixabay-50bb9595eb.mp4",
+     "desde": 1,
+     "x": 0.5
+    },
+    {
+     "archivo": "pixabay-e3e0fabae2.mp4",
+     "desde": 2,
+     "x": 0.5
+    }
+   ]
+  },
+  {
    "tipo": "logo",
-   "texto": "¿Tu coche o tu moto es DOHC? Cuéntamelo en los comentarios."
+   "texto": "¿Tu coche o tu moto es DOHC? Cuéntamelo en los comentarios.",
+   "clips": [
+    {
+     "archivo": "pixabay-f73a5af9af.mp4",
+     "desde": 6,
+     "x": 0.5
+    }
+   ],
+   "oscuro": 0.6
   }
  ],
  "fuentes": [

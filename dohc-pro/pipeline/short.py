@@ -155,6 +155,63 @@ def superficie(nombre):
     return _cache[nombre][0]
 
 
+CLIPS = RAIZ / "biblioteca" / "clips"
+
+
+class Clip:
+    """Lee un clip REAL de la biblioteca ya recortado a 1080x1920 (vertical), cuadro a cuadro."""
+    def __init__(self, nombre, desde=0.0, x=0.5, vel=1.0):
+        vf = (f"setpts=PTS/{vel},crop=ih*9/16:ih:(iw-ih*9/16)*{x}:0,scale={W}:{H}:flags=lanczos,fps={FPS},"
+              "eq=contrast=1.08:saturation=1.12")
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(desde), "-i", str(CLIPS / nombre), "-an",
+                                   "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgra", "-"], stdout=subprocess.PIPE)
+        self.ult = None
+
+    def cuadro(self):
+        b = self.p.stdout.read(W * H * 4)
+        if len(b) == W * H * 4: self.ult = bytearray(b)
+        if self.ult is None: self.ult = bytearray(W * H * 4)
+        return cairo.ImageSurface.create_for_data(self.ult, cairo.FORMAT_ARGB32, W, H, W * 4)
+
+    def cerrar(self):
+        self.p.kill()
+
+
+_lectores = {}
+
+
+def clip_de(pl, tl, dur):
+    """Un plano puede llevar varios clips seguidos: pl["clips"] = [{"archivo", "desde", "x", "vel"}, ...]."""
+    cs = pl["clips"]; i = min(int(tl / dur * len(cs)), len(cs) - 1)
+    clave = (id(pl), i)
+    if clave not in _lectores:
+        for k in list(_lectores): _lectores.pop(k).cerrar()
+        c = cs[i]; _lectores[clave] = Clip(c["archivo"], c.get("desde", 0), c.get("x", 0.5), c.get("vel", 1.0))
+    return _lectores[clave].cuadro(), i > 0 and (tl - i * dur / len(cs)) < 0.1
+
+
+def video_real(ctx, pl, tl, dur, oscuro=0.0):
+    sup, corte = clip_de(pl, tl, dur)
+    k = 1.0 + 0.06 * tl / max(dur, 0.1)  # empuje suave de cámara
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2)
+    ctx.set_source_surface(sup, 0, 0); ctx.paint(); ctx.restore()
+    lg = cairo.LinearGradient(0, 0, 0, H)
+    lg.add_color_stop_rgba(0, 0, 0, 0, 0.45); lg.add_color_stop_rgba(0.35, 0, 0, 0, 0.0)
+    lg.add_color_stop_rgba(0.65, 0, 0, 0, 0.3); lg.add_color_stop_rgba(1, 0, 0, 0, 0.85)
+    ctx.set_source(lg); ctx.paint()
+    if oscuro: ctx.set_source_rgba(0.02, 0.02, 0.03, oscuro); ctx.paint()
+    if corte: ctx.set_source_rgba(1, 1, 1, 0.35); ctx.paint()
+
+
+def cartel(ctx, txt, tl, y=520):
+    a = rebote(tl / 0.35)
+    ctx.save(); ctx.translate(W / 2, y); ctx.scale(max(a, 1e-3), max(a, 1e-3)); ctx.rotate(-0.06)
+    fuente(ctx, FG, 170); e = ctx.text_extents(txt)
+    ctx.rectangle(-e.x_advance / 2 - 40, -150, e.x_advance + 80, 200); ctx.set_source_rgb(*ROJO); ctx.fill()
+    texto(ctx, txt, 0, 0, 170, BLANCO, borde=0)
+    ctx.restore()
+
+
 def fondo(ctx, tl):
     ctx.set_source_rgb(*NEGRO); ctx.paint()
     # fibra de carbono
@@ -378,8 +435,12 @@ def cuadro(T):
     tipo = pl["tipo"]
     if tipo == "imagen":
         imagen_kb(ctx, pl["img"], tl, dur, pl.get("cartel"))
+    elif tipo == "clip":
+        video_real(ctx, pl, tl, dur)
+        if pl.get("cartel"): cartel(ctx, pl["cartel"], tl)
     else:
-        fondo(ctx, T)
+        if pl.get("clips"): video_real(ctx, pl, tl, dur, oscuro=pl.get("oscuro", 0.62))
+        else: fondo(ctx, T)
         {"letras": lambda: letras(ctx, tl, pl), "culata": lambda: culata(ctx, tl, pl.get("foco")),
          "valvulas": lambda: valvulas(ctx, tl, pl), "taco": lambda: taco(ctx, tl, dur),
          "anio": lambda: anio(ctx, tl, pl), "logo": lambda: logo(ctx, tl)}[tipo]()
