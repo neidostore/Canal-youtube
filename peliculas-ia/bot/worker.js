@@ -367,6 +367,7 @@ async function api(url, req, env) {
       if (!env.PIXABAY_KEY) return json({ error: "falta PIXABAY_KEY" }, 409);
       const p = new URLSearchParams({ key: env.PIXABAY_KEY, q, per_page: url.searchParams.get("n") || "50",
         page: url.searchParams.get("pagina") || "1", safesearch: "true", order: url.searchParams.get("orden") || "popular" });
+      if (url.searchParams.get("id")) { p.set("id", url.searchParams.get("id")); p.delete("q"); }
       const r = await fetch("https://pixabay.com/api/videos/?" + p, { cf: { cacheTtl: 86400, cacheEverything: true } });
       return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
     }
