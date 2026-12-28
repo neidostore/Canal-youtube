@@ -15,3 +15,8 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 - Imágenes IA: nunca presentadas como fotos reales; sin logotipos de fabricantes inventados; si un modelo concreto sale mal, usar foto/vídeo real con licencia.
 - Tipografías: Google Fonts (licencia OFL) en `marca/fuentes/`.
 - Colores: negro #0A0A0C, rojo #E1121E, blanco metálico #EEF0F3, gris titanio #80848A.
+
+## Canal (28/12/2026)
+- ✅ Nombre: DOHC PRO (cambiado por el propietario). ✅ Banner, marca de agua, descripción, palabras clave, país ES (puestos por API).
+- ⏳ Foto de perfil: la sube el propietario (`marca/final/perfil_800.png`).
+- ⏳ @usuario sigue siendo @neidostudio: YouTube bloquea el cambio 14 días (hasta ~11/01/2027). Objetivo: @dohcpro (libre el 28/12; alternativas @dohc_pro, @dohcprotv).
