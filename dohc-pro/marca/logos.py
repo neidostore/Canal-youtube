@@ -211,3 +211,59 @@ if __name__ == "__main__":
         hoja.paste(a, (x + 690, y - 10), mk)
     hoja.save(os.path.join(OUT, "hoja_logos.png"))
     print("ok")
+
+
+# ---------- E · Emblema tacómetro (lo que pidió el propietario: tacómetro + DOHC PRO, carbono, rojo y plata)
+def logo_E(w=1000, h=1000):
+    W, H = w * S, h * S
+    im = Image.new("RGBA", (W, H), NEGRO + (255,))
+    cx, cy, R = W // 2, H // 2, 460 * S
+    # disco de carbono con aro plateado
+    disco = fondo(W, H).convert("RGBA")
+    mk = Image.new("L", (W, H), 0); ImageDraw.Draw(mk).ellipse([cx - R, cy - R, cx + R, cy + R], fill=255)
+    im.paste(disco, (0, 0), mk)
+    aro = Image.new("L", (W, H), 0); da = ImageDraw.Draw(aro)
+    da.ellipse([cx - R, cy - R, cx + R, cy + R], outline=255, width=26 * S)
+    im.alpha_composite(metal(aro))
+    d = ImageDraw.Draw(im)
+    r = R - 55 * S
+    a0, a1, roja = 140, 400, 330
+    for i in range(0, 41):
+        ang = a0 + (a1 - a0) * i / 40
+        a = math.radians(ang)
+        mayor = i % 5 == 0
+        largo = (55 if mayor else 28) * S
+        col = ROJO if ang >= roja else (205, 208, 214)
+        d.line([cx + (r - largo) * math.cos(a), cy + (r - largo) * math.sin(a), cx + r * math.cos(a), cy + r * math.sin(a)],
+               fill=col, width=(9 if mayor else 4) * S)
+    d.arc([cx - r - 12 * S, cy - r - 12 * S, cx + r + 12 * S, cy + r + 12 * S], roja, a1, fill=ROJO, width=12 * S)
+    # números 1-8
+    fn = fuente("ChakraPetch-Bold.ttf", 40)
+    for k in range(1, 8):
+        ang = math.radians(a0 + (a1 - a0) * k / 8)
+        rn = r - 95 * S
+        d.text((cx + rn * math.cos(ang), cy + rn * math.sin(ang)), str(k), font=fn,
+               fill=ROJO if a0 + (a1 - a0) * k / 8 >= roja else (190, 194, 200), anchor="mm")
+    # aguja roja con brillo apuntando a la zona roja
+    ang = math.radians(352)
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
+    px, py = cx + (r - 40 * S) * math.cos(ang), cy + (r - 40 * S) * math.sin(ang)
+    perp = ang + math.pi / 2
+    dc.polygon([(px, py), (cx + 16 * S * math.cos(perp), cy + 16 * S * math.sin(perp)),
+                (cx - 16 * S * math.cos(perp), cy - 16 * S * math.sin(perp))], fill=ROJO + (255,))
+    im.alpha_composite(brillo(capa, ROJO, 14 * S)); im.alpha_composite(capa)
+    d = ImageDraw.Draw(im)
+    d.ellipse([cx - 40 * S, cy - 40 * S, cx + 40 * S, cy + 40 * S], fill=(25, 25, 28), outline=(150, 154, 160), width=6 * S)
+    # DOHC plateado + placa PRO roja, en la mitad inferior (como la pantalla de un cuadro)
+    f = fuente("RussoOne-Regular.ttf", 165)
+    m = texto_mask((W, H), (cx, cy + 165 * S), "DOHC", f, "mm")
+    c = metal(m)
+    sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sombra.putalpha(ImageChops.offset(m, 5 * S, 7 * S).point(lambda v: v * 0.9))
+    im.alpha_composite(sombra); im.alpha_composite(c)
+    d = ImageDraw.Draw(im)
+    fp = fuente("Kanit-BlackItalic.ttf", 80)
+    bw, bh, k = 210 * S, 86 * S, 20 * S
+    y1 = cy + 255 * S
+    d.polygon([(cx - bw / 2 + k, y1), (cx + bw / 2 + k, y1), (cx + bw / 2 - k, y1 + bh), (cx - bw / 2 - k, y1 + bh)], fill=ROJO)
+    d.text((cx, y1 + bh / 2 + 3 * S), "PRO", font=fp, fill=BLANCO, anchor="mm")
+    return guardar(im.convert("RGB"), "logo_E.png")
