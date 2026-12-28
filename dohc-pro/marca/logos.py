@@ -310,9 +310,9 @@ def rojo_bisel(mask):
 
 
 # ---------- F · Racing (inspirado en la referencia del propietario: rótulo rojo biselado + franja de cuadros + barra blanca)
-def logo_F(w=1600, h=900, con_fondo=True, tacometro=True):
+def logo_F(w=1600, h=900, con_fondo=True, tacometro=True, color_fondo=NEGRO, guardar_png=True):
     W, H = w * S, h * S
-    im = (asfalto(W, H) if con_fondo else Image.new("RGB", (W, H), NEGRO)).convert("RGBA")
+    im = (asfalto(W, H) if con_fondo else Image.new("RGB", (W, H), color_fondo)).convert("RGBA")
     f = fuente("Kanit-BlackItalic.ttf", 300)
     m = texto_mask((W, H), (W // 2 + 20 * S, H // 2 + 10 * S), "DOHC", f, "mm")
     m = inclinar(m, -0.12)
@@ -374,4 +374,6 @@ def logo_F(w=1600, h=900, con_fondo=True, tacometro=True):
     d.polygon([(xb + k + 18 * S, y1), (xb + k + 40 * S, y1), (xb + 22 * S, y2), (xb + 0 * S, y2)], fill=ROJO)
     fp = fuente("Michroma-Regular.ttf", 78)
     d.text(((xbar + xb + k) / 2, (y1 + y2) / 2 + 2 * S), "P R O", font=fp, fill=NEGRO, anchor="mm")
+    if not guardar_png:
+        return im.convert("RGB").resize((W // S, H // S), Image.LANCZOS)
     return guardar(im.convert("RGB"), "logo_F.png")
