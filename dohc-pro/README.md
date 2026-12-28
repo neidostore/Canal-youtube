@@ -24,6 +24,8 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 
 ## Regla de contenido (28/12/2026, del propietario)
 - **A partir de ahora, vídeos con IMÁGENES REALES**: carreras, pruebas de motores, motos y coches. La animación técnica solo como apoyo puntual.
+- **Formato estrella: REPORTAJES DE MOTORES.** Mezcla permitida: vídeo y sonido reales con licencia + imágenes nuestras + imágenes creadas por IA como APOYO.
+  **Debe prevalecer lo original, auténtico y verdadero**: la mayor parte del tiempo en pantalla es material real; lo de IA es puntual, nunca se presenta como foto o vídeo real de un modelo concreto (se rotula «Recreación» cuando pueda confundirse) y los datos van siempre contrastados con fuentes.
 - Toda imagen y sonido sale de `biblioteca/registro.jsonl` (fuente, autor, licencia y revisión visual aprobada). Nada generado por IA como imagen principal.
 
 ## Publicados
