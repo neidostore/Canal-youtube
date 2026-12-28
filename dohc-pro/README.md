@@ -20,3 +20,11 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 - ✅ Nombre: DOHC PRO (cambiado por el propietario). ✅ Banner, marca de agua, descripción, palabras clave, país ES (puestos por API).
 - ⏳ Foto de perfil: la sube el propietario (`marca/final/perfil_800.png`).
 - ⏳ @usuario sigue siendo @neidostudio: YouTube bloquea el cambio 14 días (hasta ~11/01/2027). Objetivo: @dohcpro (libre el 28/12; alternativas @dohc_pro, @dohcprotv).
+
+
+## Regla de contenido (28/12/2026, del propietario)
+- **A partir de ahora, vídeos con IMÁGENES REALES**: carreras, pruebas de motores, motos y coches. La animación técnica solo como apoyo puntual.
+- Toda imagen y sonido sale de `biblioteca/registro.jsonl` (fuente, autor, licencia y revisión visual aprobada). Nada generado por IA como imagen principal.
+
+## Publicados
+- 28/12/2026 · Short 001 «¿Qué significa DOHC?» · https://youtube.com/shorts/r0zoL6EMBDg · programado 19:00 (Madrid)
