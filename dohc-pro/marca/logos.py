@@ -267,3 +267,111 @@ def logo_E(w=1000, h=1000):
     d.polygon([(cx - bw / 2 + k, y1), (cx + bw / 2 + k, y1), (cx + bw / 2 - k, y1 + bh), (cx - bw / 2 - k, y1 + bh)], fill=ROJO)
     d.text((cx, y1 + bh / 2 + 3 * S), "PRO", font=fp, fill=BLANCO, anchor="mm")
     return guardar(im.convert("RGB"), "logo_E.png")
+
+
+def asfalto(W, H, semilla=3):
+    """Fondo de asfalto oscuro con grano (generado por programa)."""
+    import random
+    random.seed(semilla)
+    ruido = Image.effect_noise((W // 2, H // 2), 40).resize((W, H), Image.BICUBIC)
+    base = Image.new("RGB", (W, H), (14, 14, 16))
+    tex = Image.merge("RGB", [ruido.point(lambda v: int(v * 0.16))] * 3)
+    im = ImageChops.add(base, tex)
+    fino = Image.effect_noise((W, H), 60).point(lambda v: int(v * 0.06))
+    im = ImageChops.add(im, Image.merge("RGB", [fino] * 3))
+    v = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(v).ellipse([-W * 0.15, -H * 0.4, W * 1.15, H * 1.4], fill=255)
+    v = v.filter(ImageFilter.GaussianBlur(W // 7))
+    return Image.composite(im, Image.new("RGB", (W, H), (4, 4, 5)), v)
+
+
+def rojo_bisel(mask):
+    """Rojo con degradado y bisel (claro arriba, oscuro abajo) + filo plateado."""
+    w, h = mask.size
+    x0, y0, x1, y1 = mask.getbbox()
+    g = Image.new("RGB", (1, h))
+    for y in range(h):
+        t = min(1, max(0, (y - y0) / max(1, y1 - y0)))
+        if t < 0.48:
+            c = (int(255 - 20 * t), int(70 - 90 * t), int(70 - 80 * t))
+        else:
+            k = (t - 0.48) / 0.52
+            c = (int(200 - 60 * k), int(18 - 10 * k), int(26 - 12 * k))
+        g.putpixel((0, y), tuple(max(0, v) for v in c))
+    g = g.resize((w, h))
+    capa = Image.new("RGBA", (w, h), (0, 0, 0, 0)); capa.paste(g, (0, 0), mask)
+    # brillo diagonal (reflejo)
+    ref = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(ref).polygon([(x0, y0), (x0 + (x1 - x0) * 0.55, y0), (x0 + (x1 - x0) * 0.35, y0 + (y1 - y0) * 0.42), (x0, y0 + (y1 - y0) * 0.42)], fill=60)
+    ref = ImageChops.multiply(ref, mask)
+    blanco = Image.new("RGBA", (w, h), (255, 255, 255, 0)); blanco.putalpha(ref)
+    capa.alpha_composite(blanco)
+    return capa
+
+
+# ---------- F · Racing (inspirado en la referencia del propietario: rótulo rojo biselado + franja de cuadros + barra blanca)
+def logo_F(w=1600, h=900, con_fondo=True, tacometro=True):
+    W, H = w * S, h * S
+    im = (asfalto(W, H) if con_fondo else Image.new("RGB", (W, H), NEGRO)).convert("RGBA")
+    f = fuente("Kanit-BlackItalic.ttf", 300)
+    m = texto_mask((W, H), (W // 2 + 20 * S, H // 2 + 10 * S), "DOHC", f, "mm")
+    m = inclinar(m, -0.12)
+    filo = m.filter(ImageFilter.MaxFilter(9))  # contorno plateado
+    if tacometro:
+        tb = filo.getbbox()
+        cx, cy = (tb[0] + tb[2]) / 2, tb[3] - 10 * S
+        r = (tb[2] - tb[0]) / 2 + 70 * S
+        d0 = ImageDraw.Draw(im)
+        a0, a1, roja = 190, 350, 300
+        n = 32
+        for i in range(n + 1):
+            ang = a0 + (a1 - a0) * i / n
+            a = math.radians(ang)
+            mayor = i % 4 == 0
+            largo = (62 if mayor else 30) * S
+            col = ROJO if ang >= roja else (175, 179, 186)
+            d0.line([cx + (r - largo) * math.cos(a), cy + (r - largo) * math.sin(a), cx + r * math.cos(a), cy + r * math.sin(a)],
+                    fill=col, width=(10 if mayor else 5) * S)
+        caja = [cx - r - 16 * S, cy - r - 16 * S, cx + r + 16 * S, cy + r + 16 * S]
+        d0.arc(caja, a0, roja, fill=(90, 92, 98), width=7 * S)
+        d0.arc(caja, roja, a1, fill=ROJO, width=16 * S)
+        fn = fuente("ChakraPetch-Bold.ttf", 44)
+        for k in range(1, 9):
+            ang = a0 + (a1 - a0) * k / 8
+            if k in (1, 7, 8): continue
+            rn = r - 105 * S
+            d0.text((cx + rn * math.cos(math.radians(ang)), cy + rn * math.sin(math.radians(ang))), str(k), font=fn,
+                    fill=ROJO if ang >= roja else (175, 179, 186), anchor="mm")
+        # aguja roja con brillo hacia la zona roja (queda detrás del rótulo)
+        ang = math.radians(322)
+        ag = Image.new("RGBA", (W, H), (0, 0, 0, 0)); da = ImageDraw.Draw(ag)
+        px, py = cx + (r - 30 * S) * math.cos(ang), cy + (r - 30 * S) * math.sin(ang)
+        pp = ang + math.pi / 2
+        da.polygon([(px, py), (cx + 26 * S * math.cos(pp), cy + 26 * S * math.sin(pp)), (cx - 26 * S * math.cos(pp), cy - 26 * S * math.sin(pp))], fill=ROJO + (255,))
+        im.alpha_composite(brillo(ag, ROJO, 16 * S)); im.alpha_composite(ag)
+    im.alpha_composite(brillo(metal(filo), ROJO, 26 * S))
+    sombra = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sombra.putalpha(ImageChops.offset(filo, 8 * S, 10 * S).point(lambda v: int(v * .85)))
+    im.alpha_composite(sombra)
+    im.alpha_composite(metal(filo))
+    im.alpha_composite(rojo_bisel(m))
+    bb = filo.getbbox()
+    d = ImageDraw.Draw(im)
+    # franja: cuadros a la izquierda que se convierten en barra blanca inclinada con PRO
+    y1 = bb[3] + 22 * S; y2 = y1 + 110 * S; k = 30 * S
+    xa, xb = bb[0] - 10 * S, bb[2] - 20 * S
+    cuad = 55 * S
+    xc = xa
+    fila = 0
+    ncol = 5
+    for c in range(ncol):
+        for r in range(2):
+            if (c + r) % 2 == 0:
+                yy1 = y1 + r * cuad; yy2 = yy1 + cuad
+                sx1 = xc + c * cuad + k * (1 - (yy1 - y1) / (y2 - y1)); sx2 = sx1 + cuad
+                d.polygon([(sx1, yy1), (sx2, yy1), (sx2 - k * cuad / (y2 - y1), yy2), (sx1 - k * cuad / (y2 - y1), yy2)], fill=BLANCO)
+    xbar = xa + ncol * cuad + 25 * S
+    d.polygon([(xbar + k, y1), (xb + k, y1), (xb, y2), (xbar, y2)], fill=BLANCO)
+    d.polygon([(xb + k + 18 * S, y1), (xb + k + 40 * S, y1), (xb + 22 * S, y2), (xb + 0 * S, y2)], fill=ROJO)
+    fp = fuente("Michroma-Regular.ttf", 78)
+    d.text(((xbar + xb + k) / 2, (y1 + y2) / 2 + 2 * S), "P R O", font=fp, fill=NEGRO, anchor="mm")
+    return guardar(im.convert("RGB"), "logo_F.png")
