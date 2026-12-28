@@ -1,0 +1,21 @@
+{
+ "titulo_interno": "¿Qué significa DOHC?",
+ "voz": {"nombre": "es-ES-AlvaroNeural", "tono": "-8%", "velocidad": "+6%"},
+ "planos": [
+  {"tipo": "imagen", "img": "motor.jpg", "cartel": "4 LETRAS", "texto": "Cuatro letras esconden el secreto de los motores más deportivos."},
+  {"tipo": "letras", "texto": "D, O, H, C. Double Overhead Camshaft. En español: doble árbol de levas en cabeza."},
+  {"tipo": "culata", "foco": "admision", "texto": "Arriba del motor giran dos ejes. Uno abre las válvulas de admisión, por donde entra el aire."},
+  {"tipo": "culata", "foco": "escape", "texto": "Y el otro abre las de escape, por donde salen los gases."},
+  {"tipo": "valvulas", "texto": "Así caben cuatro válvulas por cilindro, en vez de dos. El motor respira mucho mejor."},
+  {"tipo": "taco", "texto": "Por eso puede subir más de vueltas y sacar más potencia."},
+  {"tipo": "anio", "texto": "Y no es nuevo: en 1912, el Peugeot L76 de carreras ya combinaba doble árbol de levas y cuatro válvulas por cilindro."},
+  {"tipo": "logo", "texto": "¿Tu coche o tu moto es DOHC? Cuéntamelo en los comentarios."}
+ ],
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Overhead_camshaft_engine",
+  "https://jalopnik.com/heres-what-dohc-means-and-why-it-matters-1823401676",
+  "https://www.whichcar.com.au/advice/what-does-dohc-mean",
+  "https://en.wikipedia.org/wiki/Ernest_Henry_(engineer)",
+  "https://www.motorsportmagazine.com/articles/history/genesis-of-the-modern-combustion-engine-peugeots-1912-14-grand-prix-cars"
+ ]
+}

@@ -205,7 +205,7 @@ async function botonDecision(q, env) {
   }
   if (accion === "nada") return decir(env, "De acuerdo, sigue pendiente.");
   if (accion === "cambios") {
-    e.ajustes.esperando_decision = id; await guardar(env, e);
+    e.ajustes.esperando_decision = id; e.ajustes.esperando_cambios = null; await guardar(env, e);
     return decir(env, `✏️ ¿Qué quieres cambiar de <b>${esc(d.titulo)}</b>? Escríbemelo o mándame un audio.`);
   }
   const respuesta = accion === "publicar_ok" ? "publicar" : accion;
@@ -232,7 +232,7 @@ async function botonPulsado(q, env) {
     return decir(env, `✅ <b>${esc(rev.titulo)}</b> aprobado. En la próxima pasada lo programo en YouTube y te confirmo el día y la hora.`);
   }
   if (accion === "cambios") {
-    await poner("cambios", { esperando_cambios: id });
+    await poner("cambios", { esperando_cambios: id, esperando_decision: null });
     return decir(env, `✏️ ¿Qué quieres cambiar de <b>${esc(rev.titulo)}</b>?\nEscríbemelo o mándame un audio.`);
   }
   if (accion === "descartar") {
