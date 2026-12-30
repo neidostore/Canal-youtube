@@ -85,6 +85,7 @@ def transcribir(audio):
 def subir_youtube(video, datos_json, fecha_iso, canal=None):
     """Sube el vídeo en PRIVADO con publicación programada (status.publishAt). Necesita googleapis permitido en la red."""
     datos = json.loads(Path(datos_json).read_text())
+    canal = canal or CONFIG.get("canal_youtube")  # por defecto, el canal DOHC PRO nuevo
     token = peticion("youtube-token" + (f"?canal={canal}" if canal else ""))
     if not token.get("access_token"):
         sys.exit(f"Sin token de YouTube: {token}")
