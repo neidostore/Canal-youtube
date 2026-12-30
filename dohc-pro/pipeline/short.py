@@ -267,9 +267,10 @@ def foto_real(ctx, pl, tl, dur):
     if pl.get("ficha"):  # rótulo con el modelo y el dato del motor
         a = rebote(tl / 0.35); f1, f2 = pl["ficha"]
         ctx.save(); ctx.translate(W / 2, 300); ctx.scale(max(a, 1e-3), max(a, 1e-3)); ctx.rotate(-0.04)
-        fuente(ctx, FG, 92); e = ctx.text_extents(f1); ancho = max(e.x_advance, 300) + 70
+        fuente(ctx, FG, 92); e = ctx.text_extents(f1); t1 = 92 * min(1.0, 930 / max(e.x_advance, 1))
+        fuente(ctx, FG, t1); ancho = max(ctx.text_extents(f1).x_advance, 300) + 70
         ctx.rectangle(-ancho / 2, -88, ancho, 118); ctx.set_source_rgb(*ROJO); ctx.fill()
-        texto(ctx, f1, 0, 0, 92, BLANCO, borde=0)
+        texto(ctx, f1, 0, -(92 - t1) * 0.35, t1, BLANCO, borde=0)
         fuente(ctx, FS, 50, cursiva=False); e2 = ctx.text_extents(f2); a2 = e2.x_advance + 50
         ctx.rectangle(-a2 / 2, 40, a2, 70); ctx.set_source_rgb(0.04, 0.04, 0.05); ctx.fill()
         texto(ctx, f2, 0, 92, 50, BLANCO, fam=FS, borde=0, cursiva=False)
