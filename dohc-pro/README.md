@@ -30,3 +30,9 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 
 ## Publicados
 - 28/12/2026 · Short 001 «¿Qué significa DOHC?» · https://youtube.com/shorts/r0zoL6EMBDg · programado 19:00 (Madrid)
+
+## Canal de prueba / posible definitivo (30/12/2026)
+- Canal nuevo **DOHC PRO** (cuenta de marca de neidostore): UC99XZwwqOmL-9ryUKAsOy-w · **@dohcpro** · conexión del bot `canal=prueba`.
+- Motivo: el canal antiguo (UCk-Xzf0pmSA8_FOOcTwV0yA) dejó el Short 001 en 3 visualizaciones en 41 h.
+- Prueba: el mismo Short 001 subido al canal nuevo (https://youtube.com/shorts/-ju6I2PNeRw, publicado 30/12 14:12 UTC). Comparar a las 24-48 h.
+- Marca aplicada por API: banner B, descripción, palabras clave, país, marca de agua. Foto de perfil: la pone el propietario (la API no lo permite).
