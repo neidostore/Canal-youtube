@@ -352,7 +352,10 @@ async function api(url, req, env) {
   // Token de acceso de YouTube (lo genera el bot con los secretos; Claude nunca ve el refresh token)
   if (ruta === "youtube-token") {
     const yt = (await env.KV.get("youtube", "json")) || {};
-    const cid = env.YT_CLIENT_ID || yt.client_id, csec = env.YT_CLIENT_SECRET || yt.client_secret, rt = env.YT_REFRESH_TOKEN || yt.refresh_token;
+    const extra = url.searchParams.get("canal") ? await env.KV.get("youtube:" + url.searchParams.get("canal"), "json") : null;
+    if (url.searchParams.get("canal") && !extra) return json({ error: "ese canal todavía no está conectado" }, 409);
+    const cid = env.YT_CLIENT_ID || yt.client_id, csec = env.YT_CLIENT_SECRET || yt.client_secret,
+      rt = extra ? extra.refresh_token : (env.YT_REFRESH_TOKEN || yt.refresh_token);
     if (!rt) return json({ error: "YouTube todavía no está configurado" }, 409);
     const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ client_id: cid, client_secret: csec, refresh_token: rt, grant_type: "refresh_token" }) });
@@ -408,10 +411,14 @@ async function configurarYouTube(url, req, env) {
     await env.KV.put("youtube", JSON.stringify({ ...previo, client_id: cid, client_secret: csec }));
     const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     auth.search = new URLSearchParams({ client_id: cid, redirect_uri: redirect, response_type: "code", scope: ALCANCES,
-      access_type: "offline", prompt: "consent select_account", include_granted_scopes: "true", state: t }).toString();
+      access_type: "offline", prompt: "consent select_account", include_granted_scopes: "true",
+      state: t + (url.searchParams.get("canal") ? "|" + url.searchParams.get("canal") : "") }).toString();
     return Response.redirect(auth.toString(), 302);
   }
   const previo = (await env.KV.get("youtube", "json")) || {};
+  if (previo.client_id && url.searchParams.get("canal")) return pagina(`<h1>📺 Conectar el canal NUEVO</h1>
+<p>Pulsa el botón. Google te pedirá elegir cuenta: elige <b>neidostore@gmail.com</b> y, si te pregunta qué canal, elige el <b>canal nuevo</b> (no DOHC PRO). Si sale "Google no ha verificado esta aplicación", pulsa <b>Avanzado</b> → <b>Ir a … (no seguro)</b>: la aplicación es tuya.</p>
+<form method="post"><button type="submit">Conectar el canal nuevo →</button></form>`);
   if (previo.client_id) return pagina(`<h1>🎬 Reconectar Neido Studio con Google</h1>
 <p>Permisos: YouTube (subir, leer y comentarios), estadísticas y Colab. Los datos de Google ya están guardados. Pulsa el botón y, cuando Google te pregunte, elige la cuenta <b>neidostore@gmail.com</b> (la del canal Neido Studio).</p>
 <form method="post"><button type="submit">Conectar con YouTube →</button></form>
@@ -425,7 +432,7 @@ async function configurarYouTube(url, req, env) {
 }
 
 async function callbackYouTube(url, env) {
-  const t = url.searchParams.get("state");
+  const [t, canalExtra] = (url.searchParams.get("state") || "").split("|");
   if (!t || t !== (await env.KV.get("config_token"))) return pagina(`<h1 class="mal">Enlace caducado</h1><p>Pídele a Claude un enlace nuevo.</p>`);
   if (url.searchParams.get("error")) return pagina(`<h1 class="mal">No se ha autorizado</h1><p>Google dice: ${esc(url.searchParams.get("error"))}. Puedes volver a intentarlo con el mismo enlace.</p>`);
   const yt = (await env.KV.get("youtube", "json")) || {};
@@ -436,7 +443,10 @@ async function callbackYouTube(url, env) {
   // canal autorizado
   const c = await (await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${r.access_token}` } })).json();
   const canal = c.items?.[0]?.snippet?.title || "(sin canal)";
-  await env.KV.put("youtube", JSON.stringify({ ...yt, refresh_token: r.refresh_token, canal, canal_id: c.items?.[0]?.id || null, conectado: new Date().toISOString() }));
+  const datos = { refresh_token: r.refresh_token, canal, canal_id: c.items?.[0]?.id || null, conectado: new Date().toISOString() };
+  // canal adicional (p. ej. "prueba"): se guarda aparte y NO toca la conexión del canal principal
+  if (canalExtra) await env.KV.put("youtube:" + canalExtra, JSON.stringify(datos));
+  else await env.KV.put("youtube", JSON.stringify({ ...yt, ...datos }));
   await env.KV.delete("config_token");
   if (env.OWNER || (await leer(env)).ajustes.dueno) { env.OWNER = env.OWNER || (await leer(env)).ajustes.dueno; await decir(env, `📺 YouTube conectado al canal <b>${esc(canal)}</b>.`); }
   return pagina(`<h1 class="ok">✅ YouTube conectado</h1><p>Canal autorizado: <b>${esc(canal)}</b></p><p>Ya puedes cerrar esta página y volver con Claude.</p>`);

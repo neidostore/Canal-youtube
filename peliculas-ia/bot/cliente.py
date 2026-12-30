@@ -11,7 +11,7 @@ Uso:
   python3 cliente.py transcribir <audio>               # audio → texto (faster-whisper, en local)
   python3 cliente.py actualizar '<json>'               # marca cambios/ideas, cambia estado, avisa
   python3 cliente.py mensaje "<texto>"                 # mensaje libre al dueño
-  python3 cliente.py subir <video.mp4> <datos.json> <fecha_iso>   # sube a YouTube (privado + publicación programada)
+  python3 cliente.py subir <video.mp4> <datos.json> <fecha_iso> [canal]   # sube a YouTube (privado + publicación programada); canal = conexión extra (p. ej. "prueba")
 
 datos.json: {"id": opcional (nueva versión), "tipo": "pelicula"|"short", "titulo", "descripcion", "etiquetas": [...], "nota": opcional}
 """
@@ -82,10 +82,10 @@ def transcribir(audio):
     print(" ".join(s.text.strip() for s in segs))
 
 
-def subir_youtube(video, datos_json, fecha_iso):
+def subir_youtube(video, datos_json, fecha_iso, canal=None):
     """Sube el vídeo en PRIVADO con publicación programada (status.publishAt). Necesita googleapis permitido en la red."""
     datos = json.loads(Path(datos_json).read_text())
-    token = peticion("youtube-token")
+    token = peticion("youtube-token" + (f"?canal={canal}" if canal else ""))
     if not token.get("access_token"):
         sys.exit(f"Sin token de YouTube: {token}")
     meta = {"snippet": {"title": datos["titulo"][:100], "description": datos["descripcion"], "tags": datos.get("etiquetas", []),
@@ -116,5 +116,5 @@ if __name__ == "__main__":
     elif a[0] == "transcribir": transcribir(a[1])
     elif a[0] == "actualizar": print(peticion("actualizar", json.loads(a[1])))
     elif a[0] == "mensaje": print(peticion("mensaje", {"texto": a[1]}))
-    elif a[0] == "subir": subir_youtube(a[1], a[2], a[3])
+    elif a[0] == "subir": subir_youtube(a[1], a[2], a[3], a[4] if len(a) > 4 else None)
     else: sys.exit(__doc__)
