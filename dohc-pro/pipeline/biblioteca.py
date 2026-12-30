@@ -10,6 +10,7 @@ Uso:
   python3 biblioteca.py traer pixabay <id> [etiquetas...]   # descarga y registra un clip
   python3 biblioteca.py traer commons "File:Nombre.webm" [etiquetas...]
   python3 biblioteca.py revisar <archivo> aprobado|rechazado <motivo>   # revisión visual obligatoria
+  python3 biblioteca.py fotos "Lamborghini Aventador" etiquetas...   # fotos reales del MODELO exacto (categoría de Commons)
   python3 biblioteca.py lista                               # registro completo
 
 Registro: biblioteca/registro.jsonl (en git). Vídeos: biblioteca/clips/ (fuera de git; se vuelven a bajar con 'url_archivo').
@@ -73,7 +74,7 @@ def candidatos(fuente, q, n=50, ident=None, audio=False):
             lic = _limpia(m.get("LicenseShortName", {}).get("value"))
             out.append({"fuente": "commons", "id": p["title"], "duracion": round(float(ii.get("duration", 0) or 0)),
                         "ancho": ii.get("width"), "alto": ii.get("height"), "autor": _limpia(m.get("Artist", {}).get("value")),
-                        "pagina": ii.get("descriptionurl"), "url_archivo": ii.get("url"), "licencia": lic,
+                        "pagina": ii.get("descriptionurl"), "url_archivo": ii.get("thumburl") or ii.get("url"), "licencia": lic,
                         "url_licencia": m.get("LicenseUrl", {}).get("value", ""),
                         "descripcion": _limpia(m.get("ImageDescription", {}).get("value"))[:200]})
     return [c for c in out if es_real(c)]
@@ -145,5 +146,101 @@ if __name__ == "__main__":
         revisar(a[1], a[2], " ".join(a[3:]))
     elif a[:1] == ["lista"]:
         for r in registro(): print(f"{r['estado']:9} {r['archivo']:28} {r['ancho']}x{r['alto']} {r['licencia'][:20]:20} {r['autor'][:18]:18} {r['etiquetas']} {r['revision']}")
+    elif a[:1] == ["fotos"]:
+        pass  # se atiende al final del archivo
     else:
         print(__doc__)
+
+
+# ---------------- fotos reales por MODELO (categorías de Wikimedia Commons) ----------------
+def fotos_categoria(categoria, n=100):
+    """Usa la miniatura estándar de 1920 px (lo que recomienda Wikimedia), no el original."""
+    d = _api_cat(categoria, n)
+    out = []
+    for p in d.get("query", {}).get("pages", {}).values():
+        ii = (p.get("imageinfo") or [{}])[0]; m = ii.get("extmetadata", {})
+        if not ii.get("mime", "").startswith("image/") or ii.get("width", 0) < 1400: continue
+        out.append({"fuente": "commons", "id": p["title"], "duracion": 0, "ancho": ii["width"], "alto": ii["height"],
+                    "autor": _limpia(m.get("Artist", {}).get("value")), "pagina": ii.get("descriptionurl"),
+                    "url_archivo": ii.get("thumburl") or ii.get("url"), "licencia": _limpia(m.get("LicenseShortName", {}).get("value")),
+                    "url_licencia": m.get("LicenseUrl", {}).get("value", ""), "descripcion": f"[{categoria}] " +
+                    _limpia(m.get("ImageDescription", {}).get("value"))[:160], "categoria": categoria})
+    return [c for c in out if c["licencia"] in LICENCIAS_OK or c["licencia"].lower() in ("public domain", "pd")]
+
+
+def _api_cat(categoria, n):
+    for intento in range(4):
+        try:
+            return json.loads(cliente.peticion(f"buscar-clips?fuente=commons&categoria={urllib.parse.quote(categoria)}&n={n}", crudo=True))
+        except urllib.error.HTTPError as e:
+            if e.code != 429: raise
+            time.sleep(15 * (intento + 1))
+    raise SystemExit("Commons dice 'demasiadas peticiones'")
+
+
+def traer_fotos(categoria, etiquetas, maximo=12):
+    """Baja hasta `maximo` fotos (1920 px) de la categoría del modelo, las registra como pendientes y hace una hoja para revisarlas."""
+    ya = {(r["fuente"], r["id"]) for r in registro()}
+    cands = [c for c in fotos_categoria(categoria) if (c["fuente"], c["id"]) not in ya]
+    cands.sort(key=lambda c: -c["ancho"] * c["alto"])
+    CLIPS.mkdir(parents=True, exist_ok=True); nuevos = []
+    for c in cands[:maximo]:
+        nombre = f"foto-{hashlib.md5(c['id'].encode()).hexdigest()[:10]}.jpg"
+        try:
+            req = urllib.request.Request(c["url_archivo"], headers={"User-Agent": "DOHCPRO-clips/1.0 (low volume)"})
+            for espera in (0, 30, 90, 240):  # respeta los límites de Wikimedia: si dice 429, espera y vuelve a probar
+                time.sleep(espera)
+                try:
+                    with urllib.request.urlopen(req, timeout=180) as r: crudo = r.read()
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code != 429 or espera == 240: raise
+            from PIL import Image, ImageOps
+            import io
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(crudo))).convert("RGB"); im.thumbnail((2400, 2400))
+            im.save(CLIPS / nombre, quality=92)
+        except Exception as e:
+            print("fallo", c["id"][:60], e); continue
+        c.update({"archivo": nombre, "etiquetas": etiquetas, "fecha_alta": date.today().isoformat(), "atribucion": _atribucion(c),
+                  "estado": "pendiente", "revision": "", "monetizable": True})
+        with REG.open("a") as f: f.write(json.dumps(c, ensure_ascii=False) + "\n")
+        nuevos.append(nombre); time.sleep(6)  # despacio, para no saturar Wikimedia
+    if nuevos:  # hoja numerada para la revisión visual
+        hoja = RAIZ / "hojas" / f"fotos-{re.sub(r'[^a-z0-9]+', '-', categoria.lower())}.jpg"; hoja.parent.mkdir(exist_ok=True)
+        from PIL import Image, ImageDraw
+        ims = [Image.open(CLIPS / x).convert("RGB") for x in nuevos]; cw, ch, cols = 480, 300, 4
+        lam = Image.new("RGB", (cw * cols, ch * ((len(ims) + cols - 1) // cols)), (20, 20, 20)); dr = ImageDraw.Draw(lam)
+        for i, (im, nm) in enumerate(zip(ims, nuevos)):
+            im.thumbnail((cw, ch)); x, y = (i % cols) * cw, (i // cols) * ch; lam.paste(im, (x, y))
+            dr.rectangle((x, y, x + 150, y + 22), fill=(0, 0, 0)); dr.text((x + 4, y + 4), nm[5:15], fill=(255, 255, 0))
+        lam.save(hoja, quality=85); print("hoja:", hoja)
+    return nuevos
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["fotos"]:
+    traer_fotos(sys.argv[2], sys.argv[3:], 12)
+
+
+def traer_archivo_commons(titulo, autor, licencia, etiquetas, descripcion=""):
+    """Baja un archivo de Commons por su nombre exacto (la ruta se calcula con md5, sin usar el buscador) y lo registra."""
+    nombre_f = titulo.removeprefix("File:").replace(" ", "_")
+    h = hashlib.md5(nombre_f.encode()).hexdigest()
+    url = f"https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(nombre_f)}"
+    ext = Path(nombre_f).suffix.lower()
+    nombre = f"commons-{hashlib.md5(titulo.encode()).hexdigest()[:10]}{ext}"
+    if any(r["archivo"] == nombre for r in registro()): return nombre
+    req = urllib.request.Request(url, headers={"User-Agent": "DOHCPRO-clips/1.0 (low volume)"})
+    for espera in (0, 30, 90, 240):
+        time.sleep(espera)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r: (CLIPS / nombre).write_bytes(r.read()); break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or espera == 240: raise
+    c = {"fuente": "commons", "id": titulo, "duracion": 0, "ancho": None, "alto": None, "autor": autor,
+         "pagina": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(titulo.replace(" ", "_")), "url_archivo": url,
+         "licencia": licencia, "url_licencia": {"CC BY 3.0": "https://creativecommons.org/licenses/by/3.0"}.get(licencia, ""),
+         "descripcion": descripcion, "archivo": nombre, "etiquetas": etiquetas, "fecha_alta": date.today().isoformat(),
+         "estado": "pendiente", "revision": "", "monetizable": True}
+    c["atribucion"] = _atribucion(c)
+    with REG.open("a") as f: f.write(json.dumps(c, ensure_ascii=False) + "\n")
+    return nombre

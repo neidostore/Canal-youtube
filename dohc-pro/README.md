@@ -25,6 +25,7 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 ## Regla de contenido (28/12/2026, del propietario)
 - **A partir de ahora, vídeos con IMÁGENES REALES**: carreras, pruebas de motores, motos y coches. La animación técnica solo como apoyo puntual.
 - **Formato estrella: REPORTAJES DE MOTORES.** Mezcla permitida: vídeo y sonido reales con licencia + imágenes nuestras + imágenes creadas por IA como APOYO.
+  **Imágenes ESPECÍFICAS (regla del propietario):** si se nombra un modelo (CBR 600, Aventador…), sale ESE modelo real. Fotos por modelo de Wikimedia Commons (categorías por modelo), revisadas a ojo una a una; si no coincide, se rechaza.
   **Debe prevalecer lo original, auténtico y verdadero**: la mayor parte del tiempo en pantalla es material real; lo de IA es puntual, nunca se presenta como foto o vídeo real de un modelo concreto (se rotula «Recreación» cuando pueda confundirse) y los datos van siempre contrastados con fuentes.
 - Toda imagen y sonido sale de `biblioteca/registro.jsonl` (fuente, autor, licencia y revisión visual aprobada). Nada generado por IA como imagen principal.
 
@@ -37,3 +38,7 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 - 30/12: el canal antiguo queda OCULTO por el propietario (renombrado «borrad»). El bot sube por defecto al nuevo (config.json canal_youtube=prueba).
 - Prueba: el mismo Short 001 subido al canal nuevo (https://youtube.com/shorts/-ju6I2PNeRw, publicado 30/12 14:12 UTC). Comparar a las 24-48 h.
 - Marca aplicada por API: banner B, descripción, palabras clave, país, marca de agua. Foto de perfil: la pone el propietario (la API no lo permite).
+
+## Temas (propietario, 30/12)
+- Reportajes de motores; carreras de superdeportivos y de motos; «un poco de todo del motor».
+- Carreras ILEGALES: solo como tema informativo (historia, consecuencias), sin glorificarlas ni usar vídeos sin licencia; YouTube restringe o desmonetiza contenido que promueve actividades peligrosas.

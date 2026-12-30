@@ -55,6 +55,8 @@ pistas, t = [], 0.25 + (g.get("sonido_inicio") or {}).get("solo", 0)  # el acele
 for i, pl in enumerate(planos):
     clave = hashlib.md5(json.dumps([voz, pl["texto"]]).encode()).hexdigest()[:8]
     f = prod / "audio" / f"p{i:02d}_{clave}.wav"
+    pl["p_ini"] = t  # el plano empieza aquí; si lleva sonido real, la voz entra después de pl["sonido"]["solo"] s
+    t += (pl.get("sonido") or {}).get("solo", 0)
     tts(pl["texto"], f)
     a = leer(f)
     dur = len(a) / SR
@@ -68,8 +70,8 @@ for i, pl in enumerate(planos):
     t += dur + 0.22
 TOTAL = t + 0.9
 for i, pl in enumerate(planos):           # cada plano visual dura hasta que empieza el siguiente
-    pl["v_ini"] = 0 if i == 0 else pl["ini"] - 0.1
-    pl["v_fin"] = planos[i + 1]["ini"] - 0.1 if i + 1 < len(planos) else TOTAL
+    pl["v_ini"] = 0 if i == 0 else pl["p_ini"] - 0.1
+    pl["v_fin"] = planos[i + 1]["p_ini"] - 0.1 if i + 1 < len(planos) else TOTAL
 
 n = int(TOTAL * SR)
 vozp = np.zeros(n, np.float32)
@@ -104,6 +106,21 @@ if si:
     solo = si.get("solo", 0); tm = np.arange(len(m)) / SR
     m *= np.where(tm < solo, 1.0, 0.3 + 0.7 * np.exp(-(tm - solo) * 6))  # baja cuando entra la voz
     L = min(len(m), n); efectos[:L] += m[:L]
+def sonido_real(si):
+    crudo = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(si["desde"]), "-t", str(si["dur"]), "-i",
+                            str(RAIZ / "biblioteca" / "clips" / si["archivo"]), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
+                           capture_output=True).stdout
+    m = np.frombuffer(crudo, np.int16).astype(np.float32) / 32768
+    m = m / (np.abs(m).max() + 1e-9) * si.get("volumen", 0.8)
+    tm = np.arange(len(m)) / SR; solo = si.get("solo", 0)
+    m *= np.minimum(1, tm / 0.03) * np.minimum(1, (len(m) / SR - tm) / 0.5)
+    return m * np.where(tm < solo, 1.0, si.get("fondo", 0.25) + (1 - si.get("fondo", 0.25)) * np.exp(-(tm - solo) * 6))
+
+
+for pl in planos:
+    if pl.get("sonido"):
+        m = sonido_real(pl["sonido"]); s0 = int(pl["p_ini"] * SR); L = min(len(m), n - s0)
+        if L > 0: efectos[s0:s0 + L] += m[:L]
 for pl in planos[1:]:
     s = int(pl["v_ini"] * SR); Lw = int(0.35 * SR)
     if s + Lw < n:
@@ -215,6 +232,48 @@ def cartel(ctx, txt, tl, y=520):
     ctx.rectangle(-e.x_advance / 2 - 40, -150, e.x_advance + 80, 200); ctx.set_source_rgb(*ROJO); ctx.fill()
     texto(ctx, txt, 0, 0, 170, BLANCO, borde=0)
     ctx.restore()
+
+
+_fotos = {}
+
+
+def foto_vertical(nombre):
+    """Foto horizontal → lienzo vertical: la foto entera en el centro y, detrás, la misma ampliada y desenfocada."""
+    if nombre not in _fotos:
+        from PIL import ImageFilter, ImageEnhance
+        im = Image.open(CLIPS / nombre).convert("RGB"); w, h = im.size
+        k = max(W / w, H / h); bg = im.resize((int(w * k) + 2, int(h * k) + 2)).crop((0, 0, W, H))
+        bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(40))).enhance(0.45)
+        k2 = W * 1.06 / w if w >= h else 1500 / h
+        fg = im.resize((int(w * k2), int(h * k2)), Image.LANCZOS)
+        _fotos[nombre] = (bg, fg)
+    return _fotos[nombre]
+
+
+def pil_a_cairo(im):
+    b = bytearray(im.convert("RGBA").tobytes("raw", "BGRA"))
+    return cairo.ImageSurface.create_for_data(b, cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4), b
+
+
+def foto_real(ctx, pl, tl, dur):
+    fs = pl["fotos"]; i = min(int(tl / dur * len(fs)), len(fs) - 1); tli = tl - i * dur / len(fs); di = dur / len(fs)
+    bg, fg = foto_vertical(fs[i])
+    sb, _b1 = pil_a_cairo(bg); ctx.set_source_surface(sb, 0, 0); ctx.paint()
+    sf, _b2 = pil_a_cairo(fg); k = 1.0 + 0.08 * tli / max(di, 0.1)
+    ctx.save(); ctx.translate(W / 2 + (-30 + 60 * tli / max(di, 0.1)) * (1 if i % 2 else -1), 760)
+    ctx.scale(k, k); ctx.translate(-fg.width / 2, -fg.height / 2)
+    ctx.set_source_surface(sf, 0, 0); ctx.paint(); ctx.restore()
+    if i > 0 and tli < 0.1: ctx.set_source_rgba(1, 1, 1, 0.35 * (1 - tli / 0.1)); ctx.paint()
+    if pl.get("ficha"):  # rótulo con el modelo y el dato del motor
+        a = rebote(tl / 0.35); f1, f2 = pl["ficha"]
+        ctx.save(); ctx.translate(W / 2, 300); ctx.scale(max(a, 1e-3), max(a, 1e-3)); ctx.rotate(-0.04)
+        fuente(ctx, FG, 92); e = ctx.text_extents(f1); ancho = max(e.x_advance, 300) + 70
+        ctx.rectangle(-ancho / 2, -88, ancho, 118); ctx.set_source_rgb(*ROJO); ctx.fill()
+        texto(ctx, f1, 0, 0, 92, BLANCO, borde=0)
+        fuente(ctx, FS, 50, cursiva=False); e2 = ctx.text_extents(f2); a2 = e2.x_advance + 50
+        ctx.rectangle(-a2 / 2, 40, a2, 70); ctx.set_source_rgb(0.04, 0.04, 0.05); ctx.fill()
+        texto(ctx, f2, 0, 92, 50, BLANCO, fam=FS, borde=0, cursiva=False)
+        ctx.restore()
 
 
 def fondo(ctx, tl):
@@ -440,6 +499,8 @@ def cuadro(T):
     tipo = pl["tipo"]
     if tipo == "imagen":
         imagen_kb(ctx, pl["img"], tl, dur, pl.get("cartel"))
+    elif tipo == "foto":
+        foto_real(ctx, pl, tl, dur)
     elif tipo == "clip":
         video_real(ctx, pl, tl, dur)
         if pl.get("cartel"): cartel(ctx, pl["cartel"], tl)

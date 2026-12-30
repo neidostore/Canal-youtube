@@ -1,0 +1,30 @@
+{
+ "titulo_interno": "V8, V10, V12: por qué suenan distinto",
+ "voz": {"nombre": "es-ES-Tristan:DragonHDLatestNeural", "tono": "0%", "velocidad": "+12%"},
+ "planos": [
+  {"tipo": "foto", "fotos": ["foto-b25e9990bb.jpg", "foto-86301329fc.jpg", "foto-e739f0e63a.jpg"],
+   "texto": "V8, V10 o V12. ¿Por qué cada motor suena tan distinto? Escucha."},
+  {"tipo": "foto", "fotos": ["foto-56f9295cbb.jpg", "foto-eb115db9d6.jpg", "foto-b62acfa5be.jpg"], "ficha": ["FERRARI F40", "V8 BITURBO · 2,9 L"],
+   "sonido": {"archivo": "PENDIENTE_F40", "desde": 0, "dur": 6, "solo": 2.2},
+   "texto": "Ferrari F40: V8 biturbo de 2,9 litros."},
+  {"tipo": "foto", "fotos": ["foto-f70493e86a.jpg", "foto-bcb69603f2.jpg", "foto-e739f0e63a.jpg"], "ficha": ["HURACÁN PERFORMANTE", "V10 · 5,2 L"],
+   "sonido": {"archivo": "PENDIENTE_HURACAN", "desde": 0, "dur": 6, "solo": 2.2},
+   "texto": "Lamborghini Huracán Performante: V10 de 5,2 litros."},
+  {"tipo": "foto", "fotos": ["foto-b25e9990bb.jpg", "foto-176b3ce29d.jpg", "foto-e7d2443324.jpg"], "ficha": ["LAMBORGHINI AVENTADOR", "V12 · 6,5 L"],
+   "sonido": {"archivo": "PENDIENTE_AVENTADOR", "desde": 0, "dur": 6, "solo": 2.2},
+   "texto": "Lamborghini Aventador: V12 de 6,5 litros."},
+  {"tipo": "foto", "fotos": ["foto-559a882816.jpg", "foto-f3f63e6830.jpg"],
+   "texto": "La clave está en las explosiones. En un motor de cuatro tiempos, cada cilindro explota una vez cada dos vueltas."},
+  {"tipo": "foto", "fotos": ["foto-5576547be7.jpg", "foto-84b34d4301.jpg"], "ficha": ["A 8.000 RPM", "EXPLOSIONES POR SEGUNDO"],
+   "texto": "A 8.000 vueltas, un V8 hace 533 explosiones por segundo. Un V10, 667. Y un V12, 800."},
+  {"tipo": "foto", "fotos": ["foto-6250a7b319.jpg", "foto-32f7a0065a.jpg"],
+   "texto": "Más explosiones y más seguidas: por eso el V12 suena más agudo y continuo, casi como un aullido."},
+  {"tipo": "logo", "texto": "¿Cuál te pone más: V8, V10 o V12? Te leo en los comentarios."}
+ ],
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Ferrari_F40",
+  "https://en.wikipedia.org/wiki/Lamborghini_Hurac%C3%A1n",
+  "https://en.wikipedia.org/wiki/Lamborghini_Aventador",
+  "https://en.wikipedia.org/wiki/Four-stroke_engine"
+ ]
+}

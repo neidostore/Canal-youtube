@@ -374,9 +374,19 @@ async function api(url, req, env) {
       const r = await fetch("https://pixabay.com/api/videos/?" + p, { cf: { cacheTtl: 86400, cacheEverything: true } });
       return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
     }
+    if (fuente === "commons" && url.searchParams.get("categoria")) {
+      // archivos de una categoría concreta (p. ej. "Lamborghini Aventador"): no usa el buscador, que a menudo está saturado
+      const p = new URLSearchParams({ action: "query", format: "json", generator: "categorymembers",
+        gcmtitle: "Category:" + url.searchParams.get("categoria"), gcmtype: url.searchParams.get("subcats") ? "subcat" : "file",
+        gcmlimit: url.searchParams.get("n") || "100", prop: "imageinfo", iiprop: "url|size|mime|extmetadata",
+        iiurlwidth: "1920", iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription|DateTimeOriginal" });
+      if (url.searchParams.get("seguir")) p.set("gcmcontinue", url.searchParams.get("seguir"));
+      const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p, { headers: { "User-Agent": "DOHCPRO-clips/1.0 (Cloudflare Worker; low volume)" } });
+      return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
+    }
     if (fuente === "commons") {
       const p = new URLSearchParams({ action: "query", format: "json", generator: "search", gsrnamespace: "6",
-        gsrlimit: url.searchParams.get("n") || "50", gsrsearch: "filetype:" + (url.searchParams.get("tipo") === "audio" ? "audio " : "video ") + q, prop: "imageinfo",
+        gsrlimit: url.searchParams.get("n") || "50", gsrsearch: "filetype:" + ({ audio: "audio ", imagen: "bitmap " }[url.searchParams.get("tipo")] || "video ") + q, iiurlwidth: "1920", prop: "imageinfo",
         iiprop: "url|size|mime|extmetadata", iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription" });
       const r = await fetch("https://commons.wikimedia.org/w/api.php?" + p, { headers: { "User-Agent": "DOHCPRO-clips/1.0 (Cloudflare Worker; low volume)" } });
       return new Response(await r.text(), { status: r.status, headers: { "Content-Type": "application/json" } });
