@@ -410,8 +410,10 @@ async function configurarYouTube(url, req, env) {
     if (!cid.endsWith(".apps.googleusercontent.com") || !csec) return pagina(`<h1 class="mal">Faltan datos</h1><p>El ID de cliente termina en <b>.apps.googleusercontent.com</b>. Vuelve atrás y revísalo.</p>`);
     await env.KV.put("youtube", JSON.stringify({ ...previo, client_id: cid, client_secret: csec }));
     const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
-    auth.search = new URLSearchParams({ client_id: cid, redirect_uri: redirect, response_type: "code", scope: ALCANCES,
-      access_type: "offline", prompt: "consent select_account", include_granted_scopes: "true",
+    auth.search = new URLSearchParams({ client_id: cid, redirect_uri: redirect, response_type: "code",
+      // las cuentas de marca (canales extra) no tienen Colab: solo pedimos YouTube y estadísticas
+      scope: url.searchParams.get("canal") ? ALCANCES.split(" ").filter(x => !x.includes("colaboratory")).join(" ") : ALCANCES,
+      access_type: "offline", prompt: "consent select_account", include_granted_scopes: url.searchParams.get("canal") ? "false" : "true",
       state: t + (url.searchParams.get("canal") ? "|" + url.searchParams.get("canal") : "") }).toString();
     return Response.redirect(auth.toString(), 302);
   }
