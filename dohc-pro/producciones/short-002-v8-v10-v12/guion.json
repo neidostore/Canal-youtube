@@ -9,7 +9,7 @@
   {
    "tipo": "foto",
    "fotos": [
-    "foto-b25e9990bb.jpg",
+    "foto-7f96867310.jpg",
     "foto-86301329fc.jpg",
     "foto-94e1144e82.jpg"
    ],
@@ -56,21 +56,21 @@
   {
    "tipo": "foto",
    "fotos": [
-    "foto-b25e9990bb.jpg",
-    "foto-176b3ce29d.jpg",
-    "foto-e7d2443324.jpg"
+    "foto-50481addaf.jpg",
+    "foto-670dbfe889.jpg",
+    "foto-359eaeb1c3.jpg"
    ],
    "ficha": [
-    "LAMBORGHINI AVENTADOR",
-    "V12 · 6,5 L"
+    "FERRARI ENZO",
+    "V12 · 6,0 L"
    ],
    "sonido": {
-    "archivo": "PENDIENTE_AVENTADOR",
-    "desde": 0,
+    "archivo": "commons-a903d1958d.opus",
+    "desde": 3.5,
     "dur": 6,
     "solo": 2.2
    },
-   "texto": "Lamborghini Aventador: V12 de 6,5 litros."
+   "texto": "Ferrari Enzo: V12 de 6,0 litros."
   },
   {
    "tipo": "foto",
@@ -78,7 +78,11 @@
     "foto-559a882816.jpg",
     "foto-f3f63e6830.jpg"
    ],
-   "texto": "La clave está en las explosiones. En un motor de cuatro tiempos, cada cilindro explota una vez cada dos vueltas."
+   "texto": "La clave está en las explosiones. En un motor de cuatro tiempos, cada cilindro explota una vez cada dos vueltas.",
+   "ficha": [
+    "MOTOR V12",
+    "LAMBORGHINI AVENTADOR"
+   ]
   },
   {
    "tipo": "foto",
@@ -95,8 +99,8 @@
   {
    "tipo": "foto",
    "fotos": [
-    "foto-6250a7b319.jpg",
-    "foto-32f7a0065a.jpg"
+    "foto-99b383ec5e.jpg",
+    "foto-6afcf666f6.jpg"
    ],
    "texto": "Más explosiones y más seguidas: por eso el V12 suena más agudo y continuo, casi como un aullido."
   },
@@ -107,8 +111,9 @@
  ],
  "fuentes": [
   "https://en.wikipedia.org/wiki/Ferrari_F40",
-  "https://en.wikipedia.org/wiki/Lamborghini_Aventador",
   "https://en.wikipedia.org/wiki/Four-stroke_engine",
-  "https://en.wikipedia.org/wiki/Porsche_Carrera_GT"
+  "https://en.wikipedia.org/wiki/Porsche_Carrera_GT",
+  "https://en.wikipedia.org/wiki/Enzo_Ferrari_(automobile)",
+  "https://en.wikipedia.org/wiki/Lamborghini_Aventador"
  ]
 }
