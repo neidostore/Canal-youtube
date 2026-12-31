@@ -31,6 +31,7 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 
 ## Publicados
 - 28/12/2026 · Short 001 «¿Qué significa DOHC?» · https://youtube.com/shorts/r0zoL6EMBDg · programado 19:00 (Madrid)
+- 31/12/2026 · Short 002 «V8 vs V10 vs V12» (canal nuevo) · https://youtube.com/shorts/rmwz4zH5oM0 · prueba limpia (vídeo inédito)
 
 ## Canal de prueba / posible definitivo (30/12/2026)
 - Canal nuevo **DOHC PRO** (cuenta de marca de neidostore): UC99XZwwqOmL-9ryUKAsOy-w · **@dohcpro** · conexión del bot `canal=prueba`.
