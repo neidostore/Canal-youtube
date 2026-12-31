@@ -43,3 +43,7 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 ## Temas (propietario, 30/12)
 - Reportajes de motores; carreras de superdeportivos y de motos; «un poco de todo del motor».
 - Carreras ILEGALES: solo como tema informativo (historia, consecuencias), sin glorificarlas ni usar vídeos sin licencia; YouTube restringe o desmonetiza contenido que promueve actividades peligrosas.
+
+## Plan acordado (31/12/2026)
+- El propietario creará, cuando pueda, un CORREO NUEVO y un canal DOHC PRO nuevo desde cero (los dos canales anteriores no muestran los vídeos a nadie).
+- Estreno en el canal nuevo: Short 003 inédito, SUBIDO A MANO por el propietario (prepararle vídeo + título + descripción). Los Shorts 001 y 002 se publicarán más tarde, poniéndolos antes en privado en el canal actual para que no cuenten como copias.

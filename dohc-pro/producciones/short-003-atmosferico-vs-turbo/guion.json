@@ -1,0 +1,26 @@
+{
+ "titulo_interno": "Atmosférico contra turbo: 911 GT3 RS vs GT2 RS",
+ "voz": {"nombre": "es-ES-Tristan:DragonHDLatestNeural", "tono": "0%", "velocidad": "+12%"},
+ "planos": [
+  {"tipo": "foto", "fotos": ["foto-293b0ad1d7.jpg", "foto-a48240125a.jpg"],
+   "texto": "Mismo Porsche, dos almas: uno atmosférico y otro con dos turbos. Escucha la diferencia."},
+  {"tipo": "foto", "fotos": ["foto-68859dde32.jpg", "foto-96b4bb0894.jpg", "foto-7b862b2790.jpg"], "ficha": ["911 GT3 RS", "ATMOSFÉRICO · 4,0 L · 520 CV"],
+   "sonido": {"archivo": "commons-28da72a15d.opus", "desde": 27.7, "dur": 6, "solo": 2.2},
+   "texto": "911 GT3 RS: seis cilindros bóxer atmosféricos, 4,0 litros y hasta 9.000 vueltas."},
+  {"tipo": "foto", "fotos": ["foto-08e238edd3.jpg", "foto-744a07e5ca.jpg", "foto-3411a4d8b6.jpg"], "ficha": ["911 GT2 RS", "BITURBO · 3,8 L · 700 CV"],
+   "sonido": {"archivo": "PENDIENTE_GT2RS", "desde": 0, "dur": 6, "solo": 2.2},
+   "texto": "911 GT2 RS: 3,8 litros, dos turbos y 700 caballos."},
+  {"tipo": "foto", "fotos": ["foto-91c428467a.jpg", "foto-317c634633.jpg"],
+   "texto": "El atmosférico respira solo: responde al instante y suena más agudo y limpio."},
+  {"tipo": "foto", "fotos": ["foto-09f4164346.jpg", "foto-b0bc1d3764.jpg"],
+   "texto": "El turbo aprovecha los gases de escape para meter aire a presión: más potencia con menos litros, pero apaga parte del sonido."},
+  {"tipo": "foto", "fotos": ["foto-7f40117f13.jpg", "foto-08e238edd3.jpg"], "ficha": ["+180 CV", "GT2 RS FRENTE A GT3 RS"],
+   "texto": "Resultado: el GT2 RS tiene 180 caballos más. Y el GT3 RS, el sonido que enamora."},
+  {"tipo": "logo", "texto": "¿Tú cuál eliges: atmosférico o turbo? Te leo en los comentarios."}
+ ],
+ "fuentes": [
+  "https://en.wikipedia.org/wiki/Porsche_911_GT3",
+  "https://en.wikipedia.org/wiki/Porsche_911_GT2",
+  "https://en.wikipedia.org/wiki/Turbocharger"
+ ]
+}
