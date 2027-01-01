@@ -31,6 +31,7 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 
 ## Publicados
 - 28/12/2026 · Short 001 «¿Qué significa DOHC?» · https://youtube.com/shorts/r0zoL6EMBDg · programado 19:00 (Madrid)
+- 01/01/2027 · Short 003 «Atmosférico vs turbo» · https://youtube.com/shorts/DkR5vLzsF8I
 - 31/12/2026 · Short 002 «V8 vs V10 vs V12» (canal nuevo) · https://youtube.com/shorts/rmwz4zH5oM0 · prueba limpia (vídeo inédito)
 
 ## Canal de prueba / posible definitivo (30/12/2026)
@@ -47,3 +48,5 @@ Canal de entretenimiento del motor (antes "Neido Studio", cuenta neidostore). **
 ## Plan acordado (31/12/2026)
 - El propietario creará, cuando pueda, un CORREO NUEVO y un canal DOHC PRO nuevo desde cero (los dos canales anteriores no muestran los vídeos a nadie).
 - Estreno en el canal nuevo: Short 003 inédito, SUBIDO A MANO por el propietario (prepararle vídeo + título + descripción). Los Shorts 001 y 002 se publicarán más tarde, poniéndolos antes en privado en el canal actual para que no cuenten como copias.
+
+- 01/01/2027: el Short 002 (inédito) logró 15 visualizaciones en 24 h → se DESCARTA el correo nuevo; seguimos en el canal @dohcpro. Regla: no volver a subir vídeos repetidos.
